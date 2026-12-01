@@ -278,8 +278,9 @@
   /* v19: tweede scherm Media Ukkie Dagen */
   .nm-bg-mud { background: radial-gradient(ellipse at 85% 15%, rgba(255,170,90,.32), rgba(255,170,90,0) 55%), radial-gradient(ellipse at 15% 85%, rgba(120,200,190,.22), rgba(120,200,190,0) 55%), #10141a; }
   .nm-bg-mud::after { display: none; }
-  .nm-campnaam { display: flex; align-items: center; justify-content: center; width: 168px; height: 120px; border-radius: 18px; background: #ffb15c; color: #1b1f27; font-weight: 700; font-size: 24px; line-height: 1.1; text-align: center; }
-  @media (max-width: 640px) { .nm-campnaam { width: 120px; height: 86px; font-size: 18px; border-radius: 14px; } }
+  .nm-campnaam { display: flex; align-items: center; justify-content: center; width: 150px; height: 130px; padding: 10px; border-radius: 18px; background: #fff; box-sizing: border-box; }
+  .nm-mudlogo { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { .nm-campnaam { width: 110px; height: 96px; padding: 7px; border-radius: 14px; } }
   .nm-leeg { color: var(--nm-muted); font-size: 16px; padding: 18px 4px; }
   .nm-topic[hidden], .nm-bg[hidden] { display: none !important; }
   [data-dash-source-state=empty] { color: transparent; }
@@ -448,7 +449,7 @@
       <p class="nm-line"><span class="nm-fine">Campagne: <span data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="periode_label">—</span><span class="nm-dot">·</span>Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
     </section>
       <div class="nm-logos">
-        <span class="nm-campnaam" role="img" aria-label="Media Ukkie Dagen">Media<br>Ukkie<br>Dagen</span>
+        <span class="nm-campnaam"><img class="nm-mudlogo" src="assets/mud-logo.svg" alt="Media Ukkie Dagen, 9 t/m 16 april 2027"></span>
       </div>
     </div>
 
@@ -581,7 +582,7 @@
     // (van/tot worden dan automatisch twee weken ervoor en erna).
     mud: {
       naam: 'Media Ukkie Dagen', voorvoegsel: 'mud', mm: false,
-      start: '', eind: '', van: '', tot: '',
+      start: '2027-04-09', eind: '2027-04-16', van: '', tot: '',
       kerntags: ['#mediaukkiedagen'],
       tags: ['#mediaukkiedagen', '#mud2027', '#mediaukkie', '#iedereenmediawijs', '@iedereenmediawijs', '#mediaopvoeding', '#mediawijsheid'],
       csv: 'media-ukkie-dagen-vermeldingen.csv',
