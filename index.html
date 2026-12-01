@@ -276,8 +276,9 @@
   .nm-analyselink a:hover { background: #c90e53; color: #ffffff; }
   .nm-analyselink a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
   /* v19: tweede scherm Media Ukkie Dagen */
-  .nm-bg-mud { background: radial-gradient(ellipse at 85% 15%, rgba(255,170,90,.32), rgba(255,170,90,0) 55%), radial-gradient(ellipse at 15% 85%, rgba(120,200,190,.22), rgba(120,200,190,0) 55%), #10141a; }
-  .nm-bg-mud::after { display: none; }
+  .nm-bg-mud { background-color: #10141a; background-image: url("assets/bg-mud.jpg"); background-position: right 12%; }
+  .nm-bg-mud::after { background: linear-gradient(90deg, rgba(14,17,22,.78) 0%, rgba(14,17,22,.6) 50%, rgba(14,17,22,.4) 100%); }
+  @media (max-width: 760px) { .nm-bg-mud { background-position: 78% top; } .nm-bg-mud::after { background: rgba(14,17,22,.68); } }
   .nm-campnaam { display: flex; align-items: center; justify-content: center; width: 150px; height: 130px; padding: 10px; border-radius: 18px; background: #fff; box-sizing: border-box; }
   .nm-mudlogo { display: block; width: 100%; height: 100%; }
   @media (max-width: 640px) { .nm-campnaam { width: 110px; height: 96px; padding: 7px; border-radius: 14px; } }
