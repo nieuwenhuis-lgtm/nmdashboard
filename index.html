@@ -275,12 +275,20 @@
   .nm-analyselink a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 22px; border-radius: 999px; background: #ec1162; color: #ffffff; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; box-sizing: border-box; }
   .nm-analyselink a:hover { background: #c90e53; color: #ffffff; }
   .nm-analyselink a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+  /* v19: tweede scherm Media Ukkie Dagen */
+  .nm-bg-mud { background: radial-gradient(ellipse at 85% 15%, rgba(255,170,90,.32), rgba(255,170,90,0) 55%), radial-gradient(ellipse at 15% 85%, rgba(120,200,190,.22), rgba(120,200,190,0) 55%), #10141a; }
+  .nm-bg-mud::after { display: none; }
+  .nm-campnaam { display: flex; align-items: center; justify-content: center; width: 168px; height: 120px; border-radius: 18px; background: #ffb15c; color: #1b1f27; font-weight: 700; font-size: 24px; line-height: 1.1; text-align: center; }
+  @media (max-width: 640px) { .nm-campnaam { width: 120px; height: 86px; font-size: 18px; border-radius: 14px; } }
+  .nm-leeg { color: var(--nm-muted); font-size: 16px; padding: 18px 4px; }
+  .nm-topic[hidden], .nm-bg[hidden] { display: none !important; }
   [data-dash-source-state=empty] { color: transparent; }
   [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 </style>
 
 <div class="nm-page">
   <div class="nm-bg" data-onderwerp="wvdm2026" data-draw="bg" data-source="bg_wvdm2026"></div>
+  <div class="nm-bg nm-bg-mud" data-onderwerp="mud" hidden></div>
   <header class="nm-top">
     <div class="nm-brand">
       <span class="nm-logo" role="img" aria-label="Netwerk Mediawijsheid" data-draw="logo" data-source="logo"></span>
@@ -290,11 +298,12 @@
     <label class="nm-pick">Onderwerp
       <select class="dash-select nm-onderwerp" aria-label="Onderwerp">
         <option value="wvdm2026">Week van de Mediawijsheid 2026</option>
+        <option value="mud">Media Ukkie Dagen</option>
       </select>
     </label>
   </header>
 
-  <div class="nm-topic" data-onderwerp="wvdm2026">
+  <div class="nm-topic" data-onderwerp="wvdm2026" data-naam="Week van de Mediawijsheid 2026">
     <div class="nm-introrow">
     <section class="nm-intro" id="samenvatting">
       <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Vermeldingen tot <b data-draw="kpi" data-source="wvdm_totaal" data-row="0" data-field="stand_label">—</b>:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="wvdm_totaal" data-row="0" data-field="totaal">—</b></span></span><span class="nm-dot">·</span><span class="nm-kv"><span class="nm-k">Week van de Mediawijsheid:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="wvdm_totaal" data-row="0" data-field="wvdm_aantal">—</b></span></span><span class="nm-dot">·</span><span class="nm-kv"><span class="nm-k">MediaMasters:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="wvdm_totaal" data-row="0" data-field="mm_totaal">—</b></span></span></p>
@@ -363,7 +372,7 @@
           <span><i class="nm-swatch" data-i="2"></i>Facebook</span>
           <span><i class="nm-swatch" data-i="3"></i>LinkedIn</span>
         </div>
-        <div class="nm-chart dash-skeleton" data-draw="chart" data-source="wvdm_per_dag"></div>
+        <div class="nm-chart dash-skeleton" data-draw="chart" data-source="wvdm_per_dag" data-campagne="wvdm2026"></div>
       </section>
 
       <section class="nm-card" id="hashtags">
@@ -430,6 +439,127 @@
     </details>
     <p class="nm-analyselink"><a href="analyse/">Analyse van berichten</a></p>
   </div>
+
+  <div class="nm-topic" data-onderwerp="mud" data-naam="Media Ukkie Dagen" hidden>
+    <div class="nm-introrow">
+    <section class="nm-intro">
+      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Vermeldingen tot <b data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="stand_label">—</b>:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="totaal">—</b></span></span><span class="nm-dot">·</span><span class="nm-kv"><span class="nm-k">Tijdens de campagne:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="campagne">—</b></span></span></p>
+      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Drukste dag: <b data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="piek_datum_label">—</b><span class="nm-komma">,</span></span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="piek_aantal">—</b> vermeldingen</span></span></p>
+      <p class="nm-line"><span class="nm-fine">Campagne: <span data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="periode_label">—</span><span class="nm-dot">·</span>Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
+    </section>
+      <div class="nm-logos">
+        <span class="nm-campnaam" role="img" aria-label="Media Ukkie Dagen">Media<br>Ukkie<br>Dagen</span>
+      </div>
+    </div>
+
+    <section class="nm-feed">
+      <h2>Meest recent</h2>
+      <div class="nm-recent-wrap">
+        <button type="button" class="nm-pijl nm-pijl-l" aria-label="Vorige berichten" hidden>‹</button>
+        <div class="nm-recent dash-skeleton" data-draw="recent" data-source="mud_recent ph1 ph2 ph3 ph4"></div>
+        <button type="button" class="nm-pijl nm-pijl-r" aria-label="Volgende berichten">›</button>
+        <div class="nm-voortgang nm-voortgang-x" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="nm-ticker-wrap">
+        <div class="nm-ticker dash-skeleton" data-draw="ticker" data-source="mud_overig ph1 ph2 ph3 ph4" tabindex="0" aria-label="Overige berichten, schuift automatisch. Muis erop om te stoppen."></div>
+        <div class="nm-voortgang nm-voortgang-y" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <div class="nm-compact">
+      <section class="nm-card">
+        <h2>Per kanaal</h2>
+        <p class="nm-note">Totaal gevonden, en hoeveel tijdens de campagne (<span data-draw="kpi" data-source="mud_totaal" data-row="0" data-field="periode_label">—</span>).</p>
+        <div class="nm-tiles">
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="0"></i>Websites</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mud_per_kanaal" data-field="totaal" data-where="kanaal=Website">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mud_per_kanaal" data-field="campagne" data-where="kanaal=Website">—</span> tijdens de campagne</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="1"></i>Instagram</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mud_per_kanaal" data-field="totaal" data-where="kanaal=Instagram">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mud_per_kanaal" data-field="campagne" data-where="kanaal=Instagram">—</span> tijdens de campagne</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="2"></i>Facebook</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mud_per_kanaal" data-field="totaal" data-where="kanaal=Facebook">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mud_per_kanaal" data-field="campagne" data-where="kanaal=Facebook">—</span> tijdens de campagne</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="3"></i>LinkedIn</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mud_per_kanaal" data-field="totaal" data-where="kanaal=LinkedIn">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mud_per_kanaal" data-field="campagne" data-where="kanaal=LinkedIn">—</span> tijdens de campagne</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nm-card">
+        <h2>Vermeldingen per dag</h2>
+        <p class="nm-note">Twee weken voor tot twee weken na de campagne, op publicatiedatum. De laatste dagen lopen achter.</p>
+        <div class="nm-legend">
+          <span><i class="nm-swatch" data-i="0"></i>Websites</span>
+          <span><i class="nm-swatch" data-i="1"></i>Instagram</span>
+          <span><i class="nm-swatch" data-i="2"></i>Facebook</span>
+          <span><i class="nm-swatch" data-i="3"></i>LinkedIn</span>
+        </div>
+        <div class="nm-chart dash-skeleton" data-draw="chart" data-source="mud_per_dag" data-campagne="mud"></div>
+      </section>
+
+      <section class="nm-card">
+        <h2>Gebruikte hashtags en tags</h2>
+        <p class="nm-note">Aantal vermeldingen per hashtag of tag. #mediaopvoeding en #mediawijsheid tellen alleen mee als het bericht ook over de Media Ukkie Dagen gaat.</p>
+        <div class="nm-tags dash-skeleton" data-draw="hashtags" data-source="mud_hashtags"></div>
+      </section>
+    </div>
+
+    <details class="nm-card nm-lijst">
+      <summary>Alle berichten tonen (lijst met links)</summary>
+      <div class="nm-controls">
+        <select class="dash-select nm-kanaal" aria-label="Kanaal">
+          <option value="">Alle kanalen</option>
+          <option value="Website">Websites</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Facebook">Facebook</option>
+          <option value="LinkedIn">LinkedIn</option>
+        </select>
+        <input class="nm-search" type="search" placeholder="Zoek op bron of titel" aria-label="Zoek op bron of titel">
+        <button type="button" class="nm-csv">Download als Excel (CSV)</button>
+        <span class="nm-csv-melding" role="status"></span>
+      </div>
+      <div class="nm-tablebox">
+        <table class="nm-table" data-source="vermeldingen" data-row-key="id">
+          <thead>
+            <tr>
+              <th data-field="titel">Bericht (link)</th>
+              <th data-field="bron">Bron</th>
+              <th class="nm-c-datum" data-field="datum_label">Datum</th>
+              <th class="nm-c-kanaal" data-field="kanaal">Kanaal</th>
+              <th class="nm-hide" data-field="soort">Soort</th>
+            </tr>
+          </thead>
+          <tbody data-draw="tabel"></tbody>
+        </table>
+      </div>
+      <p class="nm-empty" hidden>Geen vermeldingen gevonden voor deze selectie.</p>
+    </details>
+
+    <details class="nm-card nm-details">
+      <summary>Hoe deze cijfers tot stand komen</summary>
+      <dl>
+        <dt>Wat telt als vermelding</dt>
+        <dd>Een openbare webpagina of social-post die inhoudelijk over de Media Ukkie Dagen gaat (de campagne over mediaopvoeding van kinderen van 0 tot 6 jaar), gevonden via webzoekopdrachten en via zoeken op social media in de eigen browser.</dd>
+        <dt>Social media</dt>
+        <dd>Instagram, Facebook en LinkedIn zijn via zoekmachines nauwelijks doorzoekbaar. Tot er via de browser op die platforms is gezocht, zijn de social-cijfers een ondergrens, geen werkelijk aantal.</dd>
+        <dt>Hashtags en tags</dt>
+        <dd>Altijd meegeteld: #mediaukkiedagen, #mud2027, #mediaukkie, @iedereenmediawijs en #iedereenmediawijs. Alleen in combinatie met de campagne: #mediaopvoeding en #mediawijsheid.</dd>
+        <dt>Datum</dt>
+        <dd>De publicatiedatum van de pagina of post. Agenda- en informatiepagina's hebben vaak geen datum: die tellen mee in de totalen, maar niet in de grafiek per dag.</dd>
+        <dt>Wat ontbreekt</dt>
+        <dd>De eigen campagnepagina's op mediaukkiedagen.nl, mediawijsheid.nl en netwerkmediawijsheid.nl, en X, TikTok en YouTube.</dd>
+      </dl>
+    </details>
+  </div>
 </div>
 
 <script>
@@ -438,107 +568,152 @@
   window.NM_COLORS = ['#ec1162', '#f97316', '#145ecc', '#00a4ff', '#c084fc']; // Website, Instagram, Facebook, LinkedIn, MediaMasters
   window.NM_TAGS = ['#wvdm', '#wvdm2026', '#weekvandemediawijsheid', '#gezondmetjescherm', '#mediamasters', '#mediamastersnl', '#iedereenmediawijs', '@iedereenmediawijs', '@mediamastersnl', '#mediawijsheid', '#schermtijd', '#digitalebalans'];
 
-  dash.calc('wvdm_per_kanaal', {
-    inputs: ['vermeldingen'],
-    title: 'WvdM 2026: per kanaal',
-    description: 'Aantal vermeldingen van de Week van de Mediawijsheid 2026 per kanaal, totaal en sinds 6 november.',
-    fn: (vermeldingen) => {
-      const v0 = vermeldingen.filter((r) => r.onderwerp === 'Week van de Mediawijsheid 2026');
-      return ['Website', 'Instagram', 'Facebook', 'LinkedIn'].map((kanaal) => {
-        const v = v0.filter((r) => r.kanaal === kanaal);
-        return { kanaal, totaal: v.length, campagneweek: v.filter((r) => r.datum && r.datum >= '2026-11-06' && r.datum <= '2026-11-13').length };
-      });
+  // v19: campagnes in de keuzelijst; per campagne worden dezelfde berekeningen aangemaakt (voorvoegsel + _per_kanaal enz.)
+  window.NM_CAMPAGNES = {
+    wvdm2026: {
+      naam: 'Week van de Mediawijsheid 2026', voorvoegsel: 'wvdm', mm: true,
+      start: '2026-11-06', eind: '2026-11-13', van: '2026-10-23', tot: '2026-11-27',
+      kerntags: ['#wvdm', '#wvdm2026'],
+      tags: ['#wvdm', '#wvdm2026', '#weekvandemediawijsheid', '#gezondmetjescherm', '#mediamasters', '#mediamastersnl', '#iedereenmediawijs', '@iedereenmediawijs', '@mediamastersnl', '#mediawijsheid', '#schermtijd', '#digitalebalans'],
+      csv: 'week-van-de-mediawijsheid-2026-vermeldingen.csv',
     },
-  });
+    // Media Ukkie Dagen: de data van de campagne 2027 zijn nog niet bekend; vul start en eind in zodra ze vaststaan
+    // (van/tot worden dan automatisch twee weken ervoor en erna).
+    mud: {
+      naam: 'Media Ukkie Dagen', voorvoegsel: 'mud', mm: false,
+      start: '', eind: '', van: '', tot: '',
+      kerntags: ['#mediaukkiedagen'],
+      tags: ['#mediaukkiedagen', '#mud2027', '#mediaukkie', '#iedereenmediawijs', '@iedereenmediawijs', '#mediaopvoeding', '#mediawijsheid'],
+      csv: 'media-ukkie-dagen-vermeldingen.csv',
+    },
+  };
+  window.nmDag = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  window.nmPeriode = (c) => {
+    if (!c.start || !c.eind) return { start: '', eind: '', van: '', tot: '' };
+    return { start: c.start, eind: c.eind, van: c.van || window.nmDag(c.start, -14), tot: c.tot || window.nmDag(c.eind, 14) };
+  };
+  window.nmDatumLabel = (iso) => {
+    if (!iso) return '';
+    const M = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+    const d = new Date(iso + 'T00:00:00Z');
+    return d.getUTCDate() + ' ' + M[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  };
+  // welke vermeldingen bij een campagne horen (verborgen vermeldingen tellen niet mee)
+  window.nmVan = (c, vermeldingen) => vermeldingen.filter((r) => r && r.onderwerp === c.naam && r.verborgen !== true);
 
-  dash.calc('wvdm_per_dag', {
-    inputs: ['vermeldingen'],
-    title: 'WvdM 2026: per dag',
-    description: 'Aantal vermeldingen met datum per dag en per kanaal, 23 okt t/m 27 nov 2026.',
-    fn: (vermeldingen) => {
-      const v0 = vermeldingen.filter((r) => r.onderwerp === 'Week van de Mediawijsheid 2026');
-      const rows = [];
-      for (let t = Date.UTC(2026, 9, 23); t <= Date.UTC(2026, 10, 27); t += 864e5) {
-        const datum = new Date(t).toISOString().slice(0, 10);
-        const r = { datum, totaal: 0 };
-        for (const k of ['Website', 'Instagram', 'Facebook', 'LinkedIn']) {
-          r[k] = v0.filter((v) => v.datum === datum && v.kanaal === k).length;
-          r.totaal += r[k];
+  Object.values(window.NM_CAMPAGNES).forEach((c) => {
+    const p = c.voorvoegsel;
+    const kanalen = ['Website', 'Instagram', 'Facebook', 'LinkedIn'];
+    const per = window.nmPeriode(c);
+    const inCampagne = (r) => !!(per.start && r.datum && r.datum >= per.start && r.datum <= per.eind);
+
+    dash.calc(p + '_per_kanaal', {
+      inputs: ['vermeldingen'],
+      title: c.naam + ': per kanaal',
+      description: 'Aantal vermeldingen per kanaal, totaal en tijdens de campagne.',
+      fn: (vermeldingen) => {
+        const v0 = window.nmVan(c, vermeldingen);
+        return kanalen.map((kanaal) => {
+          const v = v0.filter((r) => r.kanaal === kanaal);
+          const campagne = v.filter(inCampagne).length;
+          return { kanaal, totaal: v.length, campagne, campagneweek: campagne };
+        });
+      },
+    });
+
+    dash.calc(p + '_per_dag', {
+      inputs: ['vermeldingen'],
+      title: c.naam + ': per dag',
+      description: 'Aantal vermeldingen met datum per dag en per kanaal, twee weken voor tot twee weken na de campagne.',
+      fn: (vermeldingen) => {
+        const v0 = window.nmVan(c, vermeldingen).filter((r) => r.datum);
+        let van = per.van, tot = per.tot;
+        if (!van) { // nog geen campagnedata: de periode waarin de vermeldingen vallen
+          const data = v0.map((r) => r.datum).sort();
+          if (!data.length) return [];
+          van = data[0]; tot = data[data.length - 1];
         }
-        rows.push(r);
-      }
-      return rows;
-    },
-  });
+        const rows = [];
+        for (let t = Date.parse(van + 'T00:00:00Z'); t <= Date.parse(tot + 'T00:00:00Z'); t += 864e5) {
+          const datum = new Date(t).toISOString().slice(0, 10);
+          const r = { datum, totaal: 0 };
+          for (const k of kanalen) {
+            r[k] = v0.filter((v) => v.datum === datum && v.kanaal === k).length;
+            r.totaal += r[k];
+          }
+          rows.push(r);
+        }
+        return rows;
+      },
+    });
 
-  dash.calc('wvdm_totaal', {
-    inputs: ['vermeldingen'],
-    title: 'WvdM 2026: totalen',
-    description: 'Totaal, opsplitsing (Week van de Mediawijsheid, MediaMasters, #wvdm), stand en drukste dagen.',
-    fn: (vermeldingen) => {
-      const v0 = vermeldingen.filter((r) => r.onderwerp === 'Week van de Mediawijsheid 2026');
-      const tags = (r) => String(r.hashtags || '').toLowerCase().split(/\s+/).filter(Boolean);
-      const piekVan = (rows) => {
-        const telling = {};
-        rows.filter((r) => r.datum).forEach((r) => { telling[r.datum] = (telling[r.datum] || 0) + 1; });
-        const p = Object.entries(telling).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0];
-        const rij = p ? rows.find((r) => r.datum === p[0]) : null;
-        return { label: rij ? rij.datum_label : '', aantal: p ? p[1] : 0 };
-      };
-      const mm = v0.filter((r) => r.mediamasters === true);
-      const tag = v0.filter((r) => tags(r).some((t) => t === '#wvdm' || t === '#wvdm2026'));
-      const stand = v0.filter((r) => r.gevonden_op).sort((a, b) => b.gevonden_op.localeCompare(a.gevonden_op))[0];
-      const a = piekVan(v0), b = piekVan(tag);
-      const inWeek = (r) => r.datum && r.datum >= '2026-11-06' && r.datum <= '2026-11-13';
-      return [{
-        stand_label: stand ? stand.gevonden_op_label : '',
-        totaal: v0.length,
-        wvdm_aantal: v0.length - mm.length,
-        mm_totaal: mm.length,
-        mm_campagneweek: mm.filter(inWeek).length,
-        hashtag_totaal: tag.length,
-        piek_datum_label: a.label,
-        piek_aantal: a.aantal,
-        hashtag_piek_datum_label: b.label,
-        hashtag_piek_aantal: b.aantal,
-      }];
-    },
-  });
+    dash.calc(p + '_totaal', {
+      inputs: ['vermeldingen'],
+      title: c.naam + ': totalen',
+      description: 'Totaal, opsplitsing, stand en drukste dag.',
+      fn: (vermeldingen) => {
+        const v0 = window.nmVan(c, vermeldingen);
+        const tags = (r) => String(r.hashtags || '').toLowerCase().split(/\s+/).filter(Boolean);
+        const piekVan = (rows) => {
+          const telling = {};
+          rows.filter((r) => r.datum).forEach((r) => { telling[r.datum] = (telling[r.datum] || 0) + 1; });
+          const pk = Object.entries(telling).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0];
+          const rij = pk ? rows.find((r) => r.datum === pk[0]) : null;
+          return { label: rij ? rij.datum_label : '', aantal: pk ? pk[1] : 0 };
+        };
+        const mm = c.mm ? v0.filter((r) => r.mediamasters === true) : [];
+        const tag = v0.filter((r) => tags(r).some((t) => c.kerntags.includes(t)));
+        const stand = v0.filter((r) => r.gevonden_op).sort((a, b) => b.gevonden_op.localeCompare(a.gevonden_op))[0];
+        const a = piekVan(v0), b = piekVan(tag);
+        return [{
+          stand_label: stand ? stand.gevonden_op_label : (v0.length ? '' : 'nu'),
+          totaal: v0.length,
+          wvdm_aantal: v0.length - mm.length,
+          mm_totaal: mm.length,
+          mm_campagneweek: mm.filter(inCampagne).length,
+          campagne: v0.filter(inCampagne).length,
+          periode_label: per.start ? window.nmDatumLabel(per.start).replace(/ \d{4}$/, '') + ' t/m ' + window.nmDatumLabel(per.eind) : 'data volgen',
+          hashtag_totaal: tag.length,
+          piek_datum_label: a.label || 'nog geen',
+          piek_aantal: a.aantal,
+          hashtag_piek_datum_label: b.label,
+          hashtag_piek_aantal: b.aantal,
+        }];
+      },
+    });
 
-  dash.calc('wvdm_hashtags', {
-    inputs: ['vermeldingen'],
-    title: 'WvdM 2026: hashtags en tags',
-    description: 'Aantal vermeldingen per gevolgde hashtag of tag, van veel naar weinig.',
-    fn: (vermeldingen) => {
-      const lijst = ['#wvdm', '#wvdm2026', '#weekvandemediawijsheid', '#gezondmetjescherm', '#mediamasters', '#mediamastersnl', '#iedereenmediawijs', '@iedereenmediawijs', '@mediamastersnl', '#mediawijsheid', '#schermtijd', '#digitalebalans'];
-      const v0 = vermeldingen.filter((r) => r.onderwerp === 'Week van de Mediawijsheid 2026');
-      return lijst.map((tag) => ({ tag, aantal: v0.filter((r) => String(r.hashtags || '').toLowerCase().split(/\s+/).includes(tag)).length }))
-        .sort((a, b) => b.aantal - a.aantal || lijst.indexOf(a.tag) - lijst.indexOf(b.tag));
-    },
-  });
+    dash.calc(p + '_hashtags', {
+      inputs: ['vermeldingen'],
+      title: c.naam + ': hashtags en tags',
+      description: 'Aantal vermeldingen per gevolgde hashtag of tag, van veel naar weinig.',
+      fn: (vermeldingen) => {
+        const lijst = c.tags;
+        const v0 = window.nmVan(c, vermeldingen);
+        return lijst.map((tag) => ({ tag, aantal: v0.filter((r) => String(r.hashtags || '').toLowerCase().split(/\s+/).includes(tag)).length }))
+          .sort((a, b) => b.aantal - a.aantal || lijst.indexOf(a.tag) - lijst.indexOf(b.tag));
+      },
+    });
 
-  dash.calc('wvdm_recent', {
-    inputs: ['vermeldingen'],
-    title: 'WvdM 2026: meest recent',
-    description: 'De dertig nieuwste vermeldingen met datum, zonder doorplaatsingen.',
-    fn: (vermeldingen) => vermeldingen
-      .filter((r) => r.onderwerp === 'Week van de Mediawijsheid 2026' && r.datum && r.soort !== 'Doorplaatsing')
-      .sort((a, b) => b.datum.localeCompare(a.datum) || b.id.localeCompare(a.id))
-      .slice(0, 30)
-      .map((r) => ({ id: r.id, datum_label: r.datum_label, kanaal: r.kanaal, bron: r.bron, titel: r.titel, samenvatting: r.samenvatting, url: r.url, afbeelding: r.afbeelding || '' })),
-  });
+    dash.calc(p + '_recent', {
+      inputs: ['vermeldingen'],
+      title: c.naam + ': meest recent',
+      description: 'De dertig nieuwste vermeldingen met datum, zonder doorplaatsingen.',
+      fn: (vermeldingen) => window.nmVan(c, vermeldingen)
+        .filter((r) => r.datum && r.soort !== 'Doorplaatsing')
+        .sort((a, b) => b.datum.localeCompare(a.datum) || b.id.localeCompare(a.id))
+        .slice(0, 30)
+        .map((r) => ({ id: r.id, datum_label: r.datum_label, kanaal: r.kanaal, bron: r.bron, titel: r.titel, samenvatting: r.samenvatting, url: r.url, afbeelding: r.afbeelding || '' })),
+    });
 
-  dash.calc('wvdm_overig', {
-    inputs: ['wvdm_recent', 'vermeldingen'],
-    title: 'WvdM 2026: overige berichten',
-    description: 'Alle vermeldingen voor de totaal-lichtkrant: nieuwste eerst, zonder datum achteraan, zonder doorplaatsingen.',
-    fn: (wvdm_recent, vermeldingen) => {
-      const top = new Set(wvdm_recent.map((r) => r.id));
-      return vermeldingen
-        .filter((r) => r.onderwerp === 'Week van de Mediawijsheid 2026' && r.soort !== 'Doorplaatsing')
+    dash.calc(p + '_overig', {
+      inputs: ['vermeldingen'],
+      title: c.naam + ': overige berichten',
+      description: 'Alle vermeldingen voor de totaal-lichtkrant: nieuwste eerst, zonder datum achteraan, zonder doorplaatsingen.',
+      fn: (vermeldingen) => window.nmVan(c, vermeldingen)
+        .filter((r) => r.soort !== 'Doorplaatsing')
         .sort((a, b) => (b.datum || '').localeCompare(a.datum || '') || b.id.localeCompare(a.id))
-        .map((r) => ({ id: r.id, datum_label: r.datum_label, kanaal: r.kanaal, bron: r.bron, titel: r.titel, url: r.url, afbeelding: r.afbeelding || '' }));
-    },
+        .map((r) => ({ id: r.id, datum_label: r.datum_label, kanaal: r.kanaal, bron: r.bron, titel: r.titel, url: r.url, afbeelding: r.afbeelding || '' })),
+    });
   });
 
   document.querySelectorAll('.nm-swatch').forEach((s) => { s.style.background = window.NM_COLORS[+s.dataset.i]; });
@@ -554,6 +729,7 @@
     sel.addEventListener('change', () => {
       document.querySelectorAll('.nm-topic, .nm-bg').forEach((t) => { t.hidden = t.dataset.onderwerp !== sel.value; });
       window.nmTitel(sel);
+      setTimeout(() => ['kpi', 'recent', 'ticker', 'chart', 'hashtags', 'tabel', 'bijgewerkt', 'bg', 'logo', 'camplogo', 'mmlogo'].forEach((n) => { try { dash.draw(n); } catch (e) { /* onderdeel bestaat niet */ } }), 0);
     });
   });
 
@@ -577,12 +753,21 @@
   };
 
   window.nmFilter = { kanaal: '', thema: '', q: '' };
+  window.nmFilters = {};
+  window.nmFilterVan = (el) => {
+    const t = el && el.closest ? el.closest('.nm-topic') : null;
+    const k = t ? t.dataset.onderwerp : 'wvdm2026';
+    if (!window.nmFilters[k]) window.nmFilters[k] = k === 'wvdm2026' ? window.nmFilter : { kanaal: '', thema: '', q: '' };
+    return window.nmFilters[k];
+  };
 
   // de berichten volgens het huidige filter, nieuwste eerst (voor de tabel en de download)
-  window.nmSelectie = (alle) => {
-    const f = window.nmFilter || { kanaal: '', thema: '', q: '' };
+  window.nmSelectie = (alle, el) => {
+    const f = window.nmFilterVan(el);
+    const t = el && el.closest ? el.closest('.nm-topic') : null;
+    const naam = t && t.dataset.naam ? t.dataset.naam : 'Week van de Mediawijsheid 2026';
     return alle
-      .filter((r) => r.onderwerp === 'Week van de Mediawijsheid 2026')
+      .filter((r) => r.onderwerp === naam && r.verborgen !== true)
       .filter((r) => !f.kanaal || r.kanaal === f.kanaal)
       .filter((r) => !f.thema || (f.thema === 'mm' ? r.mediamasters === true : r.mediamasters !== true))
       .filter((r) => !f.q || (String(r.bron) + ' ' + String(r.titel) + ' ' + String(r.soort)).toLowerCase().includes(f.q))
@@ -601,20 +786,21 @@
       if (/^[=+\-@]/.test(s)) s = "'" + s;
       return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
-    const rijen = window.nmSelectie(d.data);
+    const rijen = window.nmSelectie(d.data, knop);
+    const camp = (window.NM_CAMPAGNES || {})[(knop.closest('.nm-topic') || {}).dataset ? knop.closest('.nm-topic').dataset.onderwerp : ''] || {};
     const tekst = [kolommen.map((k) => k[0]).join(';')].concat(rijen.map((r) => kolommen.map((k) => cel(r[k[1]])).join(';'))).join('\r\n');
     try {
       const blob = new Blob(['\ufeff' + tekst], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'week-van-de-mediawijsheid-2026-vermeldingen.csv';
+      const a = document.createElement('a'); a.href = url; a.download = camp.csv || 'vermeldingen.csv';
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       if (melding) melding.textContent = rijen.length + ' berichten gedownload.';
     } catch (e) { if (melding) melding.textContent = 'Downloaden lukt hier niet. Probeer het op nmdashboard.oirik.com.'; }
   }));
-  document.querySelectorAll('.nm-kanaal').forEach((s) => s.addEventListener('change', () => { window.nmFilter.kanaal = s.value; dash.draw('tabel'); }));
-  document.querySelectorAll('.nm-thema').forEach((s) => s.addEventListener('change', () => { window.nmFilter.thema = s.value; dash.draw('tabel'); }));
-  document.querySelectorAll('.nm-search').forEach((s) => s.addEventListener('input', () => { window.nmFilter.q = s.value.trim().toLowerCase(); dash.draw('tabel'); }));
+  document.querySelectorAll('.nm-kanaal').forEach((s) => s.addEventListener('change', () => { window.nmFilterVan(s).kanaal = s.value; dash.draw('tabel'); }));
+  document.querySelectorAll('.nm-thema').forEach((s) => s.addEventListener('change', () => { window.nmFilterVan(s).thema = s.value; dash.draw('tabel'); }));
+  document.querySelectorAll('.nm-search').forEach((s) => s.addEventListener('input', () => { window.nmFilterVan(s).q = s.value.trim().toLowerCase(); dash.draw('tabel'); }));
 </script>
 
 <script>
@@ -857,7 +1043,7 @@
       return st;
     },
     update: (el, st) => {
-      const d = dash.data('wvdm_recent');
+      const d = dash.data((el.dataset.source || 'wvdm_recent').split(' ')[0]);
       el.replaceChildren();
       st.loop = false; st.half = 0;
       if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
@@ -870,6 +1056,7 @@
         } else { el.textContent = '—'; }
         return;
       }
+      if (!d.data.length) { const l = document.createElement('p'); l.className = 'nm-leeg'; l.textContent = 'Nog geen vermeldingen gevonden.'; el.append(l); return; }
       d.data.forEach((r) => el.append(window.nmKaart(r)));
       const n = d.data.length;
       if (!st.reduce && n > 0 && el.scrollWidth > el.clientWidth + 20) {
@@ -929,7 +1116,7 @@
       return st;
     },
     update: (el, st) => {
-      const d = dash.data('wvdm_overig');
+      const d = dash.data((el.dataset.source || 'wvdm_overig').split(' ')[0]);
       el.replaceChildren();
       st.loop = false;
       if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
@@ -966,6 +1153,7 @@
         });
         return box;
       };
+      if (!d.data.length) { const l = document.createElement('p'); l.className = 'nm-leeg'; l.textContent = 'Nog geen vermeldingen gevonden.'; el.append(l); return; }
       el.append(lijst(false));
       if (!st.reduce && el.scrollHeight > el.clientHeight + 20) { el.append(lijst(true)); st.loop = true; }
       st.pos = Math.min(st.pos, el.scrollHeight / 2); el.scrollTop = st.pos; st.lastSet = el.scrollTop;
@@ -1017,7 +1205,7 @@
 
 <script>
   dash.draw('hashtags', (el) => {
-    const d = dash.data('wvdm_hashtags');
+    const d = dash.data(el.dataset.source || 'wvdm_hashtags');
     el.replaceChildren();
     if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
     el.classList.remove('dash-skeleton');
@@ -1051,7 +1239,9 @@
   const NM_EIND = '2026-11-13';
 
   dash.draw('chart', (el) => {
-    const d = dash.data('wvdm_per_dag');
+    const d = dash.data(el.dataset.source || 'wvdm_per_dag');
+    const camp = (window.NM_CAMPAGNES || {})[el.dataset.campagne || 'wvdm2026'] || {};
+    const periode = window.nmPeriode ? window.nmPeriode(camp) : { start: NM_START, eind: NM_EIND };
     el.replaceChildren();
     if (d.status !== 'ok') {
       if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
@@ -1065,6 +1255,7 @@
     }
     el.classList.remove('dash-skeleton');
     const rows = d.data;
+    if (!rows.length) { const l = document.createElement('p'); l.className = 'nm-leeg'; l.textContent = 'Nog geen vermeldingen met een datum.'; el.append(l); return; }
     const kanalen = window.NM_KANALEN;
     const W = Math.max(280, el.clientWidth || 500), H = 220;
     const m = { t: 24, r: 6, b: 26, l: 8 };
@@ -1080,11 +1271,11 @@
     const x = d3.scaleBand(rows.map((r) => r.datum), [m.l, W - m.r]).paddingInner(0.25).paddingOuter(0.1);
     const bw = x.bandwidth();
 
-    if (x(NM_START) !== undefined && x(NM_EIND) !== undefined) {
-      const x0 = x(NM_START) - x.step() * x.paddingInner() / 2;
-      const x1 = x(NM_EIND) + bw + x.step() * x.paddingInner() / 2;
+    if (periode.start && x(periode.start) !== undefined && x(periode.eind) !== undefined) {
+      const x0 = x(periode.start) - x.step() * x.paddingInner() / 2;
+      const x1 = x(periode.eind) + bw + x.step() * x.paddingInner() / 2;
       svg.append('rect').attr('x', x0).attr('y', m.t - 20).attr('width', x1 - x0).attr('height', H - m.b - m.t + 20).attr('fill', '#ffffff').attr('opacity', 0.06).attr('rx', 3);
-      svg.append('text').attr('x', x0 + 6).attr('y', m.t - 6).text('Campagneweek');
+      svg.append('text').attr('x', x0 + 6).attr('y', m.t - 6).text(el.dataset.campagne === 'mud' ? 'Campagne' : 'Campagneweek');
     }
 
     const g = svg.append('g');
@@ -1122,7 +1313,7 @@
       .on('mouseenter', (ev, r) => {
         hl.attr('x', x(r.datum) - 2).attr('width', bw + 4).attr('y', m.t).attr('height', H - m.b - m.t).attr('opacity', 0.06);
         tip.replaceChildren();
-        const dt = document.createElement('div'); dt.className = 'nm-tip-date'; dt.textContent = nmLabel(r.datum) + ' 2026'; tip.append(dt);
+        const dt = document.createElement('div'); dt.className = 'nm-tip-date'; dt.textContent = nmLabel(r.datum) + ' ' + r.datum.slice(0, 4); tip.append(dt);
         kanalen.forEach((k, i) => {
           const row = document.createElement('div'); row.className = 'nm-tip-row';
           const sw = document.createElement('i'); sw.className = 'nm-swatch'; sw.style.background = window.NM_COLORS[i];
@@ -1146,9 +1337,10 @@
   dash.draw('tabel', (tb) => {
     const d = dash.data('vermeldingen');
     tb.replaceChildren();
-    const leeg = document.querySelectorAll('.nm-empty');
+    const t = tb.closest('.nm-topic');
+    const leeg = t ? t.querySelectorAll('.nm-empty') : document.querySelectorAll('.nm-empty');
     if (d.status !== 'ok') { leeg.forEach((p) => { p.hidden = true; }); return; }
-    const rows = window.nmSelectie(d.data);
+    const rows = window.nmSelectie(d.data, tb);
     rows.forEach((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = r.id;
       const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt == null ? '' : String(txt); tr.append(c); return c; };
