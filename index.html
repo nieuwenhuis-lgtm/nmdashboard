@@ -51,5 +51,12 @@
     </ul>
   </div>
 </main>
+<script>
+  // altijd de nieuwste versie van het dashboard openen (de browser bewaart pagina's anders tot 10 minuten)
+  document.querySelectorAll('a.nm-tegel').forEach((a) => {
+    const [pad, hash] = a.getAttribute('href').split('#');
+    a.href = pad + '?v=' + Math.floor(Date.now() / 60000) + (hash ? '#' + hash : '');
+  });
+</script>
 </body>
 </html>

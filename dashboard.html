@@ -1710,6 +1710,7 @@
     };
     kies();
     window.addEventListener('hashchange', kies);
+    document.querySelectorAll('a.nm-home').forEach((a) => { a.href = './?v=' + Math.floor(Date.now() / 60000); });
     sel.addEventListener('change', () => { try { history.replaceState(null, '', '#' + sel.value); } catch (e) { /* adres niet aan te passen */ } });
   })();
 </script>
