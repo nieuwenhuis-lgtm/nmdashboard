@@ -286,6 +286,8 @@
   @media (max-width: 640px) { .nm-campnaam { width: 110px; height: 96px; padding: 7px; border-radius: 14px; } }
   /* Monitor Mediaopvoeding: neutraal licht thema */
   .nm-camptekst { display: flex; align-items: center; justify-content: center; text-align: center; width: 170px; height: 110px; padding: 10px; box-sizing: border-box; border-radius: 14px; background: #fff; border: 1px solid var(--nm-line); color: #1b1f27; font-weight: 700; font-size: 20px; line-height: 1.2; }
+  .nm-mmocover { display: block; height: 120px; width: auto; border-radius: 6px; box-shadow: 0 1px 3px rgba(20,25,35,.12), 0 6px 16px rgba(20,25,35,.12); }
+  @media (max-width: 640px) { .nm-mmocover { height: 90px; } }
   @media (max-width: 640px) { .nm-camptekst { width: 130px; height: 86px; font-size: 16px; } }
   .nm-vrolijk, .nm-kaart-beeld.nm-vrolijk { text-shadow: none; } .nm-kaart-beeld.nm-vrolijk .nm-letter { color: rgba(27,31,39,.8); }
   .nm-bg-mmo { background: none; } .nm-bg-mmo::after { display: none; }
@@ -603,7 +605,7 @@
       <p class="nm-line"><span class="nm-fine">Publicatieweek: <span data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="periode_label">—</span><span class="nm-dot">·</span>Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
     </section>
       <div class="nm-logos">
-        <span class="nm-camptekst">Monitor<br>Mediaopvoeding</span>
+        <img class="nm-mmocover" src="assets/cover-mmo.jpg" alt="Omslag Monitor Mediaopvoeding kinderen 7 t/m 15 jaar 2026" width="85" height="120">
       </div>
     </div>
 
