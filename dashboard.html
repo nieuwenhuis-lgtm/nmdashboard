@@ -294,7 +294,12 @@
   @media (max-width: 640px) { .nm-camptekst { width: 130px; height: 86px; font-size: 16px; } }
   .nm-vrolijk, .nm-kaart-beeld.nm-vrolijk { text-shadow: none; } .nm-kaart-beeld.nm-vrolijk .nm-letter { color: var(--nm-letter, rgba(27,31,39,.8)); }
   /* Media Ukkie Dagen: licht thema in de kleuren van de campagne */
-  .nm-page.nm-licht[data-onderwerp="mud"] { --nm-panel: #ffffff; }
+  .nm-page.nm-licht[data-onderwerp="mud"] { --nm-panel: rgba(255,255,255,.8); }
+  .nm-licht[data-onderwerp="mud"] .nm-feed { background: var(--nm-panel); }
+  .nm-licht[data-onderwerp="mud"] .nm-card, .nm-licht[data-onderwerp="mud"] .nm-intro, .nm-licht[data-onderwerp="mud"] .nm-feed { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .nm-licht[data-onderwerp="mud"] .nm-table th { background: #ffffff; }
+  .nm-licht[data-onderwerp="mud"] .nm-ticker-wrap::before, .nm-licht[data-onderwerp="mud"] .nm-ticker-wrap::after { display: none; }
+  .nm-licht[data-onderwerp="mud"] .nm-ticker { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }
   .nm-licht[data-onderwerp="mud"] .nm-feed h2, .nm-licht[data-onderwerp="mud"] .nm-intro .nm-line b.nm-aantal { color: #d7262b; }
   .nm-licht .nm-bg-mud::after { background: linear-gradient(90deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.6) 50%, rgba(255,255,255,.35) 100%); }
   @media (max-width: 760px) { .nm-licht .nm-bg-mud::after { background: rgba(255,255,255,.7); } }
