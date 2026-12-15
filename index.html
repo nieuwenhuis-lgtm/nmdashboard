@@ -213,7 +213,9 @@
   .nm-table .nm-c-kanaal { white-space: nowrap; padding-left: 4px; }
   .nm-table .nm-c-kanaal, .nm-table .nm-hide { width: 1%; white-space: nowrap; }
   .nm-table .nm-c-datum { width: 1%; min-width: 6.4em; white-space: normal; }
-  @media (min-width: 641px) { .nm-table th:nth-child(2) { width: 24%; } }
+  @media (min-width: 641px) { .nm-table th:nth-child(3) { width: 24%; } }
+  .nm-table .nm-c-nr { width: 1%; white-space: nowrap; text-align: right; padding-right: 4px; color: var(--nm-muted); font-variant-numeric: tabular-nums; }
+  .nm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .nm-kaart, .nm-trow, .nm-trow .nm-ttile, .nm-table tbody td { transition: none; } .nm-recent .nm-kaart:hover, .nm-kaart:hover, .nm-trow:hover .nm-ttile { transform: none; } }
   @media (max-width: 760px) { .nm-bg { background-position: 84% top; } }
   @media (max-width: 640px) { .nm-logos { gap: 10px; } .nm-mmlogo { width: 111px; height: 54px; } }
@@ -435,6 +437,7 @@
         <table class="nm-table" data-source="vermeldingen" data-row-key="id">
           <thead>
             <tr>
+              <th class="nm-c-nr" scope="col"><span aria-hidden="true">#</span><span class="nm-sr">Nummer</span></th>
               <th data-field="titel">Bericht (link)</th>
               <th data-field="bron">Bron</th>
               <th class="nm-c-datum" data-field="datum_label">Datum</th>
@@ -561,6 +564,7 @@
         <table class="nm-table" data-source="vermeldingen" data-row-key="id">
           <thead>
             <tr>
+              <th class="nm-c-nr" scope="col"><span aria-hidden="true">#</span><span class="nm-sr">Nummer</span></th>
               <th data-field="titel">Bericht (link)</th>
               <th data-field="bron">Bron</th>
               <th class="nm-c-datum" data-field="datum_label">Datum</th>
@@ -682,6 +686,7 @@
         <table class="nm-table" data-source="vermeldingen" data-row-key="id">
           <thead>
             <tr>
+              <th class="nm-c-nr" scope="col"><span aria-hidden="true">#</span><span class="nm-sr">Nummer</span></th>
               <th data-field="titel">Bericht (link)</th>
               <th data-field="bron">Bron</th>
               <th class="nm-c-datum" data-field="datum_label">Datum</th>
@@ -1519,9 +1524,10 @@
     const leeg = t ? t.querySelectorAll('.nm-empty') : document.querySelectorAll('.nm-empty');
     if (d.status !== 'ok') { leeg.forEach((p) => { p.hidden = true; }); return; }
     const rows = window.nmSelectie(d.data, tb);
-    rows.forEach((r) => {
+    rows.forEach((r, i) => {
       const tr = document.createElement('tr'); tr.dataset.key = r.id;
       const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt == null ? '' : String(txt); tr.append(c); return c; };
+      td(rows.length - i, 'nm-c-nr'); // nummer: bovenaan het hoogste (nieuwste), onderaan 1
       const c = document.createElement('td');
       if (typeof r.url === 'string' && r.url.startsWith('https://')) c.append(window.nmLink(r, 'nm-tlink'));
       else { c.textContent = r.titel; }
