@@ -7,8 +7,11 @@ Openbaar dashboard dat laat zien hoe campagnes en onderwerpen online leven. Eers
 | Bestand | Wat het is |
 |---|---|
 | `index.html` | Startpagina: "Kies een dashboard" met een tegel per dashboard |
-| `dashboard.html` | De dashboards zelf; `dashboard.html#wvdm2026`, `#mud` of `#mmo` opent direct het juiste onderwerp |
-| `data/vermeldingen.json` | Alle gevonden vermeldingen. Wordt automatisch bijgewerkt. |
+| `dashboard.html` | De dashboards zelf; `dashboard.html#wvdm2026`, `#mud`, `#mdi` of `#mmo` opent direct het juiste onderwerp |
+| `data/week-van-de-mediawijsheid-2026.json` | Vermeldingen Week van de Mediawijsheid 2026 (`#wvdm2026`) |
+| `data/media-ukkie-dagen.json` | Vermeldingen Media Ukkie Dagen (`#mud`) |
+| `data/mediadiamant.json` | Vermeldingen MediaDiamant (`#mdi`) |
+| `data/monitor-mediaopvoeding.json` | Vermeldingen Monitor Mediaopvoeding (`#mmo`) |
 | `assets/logo.svg` | Logo Netwerk Mediawijsheid |
 | `assets/bg-wvdm2026.jpg` | Achtergrondfoto voor de rubriek Week van de Mediawijsheid 2026 |
 | `assets/dash-shim.js` | Laadt de gegevens en tekent de onderdelen (slaat verborgen vermeldingen over) |
@@ -19,15 +22,26 @@ Openbaar dashboard dat laat zien hoe campagnes en onderwerpen online leven. Eers
 Settings → Pages → Source: *Deploy from a branch* → branch `main`, map `/ (root)` → Save.
 Het dashboard staat op `https://nmdashboard.oirik.com/` (eigen domein, ingesteld via het bestand `CNAME` en een CNAME-record bij TransIP).
 
+## Gegevens: één bestand per monitor
+
+Elke monitor heeft een eigen bestand in `data/` (zie de tabel hierboven). Het dashboard laadt alleen het bestand van de gekozen monitor.
+
+- Een zoekronde voor een monitor schrijft **alleen** naar het bestand van die monitor. Het oude gezamenlijke bestand `data/vermeldingen.json` bestaat niet meer.
+- Elke regel houdt het veld `onderwerp` met de naam van de monitor (bijvoorbeeld `"Media Ukkie Dagen"`).
+- De `id`'s (w/a/i/f/l + nummer) zijn uniek over **alle** bestanden samen: kies een nieuw nummer dat hoger is dan het hoogste nummer met dat voorvoegsel in alle bestanden.
+- Geen dubbele links binnen een bestand. Laat de velden `verborgen` en `handmatig` met rust.
+- Opmaak: `json.dump(lijst, f, ensure_ascii=False, indent=0)`.
+- De dataset van het dashboard in Claude blijft één gezamenlijke lijst van alle monitors.
+
 ## Een rubriek toevoegen
 
-Nieuwe vermeldingen krijgen een eigen `onderwerp`, er komt een optie in het keuzemenu en een eigen achtergrondfoto in `assets/`.
+Nieuwe vermeldingen krijgen een eigen `onderwerp` en een eigen bestand in `data/`. Voeg dat bestand toe aan `BESTANDEN` in `assets/dash-shim.js` en aan `MONITORS` in `beheer/index.html`, en zet een optie in het keuzemenu en een eigen achtergrondfoto in `assets/`.
 
 ## Beheer (vermeldingen verbergen of toevoegen)
 
 Op `https://nmdashboard.oirik.com/beheer/` kun je verkeerde vermeldingen verbergen en zelf berichten toevoegen.
 
-- De pagina schrijft via de GitHub-API rechtstreeks naar `data/vermeldingen.json`, met een eigen *fine-grained personal access token* (alleen deze repository, *Contents: Read and write*).
+- De pagina schrijft via de GitHub-API rechtstreeks naar het bestand van de gekozen monitor in `data/` (bovenaan kies je de monitor), met een eigen *fine-grained personal access token* (alleen deze repository, *Contents: Read and write*).
 - Die sleutel wordt in de browser versleuteld met een zelfgekozen wachtwoord (PBKDF2 + AES-GCM) en alleen op dat apparaat bewaard. Na 30 minuten zonder activiteit vergrendelt de pagina.
 - Verbergen = het veld `"verborgen": true`. De regel blijft in het bestand, zodat de automatische zoekronde hem niet opnieuw toevoegt; het dashboard telt en toont hem niet.
 - Handmatig toegevoegde regels krijgen `"handmatig": true`. De zoekronde laat beide velden met rust.

@@ -2,7 +2,6 @@
 // laadt de gegevens uit deze repository en tekent de onderdelen opnieuw als er iets verandert.
 (function () {
   const SOURCES = {
-    vermeldingen: { url: 'data/vermeldingen.json', type: 'json' },
     bg_wvdm2026: { url: 'assets/bg-wvdm2026.jpg?v=3', type: 'dataurl' },
     logo: { url: 'assets/logo.svg', type: 'dataurl' },
     logo_wvdm2026: { url: 'assets/logo-wvdm2026.svg', type: 'dataurl' },
@@ -15,6 +14,43 @@
   window.NM_EMBED = true; // op de eigen site: klik op een Instagram-tegel opent de officiële Instagram-weergave
   window.NM_IMAGES = true; // op de eigen site: uitgelichte afbeeldingen van websites tonen
   const VERVERS_MINUTEN = 15; // gegevens opnieuw ophalen terwijl de pagina open staat
+  // Eén databestand per monitor (sleutel = waarde in het keuzemenu Onderwerp).
+  // Het dashboard laadt alleen het bestand van de gekozen monitor; bij wisselen komt het volgende erbij.
+  const BESTANDEN = {
+    wvdm2026: 'data/week-van-de-mediawijsheid-2026.json',
+    mud: 'data/media-ukkie-dagen.json',
+    mdi: 'data/mediadiamant.json',
+    mmo: 'data/monitor-mediaopvoeding.json',
+  };
+  const delen = {};
+  let versie = 0;
+  let samengesteld = null;
+  function huidig() {
+    const s = document.querySelector('.nm-onderwerp');
+    return s && BESTANDEN[s.value] ? s.value : Object.keys(BESTANDEN)[0];
+  }
+  function laadDeel(k, force) {
+    if (delen[k] && !force) return;
+    if (!delen[k]) delen[k] = { status: 'loading', data: [] };
+    let bijgewerkt = '';
+    fetch(BESTANDEN[k] + '?t=' + Date.now(), { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error(r.status + ' ' + r.statusText); bijgewerkt = r.headers.get('Last-Modified') || ''; return r.json(); })
+      // Vermeldingen die via de beheerpagina zijn verborgen, telt en toont het dashboard niet.
+      .then((d) => { delen[k] = { status: 'ok', data: Array.isArray(d) ? d.filter((r) => !(r && r.verborgen === true)) : [], bijgewerkt }; versie++; redraw(); })
+      .catch((e) => { if (!force) { delen[k] = { status: 'error', data: [], message: String(e) }; versie++; redraw(); } });
+  }
+  function vermeldingen() {
+    const k = huidig();
+    laadDeel(k);
+    const d = delen[k];
+    if (d.status !== 'ok') return { status: d.status, data: [], message: d.message };
+    if (!samengesteld || samengesteld.versie !== versie || samengesteld.k !== k) {
+      const alle = [];
+      Object.keys(delen).forEach((x) => { if (delen[x].status === 'ok') alle.push(...delen[x].data); });
+      samengesteld = { versie, k, uit: { status: 'ok', data: alle, bijgewerkt: d.bijgewerkt } };
+    }
+    return samengesteld.uit;
+  }
   const store = {};
   const calcs = {};
   const draws = {};
@@ -39,6 +75,7 @@
   }
 
   function data(id) {
+    if (id === 'vermeldingen') return vermeldingen();
     const c = calcs[id];
     if (c) {
       const ins = c.inputs.map(data);
@@ -81,6 +118,6 @@
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - w) > 20) { w = window.innerWidth; redraw(); } });
     document.querySelectorAll('.nm-onderwerp').forEach((s) => s.addEventListener('change', () => setTimeout(redraw, 0)));
-    setInterval(() => load('vermeldingen', true), VERVERS_MINUTEN * 60 * 1000);
+    setInterval(() => Object.keys(delen).forEach((k) => laadDeel(k, true)), VERVERS_MINUTEN * 60 * 1000);
   });
 })();

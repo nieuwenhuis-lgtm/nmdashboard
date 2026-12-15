@@ -107,6 +107,7 @@
   <!-- Beheer -->
   <div id="scherm-beheer" hidden style="display:grid;gap:20px">
     <div class="balk">
+      <div class="rij" style="margin-bottom:8px"><label style="display:flex;align-items:center;gap:8px">Monitor <select id="m-monitor"></select></label><span class="stil" id="m-uitleg"></span></div>
       <div class="rij" style="justify-content:space-between">
         <div class="stil" id="status">Laden…</div>
         <div class="rij">
@@ -129,7 +130,7 @@
         <label class="breed">Korte samenvatting (één à twee zinnen, eigen woorden)<textarea id="n-sam"></textarea></label>
         <label>Hashtags/tags (gescheiden door spaties)<input type="text" id="n-tags" placeholder="#wvdm2026 #mediamasters"></label>
         <label>Afbeelding (https-link, alleen bij websites)<input type="url" id="n-beeld" placeholder="optioneel"></label>
-        <label class="vinkje breed"><input type="checkbox" id="n-mm"> Gaat echt over de game MediaMasters</label>
+        <label class="vinkje breed" id="n-mm-vak"><input type="checkbox" id="n-mm"> Gaat echt over de game MediaMasters</label>
         <div class="breed rij"><button class="hoofd" type="submit">Toevoegen aan de lijst</button><span class="stil">Daarna nog op <b>Opslaan</b> klikken.</span></div>
         <div class="breed melding fout" id="fout-nieuw" hidden></div>
       </form>
@@ -158,10 +159,17 @@
 (function () {
   'use strict';
   const REPO = 'nieuwenhuis-lgtm/nmdashboard';
-  const PAD = 'data/vermeldingen.json';
+  // Eén databestand per monitor. De id's zijn uniek over alle bestanden samen.
+  const MONITORS = [
+    { k: 'wvdm2026', naam: 'Week van de Mediawijsheid 2026', pad: 'data/week-van-de-mediawijsheid-2026.json', mm: true, tags: '#wvdm2026 #mediamasters' },
+    { k: 'mud', naam: 'Media Ukkie Dagen', pad: 'data/media-ukkie-dagen.json', tags: '#mediaukkiedagen #mud2027' },
+    { k: 'mdi', naam: 'MediaDiamant', pad: 'data/mediadiamant.json', tags: '#mediadiamant #mediaopvoeding' },
+    { k: 'mmo', naam: 'Monitor Mediaopvoeding', pad: 'data/monitor-mediaopvoeding.json', tags: '#monitormediaopvoeding #mediaopvoeding' },
+  ];
+  const KEUZE = 'nm-beheer-monitor-v1';
+  let monitor = MONITORS.find((m) => m.k === (localStorage.getItem(KEUZE) || '')) || MONITORS[0];
   const TAK = 'main';
   const OPSLAG = 'nm-beheer-sleutel-v1';
-  const ONDERWERP = 'Week van de Mediawijsheid 2026';
   const SLOT_NA_MINUTEN = 30;
   const MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const VELDEN = ['id', 'onderwerp', 'datum', 'datum_label', 'kanaal', 'bron', 'titel', 'soort', 'url', 'samenvatting', 'mediamasters', 'hashtags', 'gevonden_op', 'gevonden_op_label', 'afbeelding'];
@@ -229,7 +237,8 @@
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     return btoa(bin);
   }
-  async function haalBestand() {
+  async function haalBestand(pad) {
+    const PAD = pad || monitor.pad;
     const r = await gh('/repos/' + REPO + '/contents/' + PAD + '?ref=' + TAK + '&t=' + Date.now());
     if (r.status === 401) throw Object.assign(new Error('De GitHub-sleutel werkt niet meer (verlopen of ingetrokken).'), { sleutel: true });
     if (!r.ok) throw new Error('Kon de lijst niet ophalen (' + r.status + ').');
@@ -291,6 +300,22 @@
     if (scherm === 'slot') setTimeout(() => $('in-ww').focus(), 0);
     if (scherm === 'instellen') setTimeout(() => $('in-token').focus(), 0);
   }
+  function toegevoegdAantal() { return nieuwe.length; }
+  function zetMonitor() {
+    $('m-monitor').value = monitor.k;
+    $('m-uitleg').textContent = monitor.pad;
+    $('n-mm-vak').hidden = !monitor.mm;
+    $('n-tags').placeholder = monitor.tags;
+  }
+  $('m-monitor').innerHTML = MONITORS.map((m) => '<option value="' + m.k + '">' + m.naam + '</option>').join('');
+  $('m-monitor').addEventListener('change', () => {
+    const nieuw = MONITORS.find((m) => m.k === $('m-monitor').value) || MONITORS[0];
+    if (aantalWijzigingen()) { $('m-monitor').value = monitor.k; toonMelding('Sla eerst je wijzigingen op of gooi ze weg voordat je van monitor wisselt.', 'fout'); return; }
+    monitor = nieuw;
+    try { localStorage.setItem(KEUZE, monitor.k); } catch (e) { /* niet te bewaren */ }
+    zetMonitor(); rijen = []; zichtbaarAantal = 100; teken(); herlaad();
+  });
+  zetMonitor();
   function start() {
     if (!window.crypto || !crypto.subtle) {
       document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="melding fout">Deze browser ondersteunt de benodigde versleuteling niet. Open de pagina via https in een recente browser.</div>');
@@ -471,7 +496,7 @@
     const tags = $('n-tags').value.trim().toLowerCase().split(/[\s,]+/).filter(Boolean).map((t) => (t[0] === '#' || t[0] === '@') ? t : '#' + t).join(' ');
     const v = vandaag();
     nieuwe.unshift({
-      onderwerp: ONDERWERP,
+      onderwerp: monitor.naam,
       datum,
       datum_label: label(datum),
       kanaal,
@@ -480,7 +505,7 @@
       soort: $('n-soort').value,
       url,
       samenvatting: $('n-sam').value.trim(),
-      mediamasters: $('n-mm').checked,
+      mediamasters: !!monitor.mm && $('n-mm').checked,
       hashtags: tags,
       gevonden_op: v,
       gevonden_op_label: label(v),
@@ -507,7 +532,9 @@
           else if (r.verborgen === true) { delete r.verborgen; teruggezet++; }
         });
         const hoogste = {};
-        data.forEach((r) => { const m = /^([a-z]+)(\d+)$/.exec(r.id || ''); if (m) hoogste[m[1]] = Math.max(hoogste[m[1]] || 0, Number(m[2])); });
+        // id's zijn uniek over alle monitors: kijk ook in de andere bestanden
+        const anderen = toegevoegdAantal() ? await Promise.all(MONITORS.filter((m) => m !== monitor).map((m) => haalBestand(m.pad).then((x) => x.data).catch(() => { throw new Error('Kon ' + m.pad + ' niet lezen om een uniek id te kiezen. Probeer het zo nog eens.'); }))) : [];
+        data.concat(...anderen).forEach((r) => { const m = /^([a-z]+)(\d+)$/.exec(r.id || ''); if (m) hoogste[m[1]] = Math.max(hoogste[m[1]] || 0, Number(m[2])); });
         const bekend = new Set(data.map((r) => normUrl(r.url)));
         let toegevoegd = 0;
         nieuwe.slice().reverse().forEach((n) => {
@@ -528,10 +555,10 @@
         if (toegevoegd) delen.push(toegevoegd + ' toegevoegd');
         if (verborgen) delen.push(verborgen + ' verborgen');
         if (teruggezet) delen.push(teruggezet + ' teruggezet');
-        const r = await gh('/repos/' + REPO + '/contents/' + PAD, {
+        const r = await gh('/repos/' + REPO + '/contents/' + monitor.pad, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: 'Beheer: ' + delen.join(', '), content: codeerUtf8B64(naarTekst(data)), sha: b.sha, branch: TAK }),
+          body: JSON.stringify({ message: 'Beheer ' + monitor.naam + ': ' + delen.join(', '), content: codeerUtf8B64(naarTekst(data)), sha: b.sha, branch: TAK }),
         });
         if (r.status === 409 || r.status === 422) { if (poging < 3) continue; throw new Error('De lijst werd tegelijk ergens anders gewijzigd. Probeer het zo nog eens.'); }
         if (r.status === 401) throw new Error('De GitHub-sleutel werkt niet meer (verlopen of ingetrokken).');
