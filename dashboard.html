@@ -622,9 +622,9 @@
   <div class="nm-topic" data-onderwerp="mdi" data-naam="MediaDiamant" hidden>
     <div class="nm-introrow">
     <section class="nm-intro">
-      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Vermeldingen tot <b data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="stand_label">—</b>:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="totaal">—</b></span></span><span class="nm-dot">·</span><span class="nm-kv"><span class="nm-k">Tijdens de campagne:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="campagne">—</b></span></span></p>
+      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Vermeldingen tot <b data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="stand_label">—</b>:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="totaal">—</b></span></span></p>
       <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Drukste dag: <b data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="piek_datum_label">—</b><span class="nm-komma">,</span></span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="piek_aantal">—</b> vermeldingen</span></span></p>
-      <p class="nm-line"><span class="nm-fine">Campagne: <span data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="periode_label">—</span><span class="nm-dot">·</span>Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
+      <p class="nm-line"><span class="nm-fine">Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
     </section>
       <div class="nm-logos">
         <span class="nm-campnaam nm-mdinaam"><img class="nm-mdilogo" src="assets/logo-mediadiamant.svg" alt="MediaDiamant"></span>
@@ -648,34 +648,30 @@
     <div class="nm-compact">
       <section class="nm-card">
         <h2>Per kanaal</h2>
-        <p class="nm-note">Totaal gevonden, en hoeveel tijdens de campagne (<span data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="periode_label">—</span>).</p>
+        <p class="nm-note">Totaal gevonden per kanaal.</p>
         <div class="nm-tiles">
           <div class="nm-tile">
             <div class="nm-label"><i class="nm-swatch" data-i="0"></i>Websites</div>
             <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=Website">—</div>
-            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=Website">—</span> tijdens de campagne</div>
           </div>
           <div class="nm-tile">
             <div class="nm-label"><i class="nm-swatch" data-i="1"></i>Instagram</div>
             <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=Instagram">—</div>
-            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=Instagram">—</span> tijdens de campagne</div>
           </div>
           <div class="nm-tile">
             <div class="nm-label"><i class="nm-swatch" data-i="2"></i>Facebook</div>
             <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=Facebook">—</div>
-            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=Facebook">—</span> tijdens de campagne</div>
           </div>
           <div class="nm-tile">
             <div class="nm-label"><i class="nm-swatch" data-i="3"></i>LinkedIn</div>
             <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=LinkedIn">—</div>
-            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=LinkedIn">—</span> tijdens de campagne</div>
           </div>
         </div>
       </section>
 
       <section class="nm-card">
         <h2>Vermeldingen per dag</h2>
-        <p class="nm-note">Op publicatiedatum, over de periode waarin vermeldingen gevonden zijn. De laatste dagen lopen achter.</p>
+        <p class="nm-note">Op publicatiedatum. De laatste dagen lopen achter.</p>
         <div class="nm-legend">
           <span><i class="nm-swatch" data-i="0"></i>Websites</span>
           <span><i class="nm-swatch" data-i="1"></i>Instagram</span>
