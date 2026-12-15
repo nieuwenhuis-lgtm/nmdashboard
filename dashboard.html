@@ -292,7 +292,12 @@
   .nm-mmocover { display: block; height: 120px; width: auto; border-radius: 6px; box-shadow: 0 1px 3px rgba(20,25,35,.12), 0 6px 16px rgba(20,25,35,.12); }
   @media (max-width: 640px) { .nm-mmocover { height: 90px; } }
   @media (max-width: 640px) { .nm-camptekst { width: 130px; height: 86px; font-size: 16px; } }
-  .nm-vrolijk, .nm-kaart-beeld.nm-vrolijk { text-shadow: none; } .nm-kaart-beeld.nm-vrolijk .nm-letter { color: rgba(27,31,39,.8); }
+  .nm-vrolijk, .nm-kaart-beeld.nm-vrolijk { text-shadow: none; } .nm-kaart-beeld.nm-vrolijk .nm-letter { color: var(--nm-letter, rgba(27,31,39,.8)); }
+  /* Media Ukkie Dagen: licht thema in de kleuren van de campagne */
+  .nm-page.nm-licht[data-onderwerp="mud"] { --nm-bg: #fffcdd; --nm-panel2: #fff7c9; }
+  html:has(.nm-page.nm-licht[data-onderwerp="mud"]), html:has(.nm-page.nm-licht[data-onderwerp="mud"]) body { background: #fffcdd; }
+  .nm-licht[data-onderwerp="mud"] .nm-feed h2, .nm-licht[data-onderwerp="mud"] .nm-intro .nm-line b.nm-aantal { color: #d7262b; }
+  .nm-licht .nm-bg-mud { background: none; } .nm-licht .nm-bg-mud::after { display: none; }
   .nm-bg-mmo { background: none; } .nm-bg-mmo::after { display: none; }
   html:has(.nm-page.nm-licht), html:has(.nm-page.nm-licht) body { background: #f3f4f6; }
   .nm-page.nm-licht { --nm-bg: #f3f4f6; --nm-panel: #ffffff; --nm-panel2: #f0f2f5; --nm-line: #dfe3e8; --nm-fg: #1b1f27; --nm-muted: #505a68; --nm-axis: #9aa3af; }
@@ -741,7 +746,9 @@
     // Media Ukkie Dagen: de data van de campagne 2027 zijn nog niet bekend; vul start en eind in zodra ze vaststaan
     // (van/tot worden dan automatisch twee weken ervoor en erna).
     mud: {
-      naam: 'Media Ukkie Dagen', voorvoegsel: 'mud', mm: false,
+      naam: 'Media Ukkie Dagen', voorvoegsel: 'mud', mm: false, licht: true, vrolijk: true,
+      // kleuren uit de stijl van de Media Ukkie Dagen 2027: [achtergrond, letter]
+      palet: [['#ff4447', '#fff9a6'], ['#009eb0', '#fffcdd'], ['#00b9cd', '#ffffff'], ['#fff9a6', '#ff4447'], ['#fffcdd', '#009eb0']],
       start: '2027-04-09', eind: '2027-04-16', van: '2026-12-01', tot: '',
       kerntags: ['#mediaukkiedagen'],
       tags: ['#mediaukkiedagen', '#mud2027', '#mediaukkie', '#iedereenmediawijs', '@iedereenmediawijs', '#mediaopvoeding', '#mediawijsheid'],
@@ -898,7 +905,7 @@
     window.nmTitel(sel);
     sel.addEventListener('change', () => {
       document.querySelectorAll('.nm-topic, .nm-bg').forEach((t) => { t.hidden = t.dataset.onderwerp !== sel.value; });
-      document.querySelectorAll('.nm-page').forEach((p) => p.classList.toggle('nm-licht', !!((window.NM_CAMPAGNES || {})[sel.value] || {}).licht));
+      document.querySelectorAll('.nm-page').forEach((p) => { p.classList.toggle('nm-licht', !!((window.NM_CAMPAGNES || {})[sel.value] || {}).licht); p.dataset.onderwerp = sel.value; });
       window.nmTitel(sel);
       setTimeout(() => ['kpi', 'recent', 'ticker', 'chart', 'hashtags', 'tabel', 'bijgewerkt', 'bg', 'logo', 'camplogo', 'mmlogo'].forEach((n) => { try { dash.draw(n); } catch (e) { /* onderdeel bestaat niet */ } }), 0);
     });
@@ -1066,11 +1073,11 @@
     const d = dash.data('vermeldingen');
     if (d.status !== 'ok' || !Array.isArray(d.data)) return false;
     if (window.nmVrolijkBron !== d.data) {
-      const namen = new Set(Object.values(window.NM_CAMPAGNES || {}).filter((c) => c.vrolijk).map((c) => c.naam));
-      window.nmVrolijkIds = new Set(d.data.filter((v) => v && namen.has(v.onderwerp)).map((v) => v.id));
+      const camps = {}; Object.values(window.NM_CAMPAGNES || {}).filter((c) => c.vrolijk).forEach((c) => { camps[c.naam] = c; });
+      window.nmVrolijkIds = new Map(d.data.filter((v) => v && camps[v.onderwerp]).map((v) => [v.id, camps[v.onderwerp]]));
       window.nmVrolijkBron = d.data;
     }
-    return window.nmVrolijkIds.has(id);
+    return window.nmVrolijkIds.get(id) || false;
   };
   window.nmTile = (r, cls) => {
     const kleur = window.NM_COLORS[Math.max(0, window.NM_KANALEN.indexOf(r.kanaal))];
@@ -1079,11 +1086,11 @@
     const vrolijk = !foto && window.nmIsVrolijk(r.id);
     const ph = foto || vrolijk ? '' : window.nmPh(r.id);
     let pal = null;
-    if (vrolijk) { let h = 0; for (const c of String(r.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; pal = window.NM_VROLIJK[h % window.NM_VROLIJK.length]; }
+    if (vrolijk) { let h = 0; for (const c of String(r.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; const lijst = (vrolijk.palet || window.NM_VROLIJK); pal = lijst[h % lijst.length]; }
     t.style.background = foto ? `center / cover no-repeat url("${foto}"), ${kleur}`
-      : pal ? `linear-gradient(135deg, ${pal[0]}, ${pal[1]})`
+      : pal ? (vrolijk.palet ? pal[0] : `linear-gradient(135deg, ${pal[0]}, ${pal[1]})`)
       : (ph ? `linear-gradient(rgba(10,12,16,.5), rgba(10,12,16,.5)), center / cover no-repeat url("${ph}"), ${kleur}` : `linear-gradient(135deg, ${kleur}, ${kleur}66)`);
-    if (pal) { t.classList.add('nm-vrolijk'); t.style.color = '#1b1f27'; t.style.textShadow = 'none'; }
+    if (pal) { const fg = vrolijk.palet ? pal[1] : '#1b1f27'; t.classList.add('nm-vrolijk'); t.style.color = fg; t.style.setProperty('--nm-letter', fg); t.style.textShadow = 'none'; }
     if (foto) t.classList.add('nm-foto');
     if (window.NM_EMBED && r.kanaal === 'Instagram' && typeof r.url === 'string' && r.url.startsWith('https://www.instagram.com/')) {
       t.classList.add('nm-klik'); t.setAttribute('role', 'button'); t.tabIndex = 0; t.setAttribute('aria-label', 'Bekijk de Instagram-post');
