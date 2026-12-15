@@ -282,6 +282,31 @@
   .nm-campnaam { display: flex; align-items: center; justify-content: center; width: 150px; height: 130px; padding: 10px; border-radius: 18px; background: #fff; box-sizing: border-box; }
   .nm-mudlogo { display: block; width: 100%; height: 100%; }
   @media (max-width: 640px) { .nm-campnaam { width: 110px; height: 96px; padding: 7px; border-radius: 14px; } }
+  /* Monitor Mediaopvoeding: neutraal licht thema */
+  .nm-camptekst { display: flex; align-items: center; justify-content: center; text-align: center; width: 170px; height: 110px; padding: 10px; box-sizing: border-box; border-radius: 14px; background: #fff; border: 1px solid var(--nm-line); color: #1b1f27; font-weight: 700; font-size: 20px; line-height: 1.2; }
+  @media (max-width: 640px) { .nm-camptekst { width: 130px; height: 86px; font-size: 16px; } }
+  .nm-bg-mmo { background: none; } .nm-bg-mmo::after { display: none; }
+  html:has(.nm-page.nm-licht), html:has(.nm-page.nm-licht) body { background: #f3f4f6; }
+  .nm-page.nm-licht { --nm-bg: #f3f4f6; --nm-panel: #ffffff; --nm-panel2: #f0f2f5; --nm-line: #dfe3e8; --nm-fg: #1b1f27; --nm-muted: #505a68; --nm-axis: #9aa3af; }
+  .nm-licht .nm-card, .nm-licht .nm-intro, .nm-licht .nm-feed { box-shadow: 0 1px 3px rgba(20,25,35,.06); }
+  .nm-licht .dash-select, .nm-licht .nm-search { background-color: #ffffff; color: #1b1f27; border-color: #b9c0ca; }
+  .nm-licht .nm-intro .nm-big .nm-v, .nm-licht .nm-intro .nm-line b, .nm-licht .nm-tile .nm-num, .nm-licht .nm-kaart-titel,
+  .nm-licht .nm-trow a, .nm-licht .nm-trow .nm-ttitel, .nm-licht .nm-card h2, .nm-licht .nm-lijst > summary, .nm-licht .nm-details > summary { color: #1b1f27; }
+  .nm-licht .nm-intro .nm-line b.nm-aantal, .nm-licht .nm-feed h2 { color: #c40e52; }
+  .nm-licht .nm-brand .nm-divider { background: rgba(0,0,0,.18); }
+  .nm-licht .nm-feed { background: #ffffff; }
+  .nm-licht .nm-trow { border-bottom-color: rgba(0,0,0,.08); }
+  .nm-licht .nm-trow:hover, .nm-licht .nm-table tbody tr:hover td { background: rgba(0,0,0,.04); }
+  .nm-licht .nm-recent .nm-kaart:hover, .nm-licht .nm-kaart:hover { background: #ffffff; box-shadow: 0 0 0 1px rgba(0,0,0,.14), 0 8px 22px rgba(20,25,35,.12); }
+  .nm-licht .nm-ticker-wrap::before { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,0)); }
+  .nm-licht .nm-ticker-wrap::after { background: linear-gradient(0deg, rgba(255,255,255,.95), rgba(255,255,255,0)); }
+  .nm-licht .nm-ticker { scrollbar-color: #b9c0ca transparent; }
+  .nm-licht .nm-recent.dash-skeleton:empty, .nm-licht .nm-ticker.dash-skeleton:empty, .nm-licht .nm-chart.dash-skeleton:empty, .nm-licht .nm-tags.dash-skeleton:empty { background: rgba(0,0,0,.04); }
+  .nm-licht .nm-tip { background: #ffffff; color: #1b1f27; box-shadow: 0 6px 20px rgba(20,25,35,.16); }
+  .nm-licht .nm-chart line[stroke="#2b313c"] { stroke: #e6e9ee; }
+  .nm-licht .nm-chart line[stroke="#4a5361"] { stroke: #9aa3af; }
+  .nm-licht .nm-pijl { color: #505a68; }
+  @media (max-width: 760px) { .nm-licht .nm-kvs .nm-kv { border-bottom-color: rgba(0,0,0,.1); } }
   .nm-leeg { color: var(--nm-muted); font-size: 16px; padding: 18px 4px; }
   .nm-topic[hidden], .nm-bg[hidden] { display: none !important; }
   [data-dash-source-state=empty] { color: transparent; }
@@ -291,6 +316,7 @@
 <div class="nm-page">
   <div class="nm-bg" data-onderwerp="wvdm2026" data-draw="bg" data-source="bg_wvdm2026"></div>
   <div class="nm-bg nm-bg-mud" data-onderwerp="mud" hidden></div>
+  <div class="nm-bg nm-bg-mmo" data-onderwerp="mmo" hidden></div>
   <header class="nm-top">
     <div class="nm-brand">
       <span class="nm-logo" role="img" aria-label="Netwerk Mediawijsheid" data-draw="logo" data-source="logo"></span>
@@ -301,6 +327,7 @@
       <select class="dash-select nm-onderwerp" aria-label="Onderwerp">
         <option value="wvdm2026">Week van de Mediawijsheid 2026</option>
         <option value="mud">Media Ukkie Dagen</option>
+        <option value="mmo">Monitor Mediaopvoeding</option>
       </select>
     </label>
   </header>
@@ -562,6 +589,127 @@
       </dl>
     </details>
   </div>
+
+  <div class="nm-topic" data-onderwerp="mmo" data-naam="Monitor Mediaopvoeding" hidden>
+    <div class="nm-introrow">
+    <section class="nm-intro">
+      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Vermeldingen tot <b data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="stand_label">—</b>:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="totaal">—</b></span></span><span class="nm-dot">·</span><span class="nm-kv"><span class="nm-k">In de publicatieweek:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="campagne">—</b></span></span></p>
+      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Drukste dag: <b data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="piek_datum_label">—</b><span class="nm-komma">,</span></span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="piek_aantal">—</b> vermeldingen</span></span></p>
+      <p class="nm-line"><span class="nm-fine">Publicatie: <span data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="periode_label">—</span><span class="nm-dot">·</span>Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
+    </section>
+      <div class="nm-logos">
+        <span class="nm-camptekst">Monitor<br>Mediaopvoeding</span>
+      </div>
+    </div>
+
+    <section class="nm-feed">
+      <h2>Meest recent</h2>
+      <div class="nm-recent-wrap">
+        <button type="button" class="nm-pijl nm-pijl-l" aria-label="Vorige berichten" hidden>‹</button>
+        <div class="nm-recent dash-skeleton" data-draw="recent" data-source="mmo_recent ph1 ph2 ph3 ph4"></div>
+        <button type="button" class="nm-pijl nm-pijl-r" aria-label="Volgende berichten">›</button>
+        <div class="nm-voortgang nm-voortgang-x" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="nm-ticker-wrap">
+        <div class="nm-ticker dash-skeleton" data-draw="ticker" data-source="mmo_overig ph1 ph2 ph3 ph4" tabindex="0" aria-label="Overige berichten, schuift automatisch. Muis erop om te stoppen."></div>
+        <div class="nm-voortgang nm-voortgang-y" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <div class="nm-compact">
+      <section class="nm-card">
+        <h2>Per kanaal</h2>
+        <p class="nm-note">Totaal gevonden, en hoeveel in de publicatieweek (<span data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="periode_label">—</span>).</p>
+        <div class="nm-tiles">
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="0"></i>Websites</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mmo_per_kanaal" data-field="totaal" data-where="kanaal=Website">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mmo_per_kanaal" data-field="campagne" data-where="kanaal=Website">—</span> in de publicatieweek</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="1"></i>Instagram</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mmo_per_kanaal" data-field="totaal" data-where="kanaal=Instagram">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mmo_per_kanaal" data-field="campagne" data-where="kanaal=Instagram">—</span> in de publicatieweek</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="2"></i>Facebook</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mmo_per_kanaal" data-field="totaal" data-where="kanaal=Facebook">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mmo_per_kanaal" data-field="campagne" data-where="kanaal=Facebook">—</span> in de publicatieweek</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="3"></i>LinkedIn</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mmo_per_kanaal" data-field="totaal" data-where="kanaal=LinkedIn">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mmo_per_kanaal" data-field="campagne" data-where="kanaal=LinkedIn">—</span> in de publicatieweek</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nm-card">
+        <h2>Vermeldingen per dag</h2>
+        <p class="nm-note">Op publicatiedatum, van twee weken voor tot twee weken na de publicatie van de monitor. Zolang die datum niet vaststaat: de periode waarin vermeldingen gevonden zijn. De laatste dagen lopen achter.</p>
+        <div class="nm-legend">
+          <span><i class="nm-swatch" data-i="0"></i>Websites</span>
+          <span><i class="nm-swatch" data-i="1"></i>Instagram</span>
+          <span><i class="nm-swatch" data-i="2"></i>Facebook</span>
+          <span><i class="nm-swatch" data-i="3"></i>LinkedIn</span>
+        </div>
+        <div class="nm-chart dash-skeleton" data-draw="chart" data-source="mmo_per_dag" data-campagne="mmo"></div>
+      </section>
+
+      <section class="nm-card">
+        <h2>Gebruikte hashtags en tags</h2>
+        <p class="nm-note">Aantal vermeldingen per hashtag of tag. Algemene tags zoals #mediaopvoeding tellen alleen mee als het bericht ook over de Monitor Mediaopvoeding gaat.</p>
+        <div class="nm-tags dash-skeleton" data-draw="hashtags" data-source="mmo_hashtags"></div>
+      </section>
+    </div>
+
+    <details class="nm-card nm-lijst">
+      <summary>Alle berichten tonen (lijst met links)</summary>
+      <div class="nm-controls">
+        <select class="dash-select nm-kanaal" aria-label="Kanaal">
+          <option value="">Alle kanalen</option>
+          <option value="Website">Websites</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Facebook">Facebook</option>
+          <option value="LinkedIn">LinkedIn</option>
+        </select>
+        <input class="nm-search" type="search" placeholder="Zoek op bron of titel" aria-label="Zoek op bron of titel">
+        <button type="button" class="nm-csv">Download als Excel (CSV)</button>
+        <span class="nm-csv-melding" role="status"></span>
+      </div>
+      <div class="nm-tablebox">
+        <table class="nm-table" data-source="vermeldingen" data-row-key="id">
+          <thead>
+            <tr>
+              <th data-field="titel">Bericht (link)</th>
+              <th data-field="bron">Bron</th>
+              <th class="nm-c-datum" data-field="datum_label">Datum</th>
+              <th class="nm-c-kanaal" data-field="kanaal">Kanaal</th>
+              <th class="nm-hide" data-field="soort">Soort</th>
+            </tr>
+          </thead>
+          <tbody data-draw="tabel"></tbody>
+        </table>
+      </div>
+      <p class="nm-empty" hidden>Geen vermeldingen gevonden voor deze selectie.</p>
+    </details>
+
+    <details class="nm-card nm-details">
+      <summary>Hoe deze cijfers tot stand komen</summary>
+      <dl>
+        <dt>Wat telt als vermelding</dt>
+        <dd>Een openbare webpagina of social-post die inhoudelijk over de Monitor Mediaopvoeding gaat (het onderzoek van Netwerk Mediawijsheid naar mediaopvoeding in gezinnen) of de cijfers eruit noemt, gevonden via webzoekopdrachten en via zoeken op social media in de eigen browser.</dd>
+        <dt>Social media</dt>
+        <dd>Instagram, Facebook en LinkedIn zijn via zoekmachines nauwelijks doorzoekbaar. Tot er via de browser op die platforms is gezocht, zijn de social-cijfers een ondergrens, geen werkelijk aantal.</dd>
+        <dt>Hashtags en tags</dt>
+        <dd>Altijd meegeteld: #monitormediaopvoeding. Alleen in combinatie met de monitor: #mediaopvoeding, #netwerkmediawijsheid, @netwerkmediawijsheid, #iedereenmediawijs, @iedereenmediawijs, #mediawijsheid en #schermtijd.</dd>
+        <dt>Datum</dt>
+        <dd>De publicatiedatum van de pagina of post. Pagina's zonder datum tellen mee in de totalen, maar niet in de grafiek per dag.</dd>
+        <dt>Wat ontbreekt</dt>
+        <dd>De eigen pagina's op netwerkmediawijsheid.nl en mediawijsheid.nl, en X, TikTok en YouTube.</dd>
+      </dl>
+    </details>
+  </div>
 </div>
 
 <script>
@@ -587,6 +735,14 @@
       kerntags: ['#mediaukkiedagen'],
       tags: ['#mediaukkiedagen', '#mud2027', '#mediaukkie', '#iedereenmediawijs', '@iedereenmediawijs', '#mediaopvoeding', '#mediawijsheid'],
       csv: 'media-ukkie-dagen-vermeldingen.csv',
+    },
+    // Monitor Mediaopvoeding: vul start (publicatiedatum) en eind (een week later) in zodra die bekend is
+    mmo: {
+      naam: 'Monitor Mediaopvoeding', voorvoegsel: 'mmo', mm: false, licht: true,
+      start: '', eind: '', van: '', tot: '',
+      kerntags: ['#monitormediaopvoeding'],
+      tags: ['#monitormediaopvoeding', '#mediaopvoeding', '#netwerkmediawijsheid', '@netwerkmediawijsheid', '#iedereenmediawijs', '@iedereenmediawijs', '#mediawijsheid', '#schermtijd'],
+      csv: 'monitor-mediaopvoeding-vermeldingen.csv',
     },
   };
   window.nmDag = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -723,13 +879,15 @@
   window.nmTitel = (sel) => {
     const opt = sel.options[sel.selectedIndex];
     const naam = (opt ? opt.textContent : '').trim();
-    document.querySelectorAll('.nm-titel').forEach((h) => { h.textContent = naam ? naam + ' monitor' : 'Monitor'; });
-    try { document.title = (naam ? naam + ' monitor' : 'Monitor') + ' – Netwerk Mediawijsheid'; } catch (e) { /* titel niet aan te passen */ }
+    const kop = !naam ? 'Monitor' : (/monitor/i.test(naam) ? naam : naam + ' monitor');
+    document.querySelectorAll('.nm-titel').forEach((h) => { h.textContent = kop; });
+    try { document.title = kop + ' – Netwerk Mediawijsheid'; } catch (e) { /* titel niet aan te passen */ }
   };
   document.querySelectorAll('.nm-onderwerp').forEach((sel) => {
     window.nmTitel(sel);
     sel.addEventListener('change', () => {
       document.querySelectorAll('.nm-topic, .nm-bg').forEach((t) => { t.hidden = t.dataset.onderwerp !== sel.value; });
+      document.querySelectorAll('.nm-page').forEach((p) => p.classList.toggle('nm-licht', !!((window.NM_CAMPAGNES || {})[sel.value] || {}).licht));
       window.nmTitel(sel);
       setTimeout(() => ['kpi', 'recent', 'ticker', 'chart', 'hashtags', 'tabel', 'bijgewerkt', 'bg', 'logo', 'camplogo', 'mmlogo'].forEach((n) => { try { dash.draw(n); } catch (e) { /* onderdeel bestaat niet */ } }), 0);
     });
