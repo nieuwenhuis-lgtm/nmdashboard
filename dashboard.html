@@ -326,6 +326,12 @@
   .nm-licht .nm-chart line[stroke="#4a5361"] { stroke: #9aa3af; }
   .nm-licht .nm-pijl { color: #505a68; }
   @media (max-width: 760px) { .nm-licht .nm-kvs .nm-kv { border-bottom-color: rgba(0,0,0,.1); } }
+  /* MediaDiamant */
+  .nm-bg-mdi { background-color: #10141a; background-image: url("assets/bg-mdi.jpg"); background-position: center 30%; }
+  .nm-bg-mdi::after { background: linear-gradient(90deg, rgba(14,17,22,.8) 0%, rgba(14,17,22,.62) 50%, rgba(14,17,22,.45) 100%); }
+  @media (max-width: 760px) { .nm-bg-mdi::after { background: rgba(14,17,22,.7); } }
+  .nm-mdinaam { width: 220px; } .nm-mdilogo { display: block; width: 100%; height: auto; }
+  @media (max-width: 640px) { .nm-mdinaam { width: 150px; } }
   .nm-leeg { color: var(--nm-muted); font-size: 16px; padding: 18px 4px; }
   .nm-topic[hidden], .nm-bg[hidden] { display: none !important; }
   [data-dash-source-state=empty] { color: transparent; }
@@ -335,6 +341,7 @@
 <div class="nm-page">
   <div class="nm-bg" data-onderwerp="wvdm2026" data-draw="bg" data-source="bg_wvdm2026"></div>
   <div class="nm-bg nm-bg-mud" data-onderwerp="mud" hidden></div>
+  <div class="nm-bg nm-bg-mdi" data-onderwerp="mdi" hidden></div>
   <div class="nm-bg nm-bg-mmo" data-onderwerp="mmo" hidden></div>
   <header class="nm-top">
     <div class="nm-brand">
@@ -347,6 +354,7 @@
         <option value="wvdm2026">Week van de Mediawijsheid 2026</option>
         <option value="mud">Media Ukkie Dagen</option>
         <option value="mmo">Monitor Mediaopvoeding</option>
+        <option value="mdi">MediaDiamant</option>
       </select>
     </label>
   </header>
@@ -611,6 +619,128 @@
     </details>
   </div>
 
+  <div class="nm-topic" data-onderwerp="mdi" data-naam="MediaDiamant" hidden>
+    <div class="nm-introrow">
+    <section class="nm-intro">
+      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Vermeldingen tot <b data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="stand_label">—</b>:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="totaal">—</b></span></span><span class="nm-dot">·</span><span class="nm-kv"><span class="nm-k">Tijdens de campagne:</span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="campagne">—</b></span></span></p>
+      <p class="nm-line nm-kvs"><span class="nm-kv"><span class="nm-k">Drukste dag: <b data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="piek_datum_label">—</b><span class="nm-komma">,</span></span> <span class="nm-v"><b class="nm-aantal" data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="piek_aantal">—</b> vermeldingen</span></span></p>
+      <p class="nm-line"><span class="nm-fine">Campagne: <span data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="periode_label">—</span><span class="nm-dot">·</span>Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
+    </section>
+      <div class="nm-logos">
+        <span class="nm-campnaam nm-mdinaam"><img class="nm-mdilogo" src="assets/logo-mediadiamant.svg" alt="MediaDiamant"></span>
+      </div>
+    </div>
+
+    <section class="nm-feed">
+      <h2>Meest recent</h2>
+      <div class="nm-recent-wrap">
+        <button type="button" class="nm-pijl nm-pijl-l" aria-label="Vorige berichten" hidden>‹</button>
+        <div class="nm-recent dash-skeleton" data-draw="recent" data-source="mdi_recent ph1 ph2 ph3 ph4"></div>
+        <button type="button" class="nm-pijl nm-pijl-r" aria-label="Volgende berichten">›</button>
+        <div class="nm-voortgang nm-voortgang-x" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="nm-ticker-wrap">
+        <div class="nm-ticker dash-skeleton" data-draw="ticker" data-source="mdi_overig ph1 ph2 ph3 ph4" tabindex="0" aria-label="Overige berichten, schuift automatisch. Muis erop om te stoppen."></div>
+        <div class="nm-voortgang nm-voortgang-y" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <div class="nm-compact">
+      <section class="nm-card">
+        <h2>Per kanaal</h2>
+        <p class="nm-note">Totaal gevonden, en hoeveel tijdens de campagne (<span data-draw="kpi" data-source="mdi_totaal" data-row="0" data-field="periode_label">—</span>).</p>
+        <div class="nm-tiles">
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="0"></i>Websites</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=Website">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=Website">—</span> tijdens de campagne</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="1"></i>Instagram</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=Instagram">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=Instagram">—</span> tijdens de campagne</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="2"></i>Facebook</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=Facebook">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=Facebook">—</span> tijdens de campagne</div>
+          </div>
+          <div class="nm-tile">
+            <div class="nm-label"><i class="nm-swatch" data-i="3"></i>LinkedIn</div>
+            <div class="nm-num dash-skeleton" data-draw="kpi" data-source="mdi_per_kanaal" data-field="totaal" data-where="kanaal=LinkedIn">—</div>
+            <div class="nm-sub"><span data-draw="kpi" data-source="mdi_per_kanaal" data-field="campagne" data-where="kanaal=LinkedIn">—</span> tijdens de campagne</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nm-card">
+        <h2>Vermeldingen per dag</h2>
+        <p class="nm-note">Op publicatiedatum, over de periode waarin vermeldingen gevonden zijn. De laatste dagen lopen achter.</p>
+        <div class="nm-legend">
+          <span><i class="nm-swatch" data-i="0"></i>Websites</span>
+          <span><i class="nm-swatch" data-i="1"></i>Instagram</span>
+          <span><i class="nm-swatch" data-i="2"></i>Facebook</span>
+          <span><i class="nm-swatch" data-i="3"></i>LinkedIn</span>
+        </div>
+        <div class="nm-chart dash-skeleton" data-draw="chart" data-source="mdi_per_dag" data-campagne="mdi"></div>
+      </section>
+
+      <section class="nm-card">
+        <h2>Gebruikte hashtags en tags</h2>
+        <p class="nm-note">Aantal vermeldingen per hashtag of tag. Algemene tags zoals #mediawijsheid tellen alleen mee als het bericht ook over de MediaDiamant gaat.</p>
+        <div class="nm-tags dash-skeleton" data-draw="hashtags" data-source="mdi_hashtags"></div>
+      </section>
+    </div>
+
+    <details class="nm-card nm-lijst">
+      <summary>Alle berichten tonen (lijst met links)</summary>
+      <div class="nm-controls">
+        <select class="dash-select nm-kanaal" aria-label="Kanaal">
+          <option value="">Alle kanalen</option>
+          <option value="Website">Websites</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Facebook">Facebook</option>
+          <option value="LinkedIn">LinkedIn</option>
+        </select>
+        <input class="nm-search" type="search" placeholder="Zoek op bron of titel" aria-label="Zoek op bron of titel">
+        <button type="button" class="nm-csv">Download als Excel (CSV)</button>
+        <span class="nm-csv-melding" role="status"></span>
+      </div>
+      <div class="nm-tablebox">
+        <table class="nm-table" data-source="vermeldingen" data-row-key="id">
+          <thead>
+            <tr>
+              <th class="nm-c-nr" scope="col"><span aria-hidden="true">#</span><span class="nm-sr">Nummer</span></th>
+              <th data-field="titel">Bericht (link)</th>
+              <th data-field="bron">Bron</th>
+              <th class="nm-c-datum" data-field="datum_label">Datum</th>
+              <th class="nm-c-kanaal" data-field="kanaal">Kanaal</th>
+              <th class="nm-hide" data-field="soort">Soort</th>
+            </tr>
+          </thead>
+          <tbody data-draw="tabel"></tbody>
+        </table>
+      </div>
+      <p class="nm-empty" hidden>Geen vermeldingen gevonden voor deze selectie.</p>
+    </details>
+
+    <details class="nm-card nm-details">
+      <summary>Hoe deze cijfers tot stand komen</summary>
+      <dl>
+        <dt>Wat telt als vermelding</dt>
+        <dd>Een openbare webpagina of social-post die inhoudelijk over de MediaDiamant van Netwerk Mediawijsheid gaat (mediadiamant.eu), gevonden via webzoekopdrachten en via zoeken op social media in de eigen browser.</dd>
+        <dt>Social media</dt>
+        <dd>Instagram, Facebook en LinkedIn zijn via zoekmachines nauwelijks doorzoekbaar. Tot er via de browser op die platforms is gezocht, zijn de social-cijfers een ondergrens, geen werkelijk aantal.</dd>
+        <dt>Hashtags en tags</dt>
+        <dd>Altijd meegeteld: #mediadiamant. Alleen in combinatie met de MediaDiamant: #mediawijsheid, #mediaopvoeding, #netwerkmediawijsheid, @netwerkmediawijsheid, #iedereenmediawijs en @iedereenmediawijs.</dd>
+        <dt>Datum</dt>
+        <dd>De publicatiedatum van de pagina of post. Agenda- en informatiepagina's hebben vaak geen datum: die tellen mee in de totalen, maar niet in de grafiek per dag.</dd>
+        <dt>Wat ontbreekt</dt>
+        <dd>De eigen pagina's op mediadiamant.eu, mediawijsheid.nl en netwerkmediawijsheid.nl, en X, TikTok en YouTube.</dd>
+      </dl>
+    </details>
+  </div>
+
   <div class="nm-topic" data-onderwerp="mmo" data-naam="Monitor Mediaopvoeding" hidden>
     <div class="nm-introrow">
     <section class="nm-intro">
@@ -767,6 +897,16 @@
       kerntags: ['#monitormediaopvoeding'],
       tags: ['#monitormediaopvoeding', '#mediaopvoeding', '#netwerkmediawijsheid', '@netwerkmediawijsheid', '#iedereenmediawijs', '@iedereenmediawijs', '#mediawijsheid', '#schermtijd'],
       csv: 'monitor-mediaopvoeding-vermeldingen.csv',
+    },
+    // MediaDiamant: nog geen campagneperiode; vul start en eind in zodra die er is
+    mdi: {
+      naam: 'MediaDiamant', voorvoegsel: 'mdi', mm: false, vrolijk: true,
+      // kleuren uit het MediaDiamant-logo: [achtergrond, letter]
+      palet: [['#774aff', '#ffffff'], ['#32d986', '#10141a'], ['#ff9900', '#10141a'], ['#ff522f', '#ffffff'], ['#3bacf5', '#10141a'], ['#ff73d3', '#10141a']],
+      start: '', eind: '', van: '', tot: '',
+      kerntags: ['#mediadiamant'],
+      tags: ['#mediadiamant', '#mediawijsheid', '#mediaopvoeding', '#netwerkmediawijsheid', '@netwerkmediawijsheid', '#iedereenmediawijs', '@iedereenmediawijs'],
+      csv: 'mediadiamant-vermeldingen.csv',
     },
   };
   window.nmDag = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);

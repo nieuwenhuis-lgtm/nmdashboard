@@ -13,7 +13,7 @@
   .nm-start-in { max-width: 1240px; margin: 0 auto; }
   .nm-start-logo { display: block; width: 300px; height: 132px; margin: 0 auto; background: url("assets/logo.svg") no-repeat center / contain; }
   .nm-start h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 28px 0 32px; text-align: center; }
-  .nm-tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .nm-tegels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
   .nm-tegel { position: relative; display: flex; align-items: flex-end; min-height: 300px; padding: 24px; box-sizing: border-box; border-radius: 18px; overflow: hidden;
     color: #fff; text-decoration: none; background-color: #20252e; background-size: cover; background-position: center; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.08);
     transition: transform .15s ease, box-shadow .15s ease; }
@@ -26,6 +26,13 @@
   .nm-t-mud { background-image: url("assets/tegel-mud.jpg"); background-position: center 20%; }
   .nm-t-mmo { background: url("assets/cover-mmo.jpg") no-repeat right 24px top 24px / auto 58%, linear-gradient(135deg, #ff9eb5 0%, #c3a6ff 55%, #8ec5ff 100%); }
   .nm-t-mmo::before { background: linear-gradient(180deg, rgba(14,17,22,0) 45%, rgba(14,17,22,.55) 100%); }
+  .nm-t-mdi { background-image: url("assets/tegel-mdi.jpg"); background-position: center 30%; }
+  .nm-t-leeg { align-items: center; justify-content: center; text-align: center; background: #ffffff; color: #6b7380; box-shadow: none; border: 2px dashed #d3d8df; }
+  .nm-t-leeg::before { display: none; }
+  .nm-t-leeg .nm-tegel-titel { text-shadow: none; font-weight: 400; }
+  .nm-t-leeg:hover { transform: none; box-shadow: none; }
+  @media (max-width: 960px) { .nm-tegels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .nm-tegels { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .nm-start-logo { width: 232px; height: 102px; } .nm-tegel { min-height: 220px; } }
   @media (prefers-reduced-motion: reduce) { .nm-tegel { transition: none; } .nm-tegel:hover { transform: none; } }
 </style>
@@ -39,6 +46,8 @@
       <li><a class="nm-tegel nm-t-wvdm" href="dashboard.html#wvdm2026"><span class="nm-tegel-titel">Week van de Mediawijsheid 2026</span></a></li>
       <li><a class="nm-tegel nm-t-mud" href="dashboard.html#mud"><span class="nm-tegel-titel">Media Ukkie Dagen</span></a></li>
       <li><a class="nm-tegel nm-t-mmo" href="dashboard.html#mmo"><span class="nm-tegel-titel">Monitor Mediaopvoeding</span></a></li>
+      <li><a class="nm-tegel nm-t-mdi" href="dashboard.html#mdi"><span class="nm-tegel-titel">MediaDiamant</span></a></li>
+      <li><div class="nm-tegel nm-t-leeg"><span class="nm-tegel-titel">Meer monitors binnenkort</span></div></li>
     </ul>
   </div>
 </main>
