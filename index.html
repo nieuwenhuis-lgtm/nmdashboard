@@ -282,12 +282,31 @@
   .nm-campnaam { display: flex; align-items: center; justify-content: center; width: 150px; height: 130px; padding: 10px; border-radius: 18px; background: #fff; box-sizing: border-box; }
   .nm-mudlogo { display: block; width: 100%; height: 100%; }
   @media (max-width: 640px) { .nm-campnaam { width: 110px; height: 96px; padding: 7px; border-radius: 14px; } }
-  /* v20: derde scherm Monitor Mediaopvoeding */
-  .nm-bg-mmo { background-color: #10141a; background-image: radial-gradient(circle at 85% 15%, rgba(236,17,98,.35) 0%, rgba(236,17,98,0) 45%), radial-gradient(circle at 10% 90%, rgba(0,164,255,.22) 0%, rgba(0,164,255,0) 50%); }
-  .nm-bg-mmo::after { background: none; }
-  .nm-mmonaam { flex-direction: column; color: #ec1162; font-weight: 700; font-size: 17px; line-height: 1.15; text-align: center; }
-  .nm-mmonaam small { display: block; margin-top: 6px; color: #1a1d23; font-weight: 400; font-size: 13px; }
-  @media (max-width: 640px) { .nm-mmonaam { font-size: 13px; } .nm-mmonaam small { font-size: 11px; } }
+  /* Monitor Mediaopvoeding: neutraal licht thema */
+  .nm-camptekst { display: flex; align-items: center; justify-content: center; text-align: center; width: 170px; height: 110px; padding: 10px; box-sizing: border-box; border-radius: 14px; background: #fff; border: 1px solid var(--nm-line); color: #1b1f27; font-weight: 700; font-size: 20px; line-height: 1.2; }
+  @media (max-width: 640px) { .nm-camptekst { width: 130px; height: 86px; font-size: 16px; } }
+  .nm-bg-mmo { background: none; } .nm-bg-mmo::after { display: none; }
+  html:has(.nm-page.nm-licht), html:has(.nm-page.nm-licht) body { background: #f3f4f6; }
+  .nm-page.nm-licht { --nm-bg: #f3f4f6; --nm-panel: #ffffff; --nm-panel2: #f0f2f5; --nm-line: #dfe3e8; --nm-fg: #1b1f27; --nm-muted: #505a68; --nm-axis: #9aa3af; }
+  .nm-licht .nm-card, .nm-licht .nm-intro, .nm-licht .nm-feed { box-shadow: 0 1px 3px rgba(20,25,35,.06); }
+  .nm-licht .dash-select, .nm-licht .nm-search { background-color: #ffffff; color: #1b1f27; border-color: #b9c0ca; }
+  .nm-licht .nm-intro .nm-big .nm-v, .nm-licht .nm-intro .nm-line b, .nm-licht .nm-tile .nm-num, .nm-licht .nm-kaart-titel,
+  .nm-licht .nm-trow a, .nm-licht .nm-trow .nm-ttitel, .nm-licht .nm-card h2, .nm-licht .nm-lijst > summary, .nm-licht .nm-details > summary { color: #1b1f27; }
+  .nm-licht .nm-intro .nm-line b.nm-aantal, .nm-licht .nm-feed h2 { color: #c40e52; }
+  .nm-licht .nm-brand .nm-divider { background: rgba(0,0,0,.18); }
+  .nm-licht .nm-feed { background: #ffffff; }
+  .nm-licht .nm-trow { border-bottom-color: rgba(0,0,0,.08); }
+  .nm-licht .nm-trow:hover, .nm-licht .nm-table tbody tr:hover td { background: rgba(0,0,0,.04); }
+  .nm-licht .nm-recent .nm-kaart:hover, .nm-licht .nm-kaart:hover { background: #ffffff; box-shadow: 0 0 0 1px rgba(0,0,0,.14), 0 8px 22px rgba(20,25,35,.12); }
+  .nm-licht .nm-ticker-wrap::before { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,0)); }
+  .nm-licht .nm-ticker-wrap::after { background: linear-gradient(0deg, rgba(255,255,255,.95), rgba(255,255,255,0)); }
+  .nm-licht .nm-ticker { scrollbar-color: #b9c0ca transparent; }
+  .nm-licht .nm-recent.dash-skeleton:empty, .nm-licht .nm-ticker.dash-skeleton:empty, .nm-licht .nm-chart.dash-skeleton:empty, .nm-licht .nm-tags.dash-skeleton:empty { background: rgba(0,0,0,.04); }
+  .nm-licht .nm-tip { background: #ffffff; color: #1b1f27; box-shadow: 0 6px 20px rgba(20,25,35,.16); }
+  .nm-licht .nm-chart line[stroke="#2b313c"] { stroke: #e6e9ee; }
+  .nm-licht .nm-chart line[stroke="#4a5361"] { stroke: #9aa3af; }
+  .nm-licht .nm-pijl { color: #505a68; }
+  @media (max-width: 760px) { .nm-licht .nm-kvs .nm-kv { border-bottom-color: rgba(0,0,0,.1); } }
   .nm-leeg { color: var(--nm-muted); font-size: 16px; padding: 18px 4px; }
   .nm-topic[hidden], .nm-bg[hidden] { display: none !important; }
   [data-dash-source-state=empty] { color: transparent; }
@@ -579,7 +598,7 @@
       <p class="nm-line"><span class="nm-fine">Publicatieweek: <span data-draw="kpi" data-source="mmo_totaal" data-row="0" data-field="periode_label">—</span><span class="nm-dot">·</span>Deze vermeldingen kunnen foutmarges bevatten.<span class="nm-dot">·</span>Laatst bijgewerkt: <span data-draw="bijgewerkt" data-source="vermeldingen">—</span></span></p>
     </section>
       <div class="nm-logos">
-        <span class="nm-campnaam nm-mmonaam" role="img" aria-label="Monitor Mediaopvoeding, kinderen van 7 t/m 15 jaar">Monitor<br>Mediaopvoeding<small>7 t/m 15 jaar</small></span>
+        <span class="nm-camptekst">Monitor<br>Mediaopvoeding</span>
       </div>
     </div>
 
@@ -627,7 +646,7 @@
 
       <section class="nm-card">
         <h2>Vermeldingen per dag</h2>
-        <p class="nm-note">Van 1 december 2026 tot twee weken na de publicatie, op publicatiedatum. Oudere vermeldingen tellen wel mee in de totalen. De laatste dagen lopen achter.</p>
+        <p class="nm-note">Op publicatiedatum, van 1 december 2026 tot twee weken na de publicatie van de monitor (15 december). Oudere vermeldingen tellen wel mee in de totalen. De laatste dagen lopen achter.</p>
         <div class="nm-legend">
           <span><i class="nm-swatch" data-i="0"></i>Websites</span>
           <span><i class="nm-swatch" data-i="1"></i>Instagram</span>
@@ -639,7 +658,7 @@
 
       <section class="nm-card">
         <h2>Gebruikte hashtags en tags</h2>
-        <p class="nm-note">Aantal vermeldingen per hashtag of tag. De algemene tags tellen alleen mee als het bericht ook over de Monitor Mediaopvoeding gaat.</p>
+        <p class="nm-note">Aantal vermeldingen per hashtag of tag. Algemene tags zoals #mediaopvoeding tellen alleen mee als het bericht ook over de Monitor Mediaopvoeding gaat.</p>
         <div class="nm-tags dash-skeleton" data-draw="hashtags" data-source="mmo_hashtags"></div>
       </section>
     </div>
@@ -679,17 +698,15 @@
       <summary>Hoe deze cijfers tot stand komen</summary>
       <dl>
         <dt>Wat telt als vermelding</dt>
-        <dd>Een openbare webpagina of social-post die over de Monitor Mediaopvoeding gaat of cijfers eruit noemt (het onderzoek van Netwerk Mediawijsheid naar mediagebruik en mediaopvoeding bij kinderen van 7 t/m 15 jaar, uitgevoerd door CHOICE), gevonden via webzoekopdrachten en via zoeken op social media in de eigen browser.</dd>
+        <dd>Een openbare webpagina of social-post die inhoudelijk over de Monitor Mediaopvoeding gaat (het onderzoek van Netwerk Mediawijsheid naar mediaopvoeding in gezinnen) of de cijfers eruit noemt, gevonden via webzoekopdrachten en via zoeken op social media in de eigen browser.</dd>
         <dt>Social media</dt>
         <dd>Instagram, Facebook en LinkedIn zijn via zoekmachines nauwelijks doorzoekbaar. Tot er via de browser op die platforms is gezocht, zijn de social-cijfers een ondergrens, geen werkelijk aantal.</dd>
         <dt>Hashtags en tags</dt>
         <dd>Altijd meegeteld: #monitormediaopvoeding. Alleen in combinatie met de monitor: #mediaopvoeding, #netwerkmediawijsheid, @netwerkmediawijsheid, #iedereenmediawijs, @iedereenmediawijs, #mediawijsheid en #schermtijd.</dd>
-        <dt>Edities</dt>
-        <dd>Ook vermeldingen van eerdere edities en van de aankondiging tellen mee, met hun oorspronkelijke publicatiedatum.</dd>
         <dt>Datum</dt>
-        <dd>De publicatiedatum van de pagina of post. Agenda- en informatiepagina's hebben vaak geen datum: die tellen mee in de totalen, maar niet in de grafiek per dag.</dd>
+        <dd>De publicatiedatum van de pagina of post. Pagina's zonder datum tellen mee in de totalen, maar niet in de grafiek per dag.</dd>
         <dt>Wat ontbreekt</dt>
-        <dd>De eigen pagina's op netwerkmediawijsheid.nl en mediawijsheid.nl, betaalde krantensites achter een betaalmuur, en X, TikTok en YouTube.</dd>
+        <dd>De eigen pagina's op netwerkmediawijsheid.nl en mediawijsheid.nl, en X, TikTok en YouTube.</dd>
       </dl>
     </details>
   </div>
@@ -719,9 +736,9 @@
       tags: ['#mediaukkiedagen', '#mud2027', '#mediaukkie', '#iedereenmediawijs', '@iedereenmediawijs', '#mediaopvoeding', '#mediawijsheid'],
       csv: 'media-ukkie-dagen-vermeldingen.csv',
     },
-    // Monitor Mediaopvoeding: onderzoek 7 t/m 15 jaar, gepubliceerd op 15 december 2026; de 'campagne' is hier de publicatieweek
+    // Monitor Mediaopvoeding: gepubliceerd op 15 december 2026; als campagne telt de publicatieweek
     mmo: {
-      naam: 'Monitor Mediaopvoeding', voorvoegsel: 'mmo', mm: false,
+      naam: 'Monitor Mediaopvoeding', voorvoegsel: 'mmo', mm: false, licht: true,
       start: '2026-12-15', eind: '2026-12-21', van: '2026-12-01', tot: '',
       kerntags: ['#monitormediaopvoeding'],
       tags: ['#monitormediaopvoeding', '#mediaopvoeding', '#netwerkmediawijsheid', '@netwerkmediawijsheid', '#iedereenmediawijs', '@iedereenmediawijs', '#mediawijsheid', '#schermtijd'],
@@ -862,7 +879,7 @@
   window.nmTitel = (sel) => {
     const opt = sel.options[sel.selectedIndex];
     const naam = (opt ? opt.textContent : '').trim();
-    const kop = naam ? (/^monitor/i.test(naam) ? naam : naam + ' monitor') : 'Monitor';
+    const kop = !naam ? 'Monitor' : (/monitor/i.test(naam) ? naam : naam + ' monitor');
     document.querySelectorAll('.nm-titel').forEach((h) => { h.textContent = kop; });
     try { document.title = kop + ' – Netwerk Mediawijsheid'; } catch (e) { /* titel niet aan te passen */ }
   };
@@ -870,6 +887,7 @@
     window.nmTitel(sel);
     sel.addEventListener('change', () => {
       document.querySelectorAll('.nm-topic, .nm-bg').forEach((t) => { t.hidden = t.dataset.onderwerp !== sel.value; });
+      document.querySelectorAll('.nm-page').forEach((p) => p.classList.toggle('nm-licht', !!((window.NM_CAMPAGNES || {})[sel.value] || {}).licht));
       window.nmTitel(sel);
       setTimeout(() => ['kpi', 'recent', 'ticker', 'chart', 'hashtags', 'tabel', 'bijgewerkt', 'bg', 'logo', 'camplogo', 'mmlogo'].forEach((n) => { try { dash.draw(n); } catch (e) { /* onderdeel bestaat niet */ } }), 0);
     });
