@@ -6,7 +6,8 @@ Openbaar dashboard dat laat zien hoe campagnes en onderwerpen online leven. Eers
 
 | Bestand | Wat het is |
 |---|---|
-| `index.html` | De pagina zelf |
+| `index.html` | Startpagina: "Kies een dashboard" met een tegel per dashboard |
+| `dashboard.html` | De dashboards zelf; `dashboard.html#wvdm2026`, `#mud` of `#mmo` opent direct het juiste onderwerp |
 | `data/vermeldingen.json` | Alle gevonden vermeldingen. Wordt automatisch bijgewerkt. |
 | `assets/logo.svg` | Logo Netwerk Mediawijsheid |
 | `assets/bg-wvdm2026.jpg` | Achtergrondfoto voor de rubriek Week van de Mediawijsheid 2026 |
