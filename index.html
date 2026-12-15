@@ -7,18 +7,18 @@
 <meta name="description" content="Dashboards van Netwerk Mediawijsheid: hoe leven de campagnes en onderzoeken online?">
 <link rel="icon" href="assets/logo.svg">
 <style>
-  html, body { margin: 0; background: #0e1116; }
-  .nm-start { min-height: 100vh; box-sizing: border-box; padding: 28px clamp(16px, 4vw, 48px) 48px; font-family: Arial, Helvetica, sans-serif; color: #f3f5f8;
-    background: radial-gradient(circle at 85% 0%, rgba(236,17,98,.18), rgba(236,17,98,0) 45%), #0e1116; }
+  html, body { margin: 0; background: #ffffff; }
+  .nm-start { min-height: 100vh; box-sizing: border-box; padding: 28px clamp(16px, 4vw, 48px) 48px; font-family: Arial, Helvetica, sans-serif; color: #000000;
+    background: #ffffff; }
   .nm-start-in { max-width: 1240px; margin: 0 auto; }
   .nm-start-logo { display: block; width: 300px; height: 132px; margin: 0 auto; background: url("assets/logo.svg") no-repeat center / contain; }
   .nm-start h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 28px 0 32px; text-align: center; }
   .nm-tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
   .nm-tegel { position: relative; display: flex; align-items: flex-end; min-height: 300px; padding: 24px; box-sizing: border-box; border-radius: 18px; overflow: hidden;
-    color: #fff; text-decoration: none; background-color: #20252e; background-size: cover; background-position: center; box-shadow: 0 0 0 1px rgba(255,255,255,.08);
+    color: #fff; text-decoration: none; background-color: #20252e; background-size: cover; background-position: center; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.08);
     transition: transform .15s ease, box-shadow .15s ease; }
   .nm-tegel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,17,22,.05) 25%, rgba(14,17,22,.82) 100%); }
-  .nm-tegel:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px #ec1162, 0 14px 30px rgba(0,0,0,.45); }
+  .nm-tegel:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px #ec1162, 0 14px 30px rgba(0,0,0,.2); }
   .nm-tegel:focus-visible { outline: 3px solid #ec1162; outline-offset: 3px; }
   .nm-tegel-titel { position: relative; font-size: clamp(24px, 2.6vw, 30px); font-weight: 700; line-height: 1.15; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
   .nm-tegel-titel small { display: block; margin-top: 8px; font-size: 16px; font-weight: 400; color: #e3e7ee; }
