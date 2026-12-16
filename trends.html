@@ -12,9 +12,15 @@
   * { box-sizing: border-box; min-width: 0; }
   html, body { margin: 0; background: var(--bg); }
   body { color: var(--fg); font: 18px/1.5 Arial, Helvetica, sans-serif; overflow-x: clip; }
-  .pagina { max-width: 1240px; margin: 0 auto; padding: 28px clamp(14px, 3vw, 40px) 48px; display: grid; gap: 28px; }
+  .pagina { max-width: 1240px; margin: 0 auto; padding: 28px clamp(14px, 3vw, 40px) 0; display: grid; gap: 0; }
+  .pagina > header { margin-bottom: 24px; }
+  .pagina > .intro { margin-bottom: 36px; }
+  .pagina > section:not(.intro) { --band: #0e1116; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding: 44px 0 48px; }
+  .pagina > section:not(.intro):nth-of-type(odd) { --band: #171c26; }
+  .pagina > section:not(.intro) h2::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--roze); margin-bottom: 12px; }
+  .pagina > footer { padding: 20px 0 36px; }
   .paneel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
-  h2 { font-size: 26px; margin: 0 0 4px; line-height: 1.2; }
+  h2 { font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
   .noot { font-size: 16px; color: var(--muted); margin: 0 0 16px; }
   a { color: #fff; text-underline-offset: 3px; }
   button, select { font: inherit; }
@@ -89,8 +95,8 @@
     .index { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
     .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 6.5rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
     .ir:hover, .ir.actief { background: var(--panel2); }
-    .ir .nm { font-weight: 700; font-size: 17px; line-height: 1.25; }
-    .ir .nm small { display: block; padding-left: 21px; font-weight: 400; font-size: 13px; color: var(--muted); }
+    .ir .nm { font-weight: 700; font-size: 17px; line-height: 1.25; position: relative; padding-left: 21px; }
+    .ir .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
     .ir .as2 { position: relative; height: 14px; }
     .ir .as2::before { content: ""; position: absolute; left: 33.3%; top: -6px; bottom: -6px; width: 1px; background: var(--axis); }
     .ir .as2 i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
@@ -128,7 +134,7 @@
   </style>
   <h2>Nieuw opgedoken</h2>
   <p class="noot" style="font-size:15px">Zoektermen die in Nederland de laatste drie maanden snel stijgen in Google, rond de thema's van de monitor, maar die (nog) niet in onze zoektermen staan. Een goede plek om nieuwe rages, apps en jongerentaal vroeg te zien.</p>
-  <div class="paneel"><div class="opk" id="opkomend"><span>Verschijnt na de volgende ronde van de monitor.</span></div></div>
+  <div class="paneel"><div class="opk" id="opkomend"><p class="noot" style="margin:0">Verschijnt na de volgende ronde van de monitor.</p></div></div>
 </section>
 
 <style>
@@ -152,7 +158,7 @@
     .index li.open { border: 2px solid #c6cdd8; border-radius: 12px; background: var(--panel2); margin: 8px 0 12px; box-shadow: 0 8px 28px rgba(0,0,0,.45); overflow: hidden; }
     .index li.open .ir { border-radius: 0; padding-top: 10px; }
     .uitklap { padding: 6px 16px 18px; border-top: 1px solid var(--line); }
-    .ir[aria-expanded] .nm::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 0 2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+    .ir[aria-expanded] .nm::before { content: ""; position: absolute; left: 2px; top: 5px; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
     .ir[aria-expanded="true"] .nm::before { transform: translateY(1px) rotate(-135deg); }
     .uitklap .hoofd { background: var(--panel); }
     .uitklap .pad li { background: var(--panel); }
