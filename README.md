@@ -47,6 +47,7 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 | Bestand | Wat het is |
 |---|---|
 | `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`, max. 5), YouTube (`youtube`, max. 5) en nieuws (`nieuws`), Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`), Engelse onderzoekstermen voor OpenAlex (`onderzoek`) Engelse nieuwstermen voor GDELT (`engels`) en optioneel Mastodon-hashtags (`hashtags`; anders afgeleid uit de zoektermen) |
+| `data/trends-negeer.json` | **Zelf aanpassen**: woorden die nooit in 'Nieuw opgedoken' mogen verschijnen |
 | `data/trends-bronnen.json` | **Zelf aanpassen**: lijst met RSS-feeds van vakmedia |
 | `data/trends.json` | Uitkomst voor de pagina (wordt automatisch geschreven) |
 | `data/trends-ruw.json` | Werkbestand met de weekcijfers per bron (niet op de pagina) |

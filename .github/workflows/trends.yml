@@ -14,6 +14,7 @@ on:
       - 'scripts/trends.py'
       - 'data/trends-themas.json'
       - 'data/trends-bronnen.json'
+      - 'data/trends-negeer.json'
       - '.github/workflows/trends.yml'
 
 permissions:

@@ -53,6 +53,7 @@ BRONNEN = tuple(GEWICHT)
 OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'md', 'vm', 'pc', 'oa')
 GLAD = ()  # bronnen die per vier weken worden opgeteld (nu geen)  # bronnen met echte aantallen, vergelijkbaar tussen thema's
 N_WEKEN = 13
+NEGEER = []
 BASIS = 10  # vergelijken met het gemiddelde van de 10 weken ervoor
 BEWAAR_WEKEN = 30
 MAX_FACTOR = 4.0  # één bron kan een thema hooguit vier keer zo hoog laten uitkomen als normaal
@@ -440,6 +441,7 @@ def haal_opkomend(themas, ruw):
     pt = TrendReq(hl='nl-NL', tz=-60, timeout=(10, 30), requests_args={'headers': {'User-Agent': UA}})
     opslag = ruw.setdefault('_opkomend', {})
     ok, fouten = 0, 0
+    negeer = [w.lower() for w in (lees('trends-negeer.json', {}) or {}).get('woorden', [])]
     for t in themas:
         if tijd_op() or fouten >= 4:
             log('Opkomende zoektermen: gestopt (tijd of te veel weigeringen), rest volgende ronde')
@@ -458,7 +460,7 @@ def haal_opkomend(themas, ruw):
                     continue
                 for _, rij in df.iterrows():
                     q = str(rij.get('query', '')).strip().lower()
-                    if not q or q in bekend:
+                    if not q or q in bekend or len(q) < 5 or any(n in q for n in negeer):
                         continue
                     gevonden[q] = max(gevonden.get(q, 0), int(rij.get('value', 0)))
             opslag[t['naam']] = [{'term': q, 'stijging': v} for q, v in sorted(gevonden.items(), key=lambda x: -x[1])[:6]]
@@ -710,6 +712,8 @@ def gemiddelde(xs):
 
 
 def bereken(themas, maandagen, ruw):
+    global NEGEER
+    NEGEER = [w.lower() for w in (lees('trends-negeer.json', {}) or {}).get('woorden', [])]
     sleutels = [weeksleutel(m) for m in maandagen]
     uit = []
     for t in themas:
@@ -771,7 +775,7 @@ def bereken(themas, maandagen, ruw):
             'bevestigd': bevestigd,
             'pad': pad,
             'absoluut': absoluut,
-            'opkomend': (ruw.get('_opkomend') or {}).get(t['naam'], []),
+            'opkomend': [o for o in (ruw.get('_opkomend') or {}).get(t['naam'], []) if len(o['term']) >= 5 and not any(n in o['term'] for n in NEGEER)],
         })
     # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),
     # gemiddeld over de bronnen met echte aantallen. Google Trends en YouTube tellen niet mee:
