@@ -37,6 +37,7 @@ DATA = os.path.join(ROOT, 'data')
 GEWICHT = {'gt': 0.35, 'wp': 0.25, 'nw': 0.25, 'tt': 0.15}
 N_WEKEN = 13
 BEWAAR_WEKEN = 30
+MAX_FACTOR = 4.0  # één bron kan een thema hooguit vier keer zo hoog laten uitkomen als normaal
 UA = 'NM-Trendmonitor/1.0 (https://nmdashboard.oirik.com; trendmonitor Netwerk Mediawijsheid)'
 MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
 
@@ -138,9 +139,7 @@ def haal_trends(themas, maandagen, ruw):
     except ImportError:
         log('Google Trends: pytrends niet geïnstalleerd, overgeslagen')
         return 0
-    start = maandagen[0]
-    eind = maandagen[-1] + dt.timedelta(days=6)
-    tijdvak = f'{start.isoformat()} {eind.isoformat()}'
+    tijdvak = 'today 12-m'  # weekcijfers over een jaar: ook kleinere zoektermen blijven zichtbaar
     pt = TrendReq(hl='nl-NL', tz=-60, timeout=(10, 30), requests_args={'headers': {'User-Agent': UA}})
     ok, fouten_op_rij = 0, 0
     for t in themas:
@@ -158,7 +157,8 @@ def haal_trends(themas, maandagen, ruw):
                 if df is not None and not df.empty:
                     kol = [c for c in df.columns if c != 'isPartial']
                     som = df[kol].sum(axis=1)
-                    dagen = {i.date(): float(v) for i, v in som.items()}
+                    # Google-weken lopen van zondag t/m zaterdag; tel ze bij de week van de maandag erna
+                    dagen = {i.date() + dt.timedelta(days=1): float(v) for i, v in som.items()}
                 week = per_week(dagen, maandagen)
                 for m in maandagen:
                     week.setdefault(weeksleutel(m), 0)
@@ -212,13 +212,18 @@ def haal_nieuws(themas, maandagen, ruw):
             k = weeksleutel(m)
             if k in bestaand and k not in altijd:
                 continue
-            try:
-                bestaand[k] = tel_nieuws(woorden, m)
-                verzoeken += 1
-            except Exception as e:  # noqa: BLE001
-                log(f'  Nieuws: fout bij {t["naam"]} {k}: {str(e)[:120]}')
-                gelukt = False
-            time.sleep(1)
+            for poging in range(3):
+                try:
+                    bestaand[k] = tel_nieuws(woorden, m)
+                    verzoeken += 1
+                    break
+                except Exception as e:  # noqa: BLE001
+                    if poging == 2:
+                        log(f'  Nieuws: fout bij {t["naam"]} {k}: {str(e)[:100]}')
+                        gelukt = False
+                    else:
+                        time.sleep(30 * (poging + 1))
+            time.sleep(2)
         if gelukt:
             ok += 1
     log(f'Nieuws via RSS: {ok} van {len(themas)} thema\'s bijgewerkt ({verzoeken} zoekvragen)')
@@ -243,10 +248,12 @@ def bereken(themas, maandagen, ruw, tiktok):
             vals = [data.get(k) for k in sleutels]
             if any(v is None for v in vals):
                 continue
-            if sum(vals) == 0:
+            nullen = sum(1 for v in vals[:12] if v <= 0)
+            if nullen > 3:
+                log(f'  Berekenen: {t["naam"]} · {b} te dun ({nullen} van 12 weken nul), telt niet mee')
                 continue
             reeksen[b] = vals
-        norm = {b: [(v + 1) / (gemiddelde(vals[:12]) + 1) for v in vals] for b, vals in reeksen.items()}
+        norm = {b: [min(MAX_FACTOR, (v + 1) / (gemiddelde(vals[:12]) + 1)) for v in vals] for b, vals in reeksen.items()}
         is_trending = bool(t.get('tiktok')) and t['tiktok'].lower() in trending
         if tt_actief and t.get('tiktok'):
             norm['tt'] = [1.0] * (N_WEKEN - 4) + [1.5 if is_trending else 1.0] * 4
