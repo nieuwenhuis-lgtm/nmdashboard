@@ -1,5 +1,5 @@
 {
-"bijgewerkt": "2026-12-16T16:17+00:00",
+"bijgewerkt": "2026-12-16T18:16+00:00",
 "weken": [
 {
 "sleutel": "2026-W38",
@@ -71,11 +71,12 @@
 "gt": 0.19999999999999998,
 "wp": 0.19999999999999998,
 "yt": 0.19999999999999998,
-"nw": 0.08,
-"vm": 0.08,
-"tk": 0.08,
-"bs": 0.08,
-"oa": 0.08
+"nw": 0.06666666666666667,
+"gd": 0.06666666666666667,
+"vm": 0.06666666666666667,
+"tk": 0.06666666666666667,
+"bs": 0.06666666666666667,
+"oa": 0.06666666666666667
 },
 "groepen": {
 "publiek": {
@@ -90,6 +91,7 @@
 "gewicht": 0.4,
 "bronnen": [
 "nw",
+"gd",
 "vm",
 "tk",
 "bs",
@@ -102,8 +104,9 @@
 "wp": 23,
 "yt": 11,
 "nw": 22,
+"gd": 1,
 "vm": 0,
-"tk": 1,
+"tk": 12,
 "bs": 17,
 "oa": 5
 },
@@ -149,13 +152,12 @@
 "absoluut": {
 "wp": 7499.1,
 "nw": 5.7,
-"vm": 0.0,
-"tk": 0.0,
+"tk": 0.6,
 "bs": 1.2,
 "oa": 4.4
 },
 "opkomend": [],
-"omvang": 20
+"omvang": 28
 },
 {
 "naam": "Phishing en oplichting",
@@ -176,44 +178,67 @@
 "scammer"
 ],
 "index": [
-1.115,
-0.901,
-1.009,
-0.793,
-1.31,
-1.255,
-1.126,
-1.103,
-0.844,
-0.873,
-0.774,
-0.913,
-0.876
+1.254,
+1.028,
+1.034,
+0.818,
+1.216,
+1.289,
+1.105,
+1.051,
+0.829,
+0.889,
+1.033,
+0.735,
+0.951
 ],
-"score": -0.124,
+"score": -0.049,
 "bronnen": [
 "gt",
 "wp",
 "yt",
 "nw",
+"tk",
 "bs",
 "oa"
 ],
-"bevestigd": [
-"gt",
-"wp",
-"yt"
-],
+"bevestigd": [],
 "pad": [],
 "absoluut": {
 "wp": 4206.7,
-"nw": 47.5,
-"vm": 0.0,
+"nw": 45.8,
+"gd": 0.0,
+"tk": 2.2,
 "bs": 17.7,
 "oa": 186.4
 },
-"opkomend": [],
-"omvang": 60
+"opkomend": [
+{
+"term": "mijnoverheid phishing mail",
+"stijging": 14500
+},
+{
+"term": "mijn overheid phishing",
+"stijging": 2250
+},
+{
+"term": "rabobank phishing",
+"stijging": 200
+},
+{
+"term": "wat is phishing mail",
+"stijging": 120
+},
+{
+"term": "whaling phishing",
+"stijging": 110
+},
+{
+"term": "wat is phishing",
+"stijging": 110
+}
+],
+"omvang": 58
 },
 {
 "naam": "Cyberpesten",
@@ -227,24 +252,25 @@
 "online shamen"
 ],
 "index": [
-0.788,
-1.34,
-0.995,
-1.096,
-1.106,
-0.94,
-1.014,
-0.908,
-1.095,
-0.931,
-0.82,
-1.095,
-0.975
+0.857,
+1.241,
+0.957,
+1.251,
+1.031,
+0.924,
+0.93,
+1.042,
+1.005,
+0.985,
+0.87,
+1.006,
+0.907
 ],
-"score": -0.025,
+"score": -0.093,
 "bronnen": [
 "wp",
 "nw",
+"tk",
 "bs",
 "oa"
 ],
@@ -252,13 +278,13 @@
 "pad": [],
 "absoluut": {
 "wp": 1890.5,
-"nw": 4.9,
-"vm": 0.0,
+"nw": 4.8,
+"tk": 2.6,
 "bs": 1.9,
 "oa": 97.8
 },
 "opkomend": [],
-"omvang": 29
+"omvang": 40
 },
 {
 "naam": "Privacy en datadelen",
@@ -273,70 +299,67 @@
 "privacyschending"
 ],
 "index": [
-1.143,
-1.459,
-1.15,
-1.242,
-1.019,
-0.78,
-0.942,
-0.634,
-0.972,
-1.042,
-1.06,
-1.161,
-1.116
+1.007,
+1.405,
+1.183,
+1.02,
+0.974,
+1.132,
+0.889,
+0.687,
+0.93,
+0.987,
+1.067,
+1.131,
+1.04
 ],
-"score": 0.116,
+"score": 0.04,
 "bronnen": [
 "gt",
 "wp",
 "yt",
 "nw",
+"gd",
 "tk",
 "bs",
 "oa"
 ],
-"bevestigd": [
-"nw",
-"tk",
-"bs"
-],
-"pad": [
-{
-"bron": "gt",
-"week": 39
-},
-{
-"bron": "wp",
-"week": 39
-},
-{
-"bron": "nw",
-"week": 39
-},
-{
-"bron": "tk",
-"week": 39
-},
-{
-"bron": "bs",
-"week": 39
-},
-{
-"bron": "oa",
-"week": 41
-}
-],
+"bevestigd": [],
+"pad": [],
 "absoluut": {
 "wp": 196.1,
 "nw": 62.5,
-"vm": 1.8,
-"tk": 3.2,
+"gd": 8.0,
+"tk": 94.5,
 "bs": 45.8,
 "oa": 9.9
 },
-"opkomend": [],
+"opkomend": [
+{
+"term": "datalek allunited",
+"stijging": 270100
+},
+{
+"term": "php datalek",
+"stijging": 157200
+},
+{
+"term": "all united datalek",
+"stijging": 128850
+},
+{
+"term": "lijst van persoonsgegevens 9 letters",
+"stijging": 127800
+},
+{
+"term": "solvari datalek",
+"stijging": 19800
+},
+{
+"term": "dag van de privacy",
+"stijging": 19050
+}
+],
 "omvang": 66
 },
 {
@@ -353,31 +376,33 @@
 "haters"
 ],
 "index": [
-1.454,
-0.966,
-1.278,
-1.195,
-0.657,
-0.933,
-1.147,
-1.012,
-0.638,
-0.983,
-1.302,
-0.856,
-1.124
+1.331,
+1.447,
+1.368,
+1.166,
+0.626,
+1.001,
+1.291,
+1.182,
+0.635,
+0.667,
+1.184,
+0.88,
+1.205
 ],
-"score": 0.124,
+"score": 0.205,
 "bronnen": [
 "wp",
 "yt",
 "nw",
+"tk",
 "bs",
 "oa"
 ],
 "bevestigd": [
 "yt",
-"nw"
+"nw",
+"tk"
 ],
 "pad": [
 {
@@ -386,6 +411,10 @@
 },
 {
 "bron": "nw",
+"week": 39
+},
+{
+"bron": "tk",
 "week": 39
 },
 {
@@ -399,13 +428,13 @@
 ],
 "absoluut": {
 "wp": 5898.3,
-"nw": 17.1,
-"vm": 0.1,
+"nw": 17.5,
+"tk": 3.7,
 "bs": 3.6,
 "oa": 17.5
 },
 "opkomend": [],
-"omvang": 55
+"omvang": 58
 },
 {
 "naam": "Manosphere",
@@ -421,21 +450,21 @@
 "sigma male"
 ],
 "index": [
-0.982,
-1.648,
-1.087,
-1.239,
-0.865,
-0.849,
-0.83,
-0.797,
-0.856,
-0.964,
-1.336,
-1.177,
-1.61
+0.989,
+1.646,
+1.097,
+1.265,
+0.875,
+0.839,
+0.819,
+0.768,
+0.86,
+0.97,
+1.337,
+1.171,
+1.623
 ],
-"score": 0.61,
+"score": 0.623,
 "bronnen": [
 "gt",
 "wp",
@@ -459,6 +488,10 @@
 "week": 39
 },
 {
+"bron": "yt",
+"week": 50
+},
+{
 "bron": "nw",
 "week": 39
 },
@@ -469,13 +502,37 @@
 ],
 "absoluut": {
 "wp": 74791.9,
-"nw": 10.4,
-"vm": 0.0,
-"tk": 0.2,
+"nw": 10.5,
+"tk": 1.0,
 "bs": 23.6
 },
-"opkomend": [],
-"omvang": 61
+"opkomend": [
+{
+"term": "andrew tate toxic empire",
+"stijging": 242400
+},
+{
+"term": "toxic empire",
+"stijging": 237100
+},
+{
+"term": "andrew toxic empire",
+"stijging": 207950
+},
+{
+"term": "andrew tate toxic empire hbo",
+"stijging": 90850
+},
+{
+"term": "alpha male meme",
+"stijging": 52450
+},
+{
+"term": "incel co to",
+"stijging": 37950
+}
+],
+"omvang": 66
 },
 {
 "naam": "Radicalisering online",
@@ -493,35 +550,61 @@
 "terreurverdachte tiener"
 ],
 "index": [
-0.586,
-1.565,
-1.478,
-0.897,
-1.024,
-0.817,
-0.473,
+0.947,
+2.194,
+1.115,
+0.917,
+0.624,
+0.831,
 1.028,
-0.511,
-1.891,
-0.861,
-1.02,
-0.972
+0.987,
+1.462,
+1.503,
+0.925,
+0.608,
+1.388
 ],
-"score": -0.028,
+"score": 0.388,
 "bronnen": [
 "gt",
-"wp"
+"wp",
+"tk"
 ],
-"bevestigd": [],
-"pad": [],
+"bevestigd": [
+"gt",
+"tk"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 39
+},
+{
+"bron": "tk",
+"week": 39
+}
+],
 "absoluut": {
 "wp": 7277.5,
 "nw": 0.6,
-"vm": 0.0,
+"tk": 1.9,
 "bs": 0.3
 },
-"opkomend": [],
-"omvang": 22
+"opkomend": [
+{
+"term": "rechts extremisme duitsland",
+"stijging": 27350
+},
+{
+"term": "rechts extremisme",
+"stijging": 80
+},
+{
+"term": "links extremisme",
+"stijging": 80
+}
+],
+"omvang": 28
 },
 {
 "naam": "Complotdenken",
@@ -536,26 +619,27 @@
 "conspiracy"
 ],
 "index": [
-1.296,
-1.029,
-1.049,
-0.863,
-0.913,
-1.182,
-1.091,
-1.187,
-0.937,
-1.083,
-0.919,
-0.775,
-1.035
+1.298,
+1.009,
+1.181,
+0.974,
+0.707,
+1.301,
+1.12,
+1.168,
+0.841,
+0.946,
+0.917,
+0.844,
+1.09
 ],
-"score": 0.035,
+"score": 0.09,
 "bronnen": [
 "gt",
 "wp",
 "yt",
 "nw",
+"tk",
 "bs"
 ],
 "bevestigd": [],
@@ -563,12 +647,32 @@
 "absoluut": {
 "wp": 23273.2,
 "nw": 14.4,
-"vm": 0.0,
-"tk": 0.0,
+"tk": 2.3,
 "bs": 23.9
 },
-"opkomend": [],
-"omvang": 52
+"opkomend": [
+{
+"term": "wat is een complottheorie",
+"stijging": 993650
+},
+{
+"term": "britse complotdenker",
+"stijging": 429700
+},
+{
+"term": "het cruise complot",
+"stijging": 291800
+},
+{
+"term": "complottheorie betekenis",
+"stijging": 89100
+},
+{
+"term": "mh370 complot",
+"stijging": 21700
+}
+],
+"omvang": 72
 },
 {
 "naam": "Desinformatie",
@@ -583,31 +687,33 @@
 "trollenleger"
 ],
 "index": [
-1.137,
-1.252,
-0.899,
-1.058,
-0.839,
-0.61,
-1.127,
-1.108,
-1.093,
-0.686,
-1.319,
-1.26,
-1.35
+1.326,
+1.284,
+0.946,
+1.297,
+0.632,
+0.612,
+1.019,
+1.284,
+1.054,
+0.746,
+1.202,
+1.208,
+1.258
 ],
-"score": 0.35,
+"score": 0.258,
 "bronnen": [
 "gt",
 "wp",
 "nw",
+"tk",
 "bs"
 ],
 "bevestigd": [
 "gt",
 "wp",
 "nw",
+"tk",
 "bs"
 ],
 "pad": [
@@ -624,19 +730,43 @@
 "week": 39
 },
 {
+"bron": "tk",
+"week": 39
+},
+{
 "bron": "bs",
 "week": 42
 }
 ],
 "absoluut": {
 "wp": 1468.5,
-"nw": 26.3,
-"vm": 0.2,
-"tk": 1.1,
+"nw": 25.2,
+"tk": 16.1,
 "bs": 93.5
 },
-"opkomend": [],
-"omvang": 71
+"opkomend": [
+{
+"term": "wat is nepnieuws",
+"stijging": 1506500
+},
+{
+"term": "desinformatie betekenis",
+"stijging": 849100
+},
+{
+"term": "nepnieuws voorbeelden",
+"stijging": 717900
+},
+{
+"term": "fake news artikel",
+"stijging": 50150
+},
+{
+"term": "hoe herken je nepnieuws",
+"stijging": 23900
+}
+],
+"omvang": 70
 },
 {
 "naam": "Deepfakes",
@@ -653,41 +783,55 @@
 "ai fake"
 ],
 "index": [
-1.011,
-2.289,
-0.97,
-1.124,
-0.769,
-0.927,
+0.967,
+2.14,
+0.948,
 1.059,
-0.986,
-1.083,
-0.946,
-1.1,
-1.037,
-0.882
+0.737,
+0.939,
+1.05,
+1.067,
+0.979,
+0.998,
+1.061,
+1.161,
+1.014
 ],
-"score": -0.118,
+"score": 0.014,
 "bronnen": [
 "gt",
 "wp",
 "nw",
+"tk",
 "bs"
 ],
-"bevestigd": [
-"gt",
-"bs"
-],
+"bevestigd": [],
 "pad": [],
 "absoluut": {
 "wp": 5655.3,
 "nw": 8.8,
-"vm": 0.0,
-"tk": 0.5,
+"tk": 2.9,
 "bs": 6.5
 },
-"opkomend": [],
-"omvang": 52
+"opkomend": [
+{
+"term": "deepfake betekenis",
+"stijging": 140
+},
+{
+"term": "wat is deepfake",
+"stijging": 120
+},
+{
+"term": "deepnude app",
+"stijging": 70
+},
+{
+"term": "wat is een deepfake",
+"stijging": 50
+}
+],
+"omvang": 55
 },
 {
 "naam": "Factchecken",
@@ -701,25 +845,26 @@
 "bronnenonderzoek"
 ],
 "index": [
-0.803,
-0.846,
-0.991,
-0.893,
-0.863,
-1.053,
-1.109,
-1.033,
-1.127,
-0.963,
-0.915,
-1.053,
-0.964
+0.87,
+1.032,
+1.079,
+0.964,
+0.831,
+0.948,
+1.179,
+1.026,
+1.093,
+0.945,
+0.903,
+1.032,
+1.058
 ],
-"score": -0.036,
+"score": 0.058,
 "bronnen": [
 "gt",
 "wp",
 "nw",
+"tk",
 "bs"
 ],
 "bevestigd": [],
@@ -727,12 +872,16 @@
 "absoluut": {
 "wp": 1123.8,
 "nw": 11.8,
-"vm": 0.1,
-"tk": 0.0,
+"tk": 1.5,
 "bs": 14.7
 },
-"opkomend": [],
-"omvang": 41
+"opkomend": [
+{
+"term": "wie is eddie de clown in het echt",
+"stijging": 14350
+}
+],
+"omvang": 44
 },
 {
 "naam": "Leeftijdsgrens",
@@ -767,9 +916,9 @@
 0.381,
 0.613,
 0.502,
-1.55
+1.448
 ],
-"score": 0.55,
+"score": 0.448,
 "bronnen": [
 "wp",
 "nw"
@@ -789,12 +938,12 @@
 ],
 "absoluut": {
 "wp": 15731.4,
-"nw": 3.8,
-"vm": 0.1,
+"nw": 3.7,
+"tk": 3.1,
 "bs": 1.9
 },
 "opkomend": [],
-"omvang": 48
+"omvang": 49
 },
 {
 "naam": "Smartphoneverbod op school",
@@ -837,12 +986,11 @@
 "absoluut": {
 "wp": 2493.3,
 "nw": 5.6,
-"vm": 0.0,
-"tk": 0.0,
+"tk": 0.3,
 "bs": 0.8
 },
 "opkomend": [],
-"omvang": 24
+"omvang": 22
 },
 {
 "naam": "Schermtijd",
@@ -858,38 +1006,47 @@
 "screen time"
 ],
 "index": [
-1.186,
-0.896,
-0.985,
-1.504,
-0.923,
-0.894,
-0.912,
-0.993,
-1.003,
-0.873,
-0.976,
-0.937,
-1.074
+1.081,
+0.877,
+0.947,
+1.325,
+0.84,
+0.915,
+0.941,
+1.096,
+0.917,
+1.023,
+1.036,
+0.959,
+1.098
 ],
-"score": 0.074,
+"score": 0.098,
 "bronnen": [
 "gt",
 "wp",
 "nw",
+"tk",
 "bs"
 ],
 "bevestigd": [],
 "pad": [],
 "absoluut": {
 "wp": 2238.1,
-"nw": 15.7,
-"vm": 0.5,
-"tk": 0.2,
+"nw": 15.6,
+"tk": 2.8,
 "bs": 6.5
 },
-"opkomend": [],
-"omvang": 62
+"opkomend": [
+{
+"term": "schermtijd samsung bekijken",
+"stijging": 140
+},
+{
+"term": "ouderlijk toezicht uitschakelen",
+"stijging": 80
+}
+],
+"omvang": 53
 },
 {
 "naam": "Doomscrolling",
@@ -905,21 +1062,21 @@
 "phone addiction"
 ],
 "index": [
-1.119,
-1.297,
-0.955,
-0.969,
-0.952,
-0.816,
-0.905,
-1.269,
-1.079,
-0.983,
-0.999,
-1.073,
-1.195
+1.18,
+1.147,
+0.995,
+0.931,
+0.939,
+0.786,
+0.911,
+1.316,
+1.135,
+1.048,
+0.908,
+1.032,
+1.159
 ],
-"score": 0.195,
+"score": 0.159,
 "bronnen": [
 "gt",
 "wp",
@@ -927,13 +1084,12 @@
 "bs"
 ],
 "bevestigd": [
-"gt",
 "bs"
 ],
 "pad": [
 {
 "bron": "gt",
-"week": 49
+"week": 45
 },
 {
 "bron": "nw",
@@ -946,13 +1102,29 @@
 ],
 "absoluut": {
 "wp": 5228.1,
-"nw": 5.3,
-"vm": 0.1,
+"nw": 5.4,
 "tk": 0.0,
 "bs": 2.1
 },
-"opkomend": [],
-"omvang": 39
+"opkomend": [
+{
+"term": "excel rij vastzetten bij scrollen",
+"stijging": 309400
+},
+{
+"term": "doomscrolling meaning",
+"stijging": 84350
+},
+{
+"term": "doomscrillion",
+"stijging": 70550
+},
+{
+"term": "doomscrolling krillion",
+"stijging": 44850
+}
+],
+"omvang": 24
 },
 {
 "naam": "Brainrot",
@@ -964,21 +1136,21 @@
 "italian brainrot"
 ],
 "index": [
-0.986,
-1.124,
-1.037,
-0.966,
-1.013,
-1.268,
-1.026,
-0.981,
-1.026,
-0.839,
-0.93,
-0.914,
-0.921
+0.984,
+1.122,
+1.01,
+0.992,
+1.011,
+1.281,
+1.033,
+0.969,
+1.02,
+0.833,
+0.938,
+0.912,
+0.914
 ],
-"score": -0.079,
+"score": -0.086,
 "bronnen": [
 "gt",
 "wp",
@@ -991,12 +1163,36 @@
 "absoluut": {
 "wp": 26121.5,
 "nw": 1.3,
-"vm": 0.0,
 "tk": 0.0,
 "bs": 3.4
 },
-"opkomend": [],
-"omvang": 40
+"opkomend": [
+{
+"term": "skibidi toilet betekenis",
+"stijging": 21800
+},
+{
+"term": "anti brainrot phone",
+"stijging": 20300
+},
+{
+"term": "skibidi hibidi barz",
+"stijging": 14950
+},
+{
+"term": "skibidi toilet meaning",
+"stijging": 8600
+},
+{
+"term": "skibidi betekenis",
+"stijging": 350
+},
+{
+"term": "tralalero tralala",
+"stijging": 200
+}
+],
+"omvang": 34
 },
 {
 "naam": "Gaming",
@@ -1013,21 +1209,21 @@
 "gta6"
 ],
 "index": [
-0.818,
-1.031,
-1.067,
-1.002,
-0.9,
-0.834,
-0.938,
-0.932,
-1.115,
-1.038,
-0.966,
-1.208,
-1.196
+0.583,
+0.743,
+0.734,
+0.747,
+0.66,
+0.571,
+0.672,
+0.653,
+0.917,
+2.061,
+1.445,
+1.337,
+1.238
 ],
-"score": 0.196,
+"score": 0.263,
 "bronnen": [
 "gt",
 "wp",
@@ -1036,13 +1232,23 @@
 "bs"
 ],
 "bevestigd": [
+"gt",
+"yt",
 "nw",
 "bs"
 ],
 "pad": [
 {
-"bron": "nw",
+"bron": "gt",
+"week": 46
+},
+{
+"bron": "wp",
 "week": 45
+},
+{
+"bron": "yt",
+"week": 46
 },
 {
 "bron": "bs",
@@ -1050,14 +1256,38 @@
 }
 ],
 "absoluut": {
-"wp": 2164.1,
-"nw": 62.7,
-"vm": 0.1,
-"tk": 0.0,
+"wp": 541575.2,
+"nw": 85.5,
+"tk": 0.8,
 "bs": 13.2
 },
-"opkomend": [],
-"omvang": 58
+"opkomend": [
+{
+"term": "pirate token",
+"stijging": 362200
+},
+{
+"term": "fortnite pirate token",
+"stijging": 357300
+},
+{
+"term": "fortnite pirate shop",
+"stijging": 112800
+},
+{
+"term": "treasure hour fortnite",
+"stijging": 72350
+},
+{
+"term": "fortnite treasure hours",
+"stijging": 69650
+},
+{
+"term": "gta 6 mandy",
+"stijging": 57400
+}
+],
+"omvang": 73
 },
 {
 "naam": "Lootboxen",
@@ -1074,21 +1304,21 @@
 "pack opening"
 ],
 "index": [
-1.01,
-0.931,
-1.623,
+0.964,
+0.838,
+1.678,
+1.075,
+0.749,
+0.953,
+0.776,
 1.141,
-0.707,
-1.002,
-0.796,
-1.085,
-1.004,
-0.863,
-0.814,
-0.966,
-0.624
+0.982,
+0.896,
+0.773,
+0.978,
+0.613
 ],
-"score": -0.376,
+"score": -0.387,
 "bronnen": [
 "wp",
 "yt",
@@ -1102,12 +1332,16 @@
 "absoluut": {
 "wp": 6462.1,
 "nw": 1.6,
-"vm": 0.0,
-"tk": 0.0,
+"tk": 0.2,
 "bs": 0.1
 },
-"opkomend": [],
-"omvang": 30
+"opkomend": [
+{
+"term": "loot box fortnite",
+"stijging": 128250
+}
+],
+"omvang": 19
 },
 {
 "naam": "Influencers",
@@ -1123,42 +1357,64 @@
 "vlogger"
 ],
 "index": [
-1.076,
-1.284,
-1.095,
-1.118,
-0.919,
-0.792,
-0.895,
-0.868,
+1.027,
+1.266,
+1.214,
 1.167,
-1.408,
-0.907,
-0.832,
-0.893
+0.869,
+0.834,
+1.106,
+0.803,
+1.071,
+1.244,
+0.864,
+0.828,
+0.979
 ],
-"score": -0.107,
+"score": -0.021,
 "bronnen": [
 "gt",
 "wp",
 "yt",
 "nw",
+"tk",
 "bs"
 ],
-"bevestigd": [
-"gt",
-"yt"
-],
+"bevestigd": [],
 "pad": [],
 "absoluut": {
 "wp": 563.5,
 "nw": 63.2,
-"vm": 0.2,
-"tk": 1.1,
+"tk": 4.2,
 "bs": 71.0
 },
-"opkomend": [],
-"omvang": 74
+"opkomend": [
+{
+"term": "vera dijkmans influencer",
+"stijging": 1437700
+},
+{
+"term": "the influencer guru",
+"stijging": 32250
+},
+{
+"term": "influencer abby choi",
+"stijging": 6750
+},
+{
+"term": "influencer goeroe",
+"stijging": 3900
+},
+{
+"term": "tommy lee influencer",
+"stijging": 1650
+},
+{
+"term": "influencer vast in amerika",
+"stijging": 1450
+}
+],
+"omvang": 68
 },
 {
 "naam": "Creatief met media",
@@ -1176,21 +1432,21 @@
 "vlog maken"
 ],
 "index": [
-0.923,
-0.937,
-0.842,
-0.821,
-0.882,
-0.737,
-0.957,
-0.857,
-1.26,
-1.171,
-1.289,
-1.183,
-1.215
+0.919,
+0.932,
+0.829,
+0.839,
+0.878,
+0.735,
+0.958,
+0.859,
+1.255,
+1.175,
+1.28,
+1.193,
+1.208
 ],
-"score": 0.215,
+"score": 0.208,
 "bronnen": [
 "gt",
 "wp",
@@ -1218,13 +1474,37 @@
 ],
 "absoluut": {
 "wp": 7956.6,
-"nw": 21.4,
-"vm": 0.0,
-"tk": 0.0,
+"nw": 21.3,
+"tk": 0.5,
 "bs": 4.4
 },
-"opkomend": [],
-"omvang": 57
+"opkomend": [
+{
+"term": "sint video maken",
+"stijging": 58950
+},
+{
+"term": "capc",
+"stijging": 13950
+},
+{
+"term": "drone video laten maken",
+"stijging": 2250
+},
+{
+"term": "capcut apk mirror",
+"stijging": 1100
+},
+{
+"term": "capcut template for reels",
+"stijging": 150
+},
+{
+"term": "capcut inloggen",
+"stijging": 120
+}
+],
+"omvang": 52
 },
 {
 "naam": "AI-chatbots",
@@ -1244,52 +1524,77 @@
 "ai"
 ],
 "index": [
-0.984,
-0.999,
-1.061,
-1.082,
-0.984,
-0.856,
-1.071,
-0.962,
-0.96,
-0.957,
-0.991,
-1.075,
-1.133
+1.159,
+0.98,
+1.032,
+1.08,
+0.922,
+0.951,
+1.104,
+0.981,
+0.969,
+1.019,
+0.954,
+0.987,
+1.258
 ],
-"score": 0.133,
+"score": 0.258,
 "bronnen": [
 "gt",
 "wp",
 "yt",
 "nw",
+"tk",
 "bs"
 ],
 "bevestigd": [
 "yt",
-"nw",
+"tk",
 "bs"
 ],
 "pad": [
 {
 "bron": "yt",
-"week": 50
+"week": 49
 },
 {
-"bron": "nw",
+"bron": "tk",
 "week": 41
 }
 ],
 "absoluut": {
-"wp": 9488.7,
-"nw": 75.5,
-"vm": 0.6,
-"tk": 0.3,
+"wp": 12185.9,
+"nw": 88.7,
+"tk": 9.9,
 "bs": 120.8
 },
-"opkomend": [],
-"omvang": 90
+"opkomend": [
+{
+"term": "gemini argon",
+"stijging": 54900
+},
+{
+"term": "jean claude ledegen",
+"stijging": 51800
+},
+{
+"term": "gemini 4 argon",
+"stijging": 35000
+},
+{
+"term": "gemini 4 neon",
+"stijging": 14500
+},
+{
+"term": "claude alles wat ik wil",
+"stijging": 13950
+},
+{
+"term": "jean claude van damme vermogen",
+"stijging": 11650
+}
+],
+"omvang": 92
 },
 {
 "naam": "AI-vriendjes",
@@ -1308,21 +1613,21 @@
 "ai boyfriend"
 ],
 "index": [
-0.916,
-0.754,
-0.765,
-0.712,
-1.9,
-0.994,
-0.91,
-0.938,
-0.749,
-0.809,
-1.143,
-1.08,
-1.047
+0.901,
+0.849,
+0.774,
+0.737,
+1.85,
+1.005,
+0.875,
+0.96,
+0.739,
+0.799,
+1.132,
+1.129,
+1.057
 ],
-"score": 0.047,
+"score": 0.057,
 "bronnen": [
 "gt",
 "wp",
@@ -1334,12 +1639,36 @@
 "absoluut": {
 "wp": 10187.8,
 "nw": 4.5,
-"vm": 0.0,
 "tk": 0.0,
 "bs": 4.6
 },
-"opkomend": [],
-"omvang": 51
+"opkomend": [
+{
+"term": "ai girlfriend free no sign up perchance",
+"stijging": 631300
+},
+{
+"term": "is character ai down",
+"stijging": 83900
+},
+{
+"term": "character ai bankrupt",
+"stijging": 5300
+},
+{
+"term": "is character ai going to shut down",
+"stijging": 2500
+},
+{
+"term": "reddit replika",
+"stijging": 200
+},
+{
+"term": "perchance ai character chat",
+"stijging": 190
+}
+],
+"omvang": 38
 },
 {
 "naam": "AI op school",
@@ -1356,36 +1685,31 @@
 "ai in de klas"
 ],
 "index": [
-0.987,
-1.479,
-1.102,
-0.919,
-0.848,
-0.875,
-1.172,
-1.149,
-0.998,
-0.885,
-1.196,
-0.855,
-1.704
+1.019,
+1.394,
+1.065,
+0.833,
+0.983,
+0.76,
+1.185,
+1.139,
+1.083,
+1.018,
+1.173,
+0.761,
+1.624
 ],
-"score": 0.704,
+"score": 0.624,
 "bronnen": [
 "gt",
 "wp",
 "nw"
 ],
 "bevestigd": [
-"gt",
 "wp",
 "nw"
 ],
 "pad": [
-{
-"bron": "gt",
-"week": 39
-},
 {
 "bron": "wp",
 "week": 49
@@ -1397,13 +1721,12 @@
 ],
 "absoluut": {
 "wp": 2777.5,
-"nw": 6.2,
-"vm": 0.0,
-"tk": 0.0,
+"nw": 6.1,
+"tk": 0.8,
 "bs": 2.4
 },
 "opkomend": [],
-"omvang": 44
+"omvang": 35
 }
 ]
 }

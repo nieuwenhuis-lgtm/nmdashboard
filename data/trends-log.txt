@@ -1,100 +1,74 @@
-Trendmonitor-ronde 2026-12-16T15:24+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
+Trendmonitor-ronde 2026-12-16T18:16+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
 Wikipedia: 23 van 23 thema's opgehaald
-  Tweede Kamer: fout bij Phishing en oplichting: 400 Client Error: Bad Request for url: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document?%24filter=Verwijderd+eq+false+and+Datum+ge+2026-09-14T00%3A
-  Tweede Kamer: fout bij Cyberpesten: 500 Server Error: Internal Server Error for url: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document?%24filter=Verwijderd+eq+false+and+Datum+ge+2026-0
-  Tweede Kamer: fout bij Online haat: 400 Client Error: Bad Request for url: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document?%24filter=Verwijderd+eq+false+and+Datum+ge+2026-09-14T00%3A
-  Tweede Kamer: fout bij Radicalisering online: 400 Client Error: Bad Request for url: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document?%24filter=Verwijderd+eq+false+and+Datum+ge+2026-09-14T00%3A
-  Tweede Kamer: fout bij Leeftijdsgrens: 400 Client Error: Bad Request for url: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document?%24filter=Verwijderd+eq+false+and+Datum+ge+2026-09-14T00%3A
-Tweede Kamer: 18 van 23 thema's opgehaald
-  Vakmedia: feed werkt niet: Nederlands Jeugdinstituut (404 Client Error: Not Found for url: https://www.nji.nl/rss.xml)
-  Vakmedia: feed werkt niet: Trimbos-instituut (syntax error: line 1, column 0)
-  Vakmedia: feed werkt niet: Frankwatching (403 Client Error: Forbidden for url: https://www.frankwatching.com/feed/)
-  Vakmedia: feed werkt niet: Villamedia (404 Client Error: Not Found for url: https://www.villamedia.nl/rss)
-  Vakmedia: feed werkt niet: Rijksoverheid nieuws (HTTPSConnectionPool(host='feeds.rijksoverheid.nl', port=443): Max retries exceed)
-  Vakmedia: feed werkt niet: Onderwijs (Rijksoverheid) (HTTPSConnectionPool(host='feeds.rijksoverheid.nl', port=443): Max retries exceed)
-  Vakmedia: feed werkt niet: Jeugd (Rijksoverheid) (HTTPSConnectionPool(host='feeds.rijksoverheid.nl', port=443): Max retries exceed)
-Vakmedia: 11 van 18 feeds gelezen, 182 nieuwe berichten (meten sinds 2025-W17)
-  Google Trends: fout bij Doomscrolling (poging 1): The request failed: Google returned a response with code 429
+Parlement (officiële bekendmakingen): 23 van 23 thema's bijgewerkt (299 zoekvragen)
+  Vakmedia: feed werkt niet: Kennisnet (HTTPSConnectionPool(host='www.kennisnet.nl', port=443): Max retries exceeded wit)
+Vakmedia: 10 van 11 feeds gelezen, 50 nieuwe berichten (meten sinds 2026-W51)
 Google Trends: 23 van 23 thema's opgehaald
-  YouTube-zoekopdrachten: fout bij Doomscrolling (poging 1): The request failed: Google returned a response with code 429
+  YouTube-zoekopdrachten: fout bij Lootboxen (poging 1): The request failed: Google returned a response with code 429
 YouTube-zoekopdrachten: 23 van 23 thema's opgehaald
-Nieuws via RSS: 23 van 23 thema's bijgewerkt (299 zoekvragen)
-Bluesky: 23 van 23 thema's bijgewerkt (299 zoekvragen)
-  OpenAlex: fout bij Manosphere 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Amanospher
-  OpenAlex: fout bij Manosphere 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Amanospher
-  OpenAlex: fout bij Radicalisering online 2026-W38: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aonline+ra
-  OpenAlex: fout bij Radicalisering online 2026-W39: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aonline+ra
-  OpenAlex: fout bij Radicalisering online 2026-W40: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aonline+ra
-  OpenAlex: fout bij Radicalisering online 2026-W41: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aonline+ra
-  OpenAlex: fout bij Radicalisering online 2026-W42: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aonline+ra
-  OpenAlex: fout bij Radicalisering online 2026-W43: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aonline+ra
+  Opkomende zoektermen: fout bij Leeftijdsgrens: The request failed: Google returned a response with code 429
+Opkomende zoektermen: 22 van 23 thema's opgehaald
+Nieuws via RSS: 23 van 23 thema's bijgewerkt (68 zoekvragen)
+  GDELT: fout bij Sextortion: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28sextortion+OR+%22nude+
+  GDELT: fout bij Cyberpesten: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28cyberbullying+OR+%22on
+  GDELT: fout bij Online haat: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22online+hate%22+OR+%
+  GDELT: fout bij Radicalisering online: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22online+radicalisati
+  GDELT: fout bij Complotdenken: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22conspiracy+theory%2
+  GDELT: fout bij Desinformatie: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28disinformation+OR+misi
+  GDELT: fout bij Factchecken: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22fact+check%22+OR+%2
+  GDELT: fout bij Leeftijdsgrens: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22social+media+ban%22
+  GDELT: fout bij Smartphoneverbod op school: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22phone+ban+school%22
+  GDELT: fout bij Schermtijd: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22screen+time%22+OR+%
+GDELT: gestopt (tijd of te veel fouten), rest volgende ronde
+GDELT: 4 van 23 thema's opgehaald
+Bluesky: 23 van 23 thema's bijgewerkt (68 zoekvragen)
+  OpenAlex: fout bij Sextortion 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Asextortio
+  OpenAlex: fout bij Sextortion 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Asextortio
+  OpenAlex: fout bij Phishing en oplichting 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aphishing%
+  OpenAlex: fout bij Phishing en oplichting 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aphishing%
+  OpenAlex: fout bij Cyberpesten 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Acyberbull
+  OpenAlex: fout bij Cyberpesten 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Acyberbull
+  OpenAlex: fout bij Privacy en datadelen 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Achildren+
+  OpenAlex: fout bij Privacy en datadelen 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Achildren+
 OpenAlex: te veel fouten achter elkaar, rest overgeslagen
-OpenAlex: 5 van 23 thema's bijgewerkt (76 zoekvragen)
-  Berekenen: Sextortion · gt te dun (8 van 10 weken nul), telt niet mee
+OpenAlex: 0 van 23 thema's bijgewerkt (0 zoekvragen)
+  Berekenen: Sextortion · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · yt te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Sextortion · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Sextortion · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Sextortion · tk te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · bs te dun (6 van 10 weken nul), telt niet mee
-  Berekenen: Phishing en oplichting · vm te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Phishing en oplichting · gd te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · gt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · yt te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Cyberpesten · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Privacy en datadelen · vm te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Online haat · gt te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Online haat · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Manosphere · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Manosphere · tk te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Manosphere · tk te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · nw te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Radicalisering online · vm te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · bs te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Complotdenken · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Complotdenken · tk te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Desinformatie · yt te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: Desinformatie · vm te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: Desinformatie · tk te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Deepfakes · yt te dun (6 van 10 weken nul), telt niet mee
-  Berekenen: Deepfakes · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Deepfakes · tk te dun (6 van 10 weken nul), telt niet mee
+  Berekenen: Desinformatie · yt te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Deepfakes · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · yt te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Factchecken · vm te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Factchecken · tk te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · gt te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Leeftijdsgrens · yt te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Leeftijdsgrens · vm te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens · yt te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens · tk te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · bs te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · gt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · yt te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Smartphoneverbod op school · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Smartphoneverbod op school · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Smartphoneverbod op school · tk te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · bs te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Schermtijd · yt te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Schermtijd · vm te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Schermtijd · tk te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Doomscrolling · yt te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Doomscrolling · vm te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Schermtijd · yt te dun (4 van 10 weken nul), telt niet mee
+  Berekenen: Doomscrolling · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Doomscrolling · tk te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Brainrot · vm te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Brainrot · tk te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Gaming · vm te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Gaming · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Gaming · tk te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · gt te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Lootboxen · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Lootboxen · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Lootboxen · tk te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · bs te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Influencers · vm te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Influencers · tk te dun (6 van 10 weken nul), telt niet mee
-  Berekenen: Creatief met media · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Creatief met media · tk te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: AI-chatbots · vm te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: AI-chatbots · tk te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: AI-vriendjes · yt te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: AI-vriendjes · vm te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Creatief met media · tk te dun (8 van 10 weken nul), telt niet mee
+  Berekenen: AI-vriendjes · yt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: AI-vriendjes · tk te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · yt te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: AI op school · vm te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: AI op school · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: AI op school · tk te dun (6 van 10 weken nul), telt niet mee
   Berekenen: AI op school · bs te dun (4 van 10 weken nul), telt niet mee
-Meegeteld per bron: gt=17, wp=23, yt=11, nw=22, vm=0, tk=1, bs=17, oa=5
-Hoogste scores: AI op school +70%; Manosphere +61%; Leeftijdsgrens +55%; Desinformatie +35%; Creatief met media +22%
-Laagste scores: Sextortion -14%; Smartphoneverbod op school -26%; Lootboxen -38%
+Meegeteld per bron: gt=17, wp=23, yt=11, nw=22, gd=1, vm=0, tk=12, bs=17, oa=5
+Hoogste scores: AI op school +62%; Manosphere +62%; Leeftijdsgrens +45%; Radicalisering online +39%; Gaming +26%
+Laagste scores: Sextortion -14%; Smartphoneverbod op school -26%; Lootboxen -39%
