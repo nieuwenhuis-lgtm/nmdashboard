@@ -90,7 +90,7 @@
     #kwadrant .kwh { font-size: 13px; font-weight: 700; fill: var(--muted); }
     #kwadrant .kwa { font-size: 12px; fill: var(--muted); }
     #kwadrant circle { cursor: pointer; }
-    .bediening { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .bediening { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin: 4px 0 20px; }
     .kies-week { font-size: 15px; }
     .kopbalk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
     .schakel { display: inline-flex; background: var(--panel); border: 2px solid #2f7ff5; border-radius: 999px; padding: 4px; box-shadow: 0 0 0 4px rgba(47,127,245,.15); }
@@ -121,9 +121,10 @@
     .op { color: var(--meer); } .neer { color: var(--minder); }
   </style>
   <div class="kopbalk"><h2 id="lijstTitel">Omvang per thema</h2>
-    <div class="bediening"><label class="kies kies-week">Week <select id="week" aria-label="Week"><option>Laden…</option></select></label>
-    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button><button type="button" data-modus="kwadrant" aria-pressed="false">Kwadrant</button></div></div></div>
-  <p class="noot" style="font-size:15px" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
+</div>
+  <p class="noot" style="font-size:15px;min-height:4.6em" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
+  <div class="bediening"><label class="kies kies-week">Week <select id="week" aria-label="Week"><option>Laden…</option></select></label>
+    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button><button type="button" data-modus="kwadrant" aria-pressed="false">Kwadrant</button></div></div>
   <div class="paneel">
     <p class="groot" id="veranderKop" style="display:none"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
     <p class="noot" id="veranderUitleg" style="display:none;font-size:14px;margin:-8px 0 14px;padding:0 10px">Geteld zijn thema's met een score van meer dan +25%: een kwart meer aandacht dan het gemiddelde van de tien weken ervoor. Kleinere schommelingen zijn gewoon.</p>
