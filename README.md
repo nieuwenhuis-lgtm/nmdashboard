@@ -32,6 +32,7 @@ Elke monitor heeft een eigen bestand in `data/` (zie de tabel hierboven). Het da
 - Geen dubbele links binnen een bestand. Laat de velden `verborgen` en `handmatig` met rust.
 - Opmaak: `json.dump(lijst, f, ensure_ascii=False, indent=0)`.
 - Het veld `afbeelding` blijft altijd leeg (`""`): het dashboard toont geen foto's van derden.
+- Privépersonen: het veld `bron` wordt `"Persoonlijk account"`, met de organisatie of rol tussen haakjes als die bekend is (bijv. `"Persoonlijk account (GGD Fryslân)"`). Geen namen van personen in `titel` en `samenvatting`: schrijf "de afzender" of een rol ("een onderzoeker"). Uitzondering: publieke functionarissen in hun rol (bijv. een staatssecretaris).
 - De dataset van het dashboard in Claude blijft één gezamenlijke lijst van alle monitors.
 
 ## Een rubriek toevoegen
