@@ -105,8 +105,8 @@
 <style>
     .dkop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
     .dkop h2 span { color: var(--muted); font-weight: 400; font-size: 18px; margin-left: 8px; }
-    .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; }
-    .kw span { font-size: 14px; background: var(--panel2); border-radius: 6px; padding: 2px 9px; color: var(--muted); }
+    .kw { font-size: 15px; margin: 8px 0 14px; color: var(--fg); }
+    .kw span { color: var(--muted); }
     .hoofd { background: var(--panel2); border-radius: 10px; padding: 14px 16px 10px; }
     .hoofd .lk { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; color: var(--muted); }
     .hoofd svg { display: block; width: 100%; height: 150px; margin-top: 8px; }
@@ -120,8 +120,9 @@
     .pad { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
     .pad li { background: var(--panel2); border-radius: 8px; padding: 10px 14px; font-size: 16px; position: relative; flex: 1 1 11rem; border-top: 3px solid var(--roze); }
     .pad li small { display: block; color: var(--muted); font-size: 14px; }
-    .uitklap { list-style: none; background: var(--panel2); border-radius: 0 0 10px 10px; margin: -4px 0 8px; padding: 6px 16px 18px; border-top: 1px solid var(--line); }
-    .ir.actief { border-radius: 8px 8px 0 0; }
+    .index li.open { border: 2px solid #c6cdd8; border-radius: 12px; background: var(--panel2); margin: 8px 0 12px; box-shadow: 0 8px 28px rgba(0,0,0,.45); overflow: hidden; }
+    .index li.open .ir { border-radius: 0; padding-top: 10px; }
+    .uitklap { padding: 6px 16px 18px; border-top: 1px solid var(--line); }
     .ir[aria-expanded] .nm::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 0 2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
     .ir[aria-expanded="true"] .nm::before { transform: translateY(1px) rotate(-135deg); }
     .uitklap .hoofd { background: var(--panel); }
@@ -251,7 +252,7 @@
     const padTekst = pad.length
       ? pad.map((s) => `<li style="border-top-color:${s.b.kleur}"><small>Week ${s.week}</small><b>${esc(s.b.naam)}</b><small>voor het eerst boven normaal</small></li>`).join('')
       : '<li style="border-top-color:var(--axis)">Geen duidelijke stijging in deze periode.</li>';
-    return `<div class="kw">${t.zoekwoorden.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
+    return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>
       <div class="hoofd">${hoofdlijn(t)}</div>
       <p class="tik">${bevTekst}</p>
       <h3>Verspreidingspad</h3>
@@ -264,11 +265,14 @@
     if (!knop) return;
     const open = knop.getAttribute('aria-expanded') === 'true';
     document.querySelectorAll('.uitklap').forEach((el) => el.remove());
+    document.querySelectorAll('.index li.open').forEach((el) => el.classList.remove('open'));
     document.querySelectorAll('.ir').forEach((el) => { el.classList.remove('actief'); el.setAttribute('aria-expanded', 'false'); });
     if (open) return;
     knop.classList.add('actief');
     knop.setAttribute('aria-expanded', 'true');
-    knop.closest('li').insertAdjacentHTML('afterend', `<li class="uitklap" id="uitklap-${i}">${detail(D.themas[i])}</li>`);
+    const li = knop.closest('li');
+    li.classList.add('open');
+    li.insertAdjacentHTML('beforeend', `<div class="uitklap" id="uitklap-${i}">${detail(D.themas[i])}</div>`);
     knop.setAttribute('aria-controls', 'uitklap-' + i);
   }
 
