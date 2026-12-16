@@ -2,14 +2,16 @@
 """Trendmonitor Mediawijsheid.
 
 Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aandachtsindex:
-  - Google Trends (zoekinteresse in Nederland)            weegt 25%
-  - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)    weegt 20%
-  - Wikipedia-paginaweergaven (Wikimedia Pageviews-API)   weegt 15%
-  - YouTube-zoekopdrachten (Google Trends, YouTube)        weegt 10%
-  - Vakmedia via RSS (feeds in trends-bronnen.json)        weegt 10%
-  - Tweede Kamer (Open Data: onderwerp/titel Kamerstukken) weegt 10%
-  - Bluesky (Nederlandstalige berichten)                   weegt  5%
-  - OpenAlex (wetenschappelijke publicaties)               weegt  5%
+  Publiek (samen 60%, elk 20%):
+  - Google Trends (zoekinteresse in Nederland)
+  - Wikipedia-paginaweergaven (Wikimedia Pageviews-API)
+  - YouTube-zoekopdrachten (Google Trends, YouTube)
+  Professionals (samen 40%, elk 8%):
+  - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)
+  - Vakmedia via RSS (feeds in trends-bronnen.json)
+  - Tweede Kamer (Open Data: onderwerp/titel Kamerstukken)
+  - Bluesky (Nederlandstalige berichten)
+  - OpenAlex (wetenschappelijke publicaties)
 
 Elke bron wordt eerst gedeeld door zijn eigen gemiddelde van de 12 weken ervoor, zodat
 grote en kleine thema's vergelijkbaar zijn. De score is de index van de laatste volledige
@@ -39,7 +41,9 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
-GEWICHT = {'gt': 0.25, 'nw': 0.20, 'wp': 0.15, 'yt': 0.10, 'vm': 0.10, 'tk': 0.10, 'bs': 0.05, 'oa': 0.05}
+# Twee groepen: het publiek weegt 60%, professionals 40%. Binnen een groep weegt elke bron even zwaar.
+GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'vm', 'tk', 'bs', 'oa'))}
+GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
 N_WEKEN = 13
 BEWAAR_WEKEN = 30
@@ -479,8 +483,15 @@ def bereken(themas, maandagen, ruw):
         if not reeksen:
             log(f'  Berekenen: geen bruikbare cijfers voor {t["naam"]}')
             continue
-        som_w = sum(GEWICHT[b] for b in norm)
-        index = [sum(GEWICHT[b] * norm[b][j] for b in norm) / som_w for j in range(N_WEKEN)]
+        # eerst per groep middelen (elke bron even zwaar), dan de groepen 60/40 combineren;
+        # heeft een groep voor dit thema geen bruikbare bron, dan telt alleen de andere groep
+        groep_index, groep_w = [], []
+        for g, bronnen in GROEPEN.values():
+            mee = [b for b in bronnen if b in norm]
+            if mee:
+                groep_index.append([gemiddelde([norm[b][j] for b in mee]) for j in range(N_WEKEN)])
+                groep_w.append(g)
+        index = [sum(w * gi[j] for w, gi in zip(groep_w, groep_index)) / sum(groep_w) for j in range(N_WEKEN)]
         score = index[-1] / gemiddelde(index[:12]) - 1
         bron_score = {b: norm[b][-1] / gemiddelde(norm[b][:12]) - 1 for b in reeksen}
         bevestigd = [b for b, s in bron_score.items() if abs(score) > 0.1 and s * score > 0 and abs(s) > 0.15]
@@ -546,6 +557,7 @@ def main():
         'bijgewerkt': nu.isoformat(timespec='minutes'),
         'weken': [weeklabel(m) for m in maandagen],
         'gewicht': GEWICHT,
+        'groepen': {k: {'gewicht': g, 'bronnen': list(b)} for k, (g, b) in GROEPEN.items()},
         'meegeteld': telling,
         'themas': resultaat,
     })

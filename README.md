@@ -55,7 +55,7 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 | `scripts/trends.py` | Haalt de cijfers op en berekent de index |
 | `.github/workflows/trends.yml` | Volledige ronde elke maandag 06:17; elke dag 05:43 alleen de vakmedia verzamelen; ook zodra de themalijst, de feedlijst of het script verandert |
 
-- Bronnen en weging: Google Trends 25%, nieuws via Google Nieuws-RSS 20%, Wikipedia-paginaweergaven 15%, YouTube-zoekopdrachten 10%, vakmedia-RSS 10%, Tweede Kamer (open data, onderwerp/titel) 10%, Bluesky (Nederlandstalig) 5%, OpenAlex (wetenschap) 5%.
+- Weging in twee groepen, binnen een groep weegt elke bron even zwaar: **publiek 60%** (Google Trends, Wikipedia-paginaweergaven, YouTube-zoekopdrachten) en **professionals 40%** (nieuws via Google Nieuws-RSS, vakmedia-RSS, Tweede Kamer, Bluesky, OpenAlex). Het script middelt eerst per groep en combineert daarna 60/40, zodat die verhouding blijft staan als een bron voor een thema wegvalt.
 - Vakmedia tellen pas mee als er 13 weken verzameld zijn (feeds hebben geen geschiedenis).
 - Een bron die voor een thema in meer dan 3 van de 12 basisweken 0 geeft, telt voor dat thema niet mee (staat in het log). Kies dan andere zoekwoorden of een ander artikel.
 - Met de hand draaien: Actions → Trendmonitor → Run workflow.
