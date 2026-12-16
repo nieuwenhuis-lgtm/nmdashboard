@@ -42,10 +42,11 @@ jobs:
             python scripts/trends.py
           fi
       - name: Uitkomst opslaan
+        if: always()
         run: |
           git config user.name "Trendmonitor"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trends.json data/trends-ruw.json data/trends-log.txt
+          git add data/trends.json data/trends-ruw.json data/trends-log.txt 2>/dev/null || true
           if git diff --cached --quiet; then echo "Niets veranderd"; exit 0; fi
           git commit -m "Trendmonitor: cijfers bijgewerkt"
           for i in 1 2 3; do

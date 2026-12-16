@@ -36,6 +36,7 @@ import os
 import re
 import sys
 import time
+import traceback
 import urllib.parse
 import xml.etree.ElementTree as ET
 
@@ -655,16 +656,25 @@ def main():
 
     status = {}
     if not alleen_rekenen:
-        status['wp'] = haal_wikipedia(themas, maandagen, ruw)
-        status['tk'] = tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)
-        status['vm'] = haal_vakmedia(themas, ruw)
-        status['gt'] = haal_trends(themas, maandagen, ruw)
-        status['yt'] = haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')
-        status['opkomend'] = haal_opkomend(themas, ruw)
-        status['nw'] = haal_nieuws(themas, maandagen, ruw)
-        status['gd'] = haal_gdelt(themas, maandagen, ruw)
-        status['bs'] = tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)
-        status['oa'] = tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=1.5)
+        stappen = [
+            ('wp', lambda: haal_wikipedia(themas, maandagen, ruw)),
+            ('tk', lambda: tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)),
+            ('vm', lambda: haal_vakmedia(themas, ruw)),
+            ('gt', lambda: haal_trends(themas, maandagen, ruw)),
+            ('yt', lambda: haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')),
+            ('opkomend', lambda: haal_opkomend(themas, ruw)),
+            ('nw', lambda: haal_nieuws(themas, maandagen, ruw)),
+            ('gd', lambda: haal_gdelt(themas, maandagen, ruw)),
+            ('bs', lambda: tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)),
+            ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=1.5)),
+        ]
+        for sleutel, stap in stappen:
+            try:
+                status[sleutel] = stap()
+            except Exception:  # noqa: BLE001 - één bron mag de ronde nooit laten mislukken
+                log(f'FOUT in bron {sleutel}:\n' + traceback.format_exc()[-1500:])
+            schrijf('trends-ruw.json', ruw)  # tussenstand bewaren
+            log(f'  (na {sleutel}: {round((time.monotonic() - START) / 60, 1)} min)')
         # oude weken opruimen en verdwenen thema's weghalen
         grens = weeksleutel(maandagen[-1] - dt.timedelta(days=7 * BEWAAR_WEKEN))
         namen = {t['naam'] for t in themas}
@@ -692,4 +702,11 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception:
+        log('FOUT bij berekenen:\n' + traceback.format_exc()[-2000:])
+        raise
+    finally:
+        with open(os.path.join(DATA, 'trends-log.txt'), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(LOG) + '\n')
