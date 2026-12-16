@@ -210,7 +210,7 @@
     .bron dd { margin: 2px 0 0; max-width: 75ch; }
   </style>
   <h2>De bronnen</h2>
-  <p class="noot" style="font-size:15px">Klik op een bron om te zien hoe de data wordt verzameld. Wat het publiek zoekt en leest weegt zwaarder dan wat professionals schrijven; binnen elke groep weegt elke bron even zwaar.</p>
+  <p class="noot" style="font-size:15px">Klik op een bron om te zien hoe de data wordt verzameld. Wat het publiek zoekt en leest en wat professionals schrijven, wegen even zwaar; binnen elke groep weegt elke bron even zwaar.</p>
   <div class="bronnen" id="bronnen"></div>
 </section>
 
@@ -233,7 +233,7 @@
   <ol class="stappen">
     <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit elf bronnen. De vakmedia worden elke dag verzameld.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
-    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) weegt samen 60%, omdat deze monitor zwaarder wil laten wegen wat er onder het grote publiek leeft dan onder professionals. Professionals (nieuws, GDELT, vakmedia, podcasts, parlement, Bluesky, Mastodon, OpenAlex) wegen samen 40%. Binnen een groep weegt elke bron even zwaar. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
+    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) en professionals (nieuws, GDELT, vakmedia, podcasts, parlement, Bluesky, Mastodon, OpenAlex) wegen elk 50%, zodat wat er onder het grote publiek leeft even zwaar telt als wat er onder professionals speelt. Binnen een groep weegt elke bron even zwaar. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Eens per maand leest Claude alleen de stijgers en dalers en schrijft een korte duiding.</li>
   </ol>
   </details>
@@ -291,7 +291,7 @@
   const kaart = (b) => `<details class="bron" style="border-left-color:${b.kleur}"><summary>${esc(b.naam)}</summary><dl>
     <dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
     <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl></details>`;
-  const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en opzoekt', '60%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '40%']];
+  const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en opzoekt', '50%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '50%']];
   $('bronnen').innerHTML = GROEP.map(([k, titel, uitleg, w]) => {
     const lijst = BRONNEN.filter((b) => b.groep === k);
     return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · ${lijst.length} bronnen, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;

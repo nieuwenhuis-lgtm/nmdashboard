@@ -2,11 +2,11 @@
 """Trendmonitor Mediawijsheid.
 
 Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aandachtsindex:
-  Publiek (samen 60%, elk 20%):
+  Publiek (samen 50%, elk even zwaar):
   - Google Trends (zoekinteresse in Nederland)
   - Wikipedia-paginaweergaven (Wikimedia Pageviews-API)
   - YouTube-zoekopdrachten (Google Trends, YouTube)
-  Professionals (samen 40%, elk even zwaar):
+  Professionals (samen 50%, elk even zwaar):
   - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)
   - GDELT (volume Nederlandstalig nieuws, Engelse zoektermen)
   - Vakmedia via RSS (feeds in trends-bronnen.json)
@@ -46,8 +46,8 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
-# Twee groepen: het publiek weegt 60%, professionals 40%. Binnen een groep weegt elke bron even zwaar.
-GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'gd', 'vm', 'pc', 'tk', 'bs', 'md', 'oa'))}
+# Twee groepen: het publiek en professionals wegen elk 50%. Binnen een groep weegt elke bron even zwaar.
+GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'pc', 'tk', 'bs', 'md', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
 OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'md', 'vm', 'pc', 'oa')
