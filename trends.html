@@ -98,8 +98,8 @@
     @media (max-width: 640px) { .ir, .ikop { grid-template-columns: minmax(0, 1fr) 4rem; } .ir .as2, .ir .bv, .ikop span:nth-child(2), .ikop span:nth-child(4) { display: none; } }
     .op { color: var(--meer); } .neer { color: var(--minder); }
   </style>
-  <div class="kopbalk"><h2 id="lijstTitel">Aandachtsindex per thema</h2>
-    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="verandering" aria-pressed="true">Verandering</button><button type="button" data-modus="omvang" aria-pressed="false">Omvang</button></div></div>
+  <div class="kopbalk"><h2 id="lijstTitel">Omvang per thema</h2>
+    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button></div></div>
   <p class="noot" style="font-size:15px" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
   <div class="paneel">
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
@@ -247,7 +247,7 @@
     }).join('');
   }
 
-  let modus = 'verandering';
+  let modus = 'omvang';
   const EENHEID = { nw: 'nieuwsberichten', wp: 'Wikipedia-weergaven', tk: 'Kamerstukken', bs: 'Bluesky-berichten', vm: 'vakmediaberichten', oa: 'publicaties' };
   const getal = (v) => Math.round(v).toLocaleString('nl-NL');
   function hoofdaantal(t) {
