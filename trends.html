@@ -189,7 +189,7 @@
   </style>
   <h2>Duiding van de week</h2>
   <div class="paneel duiding" id="duidingWeek">
-    <p class="wie">Elke week geschreven door Claude, op basis van alleen de cijfers hierboven.</p>
+    <p class="wie">Elke week, op basis van alleen de cijfers hierboven.</p>
     <p>De duiding van deze week volgt na de volgende ronde van de monitor.</p>
   </div>
 </section>
@@ -527,7 +527,7 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       if (!d || !d.alineas || !d.alineas.length) return;
-      $('duidingWeek').innerHTML = `<p class="wie">${esc(d.week || '')} · geschreven door Claude, op basis van alleen de cijfers hierboven.</p>` +
+      $('duidingWeek').innerHTML = `<p class="wie">${esc(d.week || '')} · elke week, op basis van alleen de cijfers hierboven.</p>` +
         d.alineas.map((a) => `<p><b>${esc(a.kop)}</b> ${esc(a.tekst)}</p>`).join('') +
         (d.opmerking ? `<p class="opm">${esc(d.opmerking)}</p>` : '');
     })
