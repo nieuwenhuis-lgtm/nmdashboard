@@ -48,8 +48,8 @@
 </header>
 
 <style>
-  .intro .groot { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 0 0 8px; }
-  .intro .groot b { font-size: inherit; font-variant-numeric: tabular-nums; color: var(--meer); }
+  .groot { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 0 0 14px; padding: 0 10px; }
+  .groot b { font-size: inherit; font-variant-numeric: tabular-nums; color: var(--meer); }
   .intro .klein { font-size: 15px; color: var(--muted); margin: 0; }
   .intro .klein b { color: var(--fg); }
   .bronbalk { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0 10px 14px; border-bottom: 1px solid var(--line); }
@@ -57,7 +57,6 @@
   .bronbalk i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
 </style>
 <section class="paneel intro">
-  <p class="groot"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
   <p class="klein">De Trendmonitor Mediawijsheid volgt hoe thema's rond mediawijsheid in Nederland online leven. Elke week raadplegen we cijfers uit meerdere openbare bronnen en combineren deze tot één score, vergeleken met het gemiddelde van de tien weken ervoor. Zo zie je in één oogopslag wat opkomt en wat wegzakt. Per thema worden meerdere bijbehorende zoektermen gescand.</p>
   <p class="klein" id="bijgewerkt" style="font-size:14px;margin-top:10px"></p>
 </section>
@@ -103,6 +102,7 @@
     <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button></div></div>
   <p class="noot" style="font-size:15px" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
   <div class="paneel">
+    <p class="groot" id="veranderKop" style="display:none"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
     <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span></div>
     <ul class="index" id="index"></ul>
@@ -282,6 +282,7 @@
     $('lijstUitleg').textContent = om
       ? 'Welke thema\'s zijn het grootst in Nederland? De omvang (0–100) is de gemiddelde plaats in de ranglijst van de bronnen met echte aantallen: nieuws, Wikipedia, Tweede Kamer, Bluesky, vakmedia en wetenschap. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
+    $('veranderKop').style.display = om ? 'none' : '';
     $('ikop').innerHTML = om
       ? '<span>Thema</span><span>kleinste · grootste</span><span>Omvang</span><span>Bevestigd door</span>'
       : '<span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span>';
