@@ -48,8 +48,14 @@
       <span class="schets">Beta</span>
     </div>
   </div>
-  <label class="kies">Week
-    <select id="week" aria-label="Week"><option>Laden…</option></select>
+  <label class="kies">Onderwerp
+    <select id="monitor" aria-label="Onderwerp">
+      <option value="" selected>Trendmonitor Mediawijsheid</option>
+      <option value="dashboard.html#wvdm2026">Week van de Mediawijsheid 2026</option>
+      <option value="dashboard.html#mud">Media Ukkie Dagen</option>
+      <option value="dashboard.html#mmo">Monitor Mediaopvoeding</option>
+      <option value="dashboard.html#mdi">MediaDiamant</option>
+    </select>
   </label>
 </header>
 
@@ -84,6 +90,8 @@
     #kwadrant .kwh { font-size: 13px; font-weight: 700; fill: var(--muted); }
     #kwadrant .kwa { font-size: 12px; fill: var(--muted); }
     #kwadrant circle { cursor: pointer; }
+    .bediening { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .kies-week { font-size: 15px; }
     .kopbalk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
     .schakel { display: inline-flex; background: var(--panel); border: 2px solid #2f7ff5; border-radius: 999px; padding: 4px; box-shadow: 0 0 0 4px rgba(47,127,245,.15); }
     .schakel button { background: none; border: 0; color: #c6cdd8; font-size: 16px; font-weight: 700; padding: 9px 20px; border-radius: 999px; cursor: pointer; min-height: 44px; transition: background .15s, color .15s; }
@@ -113,7 +121,8 @@
     .op { color: var(--meer); } .neer { color: var(--minder); }
   </style>
   <div class="kopbalk"><h2 id="lijstTitel">Omvang per thema</h2>
-    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button><button type="button" data-modus="kwadrant" aria-pressed="false">Kwadrant</button></div></div>
+    <div class="bediening"><label class="kies kies-week">Week <select id="week" aria-label="Week"><option>Laden…</option></select></label>
+    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button><button type="button" data-modus="kwadrant" aria-pressed="false">Kwadrant</button></div></div></div>
   <p class="noot" style="font-size:15px" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
   <div class="paneel">
     <p class="groot" id="veranderKop" style="display:none"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
@@ -465,6 +474,7 @@
     tekenOpkomend();
   }
 
+  $('monitor').addEventListener('change', (e) => { if (e.target.value) location.href = e.target.value; });
   document.querySelectorAll('.schakel button').forEach((k) => k.addEventListener('click', () => {
     modus = k.dataset.modus;
     if (D) lijst();
