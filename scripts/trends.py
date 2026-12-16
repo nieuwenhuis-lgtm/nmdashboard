@@ -48,6 +48,12 @@ UA = 'NM-Trendmonitor/1.0 (https://nmdashboard.oirik.com; trendmonitor Netwerk M
 MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
 
 LOG = []
+START = time.monotonic()
+MAX_MINUTEN = 45  # daarna stopt het ophalen; de volgende ronde gaat verder waar deze bleef
+
+
+def tijd_op():
+    return time.monotonic() - START > MAX_MINUTEN * 60
 
 
 def log(*a):
@@ -150,6 +156,9 @@ def haal_trends(themas, maandagen, ruw, sleutel='gt', gprop=''):
     pt = TrendReq(hl='nl-NL', tz=-60, timeout=(10, 30), requests_args={'headers': {'User-Agent': UA}})
     ok, fouten_op_rij = 0, 0
     for t in themas:
+        if tijd_op():
+            log(f'{naam}: tijdslimiet bereikt, rest volgende ronde')
+            break
         if fouten_op_rij >= 4:
             log(f'{naam}: te veel weigeringen achter elkaar, rest overgeslagen (vorige cijfers blijven staan)')
             break
@@ -224,6 +233,9 @@ def haal_nieuws(themas, maandagen, ruw):
             k = weeksleutel(m)
             if k in bestaand and k not in altijd:
                 continue
+            if tijd_op():
+                gelukt = False
+                break
             for poging in range(3):
                 try:
                     bestaand[k] = tel_nieuws(woorden, m)
@@ -238,6 +250,8 @@ def haal_nieuws(themas, maandagen, ruw):
             time.sleep(2)
         if gelukt:
             ok += 1
+    if tijd_op():
+        log('Nieuws via RSS: tijdslimiet bereikt, rest volgende ronde')
     log(f'Nieuws via RSS: {ok} van {len(themas)} thema\'s bijgewerkt ({verzoeken} zoekvragen)')
     return ok
 
@@ -263,7 +277,7 @@ def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=
             k = weeksleutel(m)
             if k in bestaand and k not in altijd:
                 continue
-            if fouten >= 8:
+            if fouten >= 8 or tijd_op():
                 gelukt = False
                 break
             for poging in range(3):
@@ -507,11 +521,11 @@ def main():
     status = {}
     if not alleen_rekenen:
         status['wp'] = haal_wikipedia(themas, maandagen, ruw)
-        status['nw'] = haal_nieuws(themas, maandagen, ruw)
-        status['gt'] = haal_trends(themas, maandagen, ruw)
-        status['yt'] = haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')
         status['tk'] = haal_kamer(themas, maandagen, ruw)
         status['vm'] = haal_vakmedia(themas, ruw)
+        status['gt'] = haal_trends(themas, maandagen, ruw)
+        status['yt'] = haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')
+        status['nw'] = haal_nieuws(themas, maandagen, ruw)
         status['bs'] = tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)
         status['oa'] = tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=0.2)
         # oude weken opruimen en verdwenen thema's weghalen
