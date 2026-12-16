@@ -271,10 +271,10 @@
       vaak: 'Elke maandag, automatisch', let: 'Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
     { k: 'vm', groep: 'professionals', naam: 'Vakmedia via RSS', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
       hoe: 'RSS-feeds van onder meer Kennisnet, Mediawijzer.net, Bureau Jeugd & Media, Security.nl, de Fraudehelpdesk, Tweakers, Emerce en de Autoriteit Persoonsgegevens. Het script telt berichten met een zoekterm.',
-      vaak: 'Elke dag verzameld, per week geteld', let: 'Feeds hebben geen geschiedenis: deze bron telt pas mee als er 13 weken verzameld zijn.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met feeds' },
+      vaak: 'Elke dag verzameld, per week geteld', let: 'Feeds hebben geen geschiedenis: we verzamelen sinds week 51. Na twee weken telt deze bron mee; de vergelijking groeit elke week, van 1 week terug tot het gewone gemiddelde van 10 weken.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met feeds' },
     { k: 'pc', groep: 'professionals', naam: 'Podcasts', kleur: '#facc15', meet: 'Het gesprek in podcasts: hoeveel Nederlandstalige podcastafleveringen per week een thema noemen.',
       hoe: 'Podcast Index, een open database van podcasts wereldwijd. Het script leest elke dag de nieuwste Nederlandstalige afleveringen en zoekt in titel en beschrijving naar de zoektermen.',
-      vaak: 'Elke dag verzameld, per week geteld', let: 'Geen geschiedenis: deze bron telt pas mee als er 13 weken verzameld zijn.', url: 'https://podcastindex.org/', link: 'podcastindex.org' },
+      vaak: 'Elke dag verzameld, per week geteld', let: 'Er is geen geschiedenis: we verzamelen sinds week 51. Na twee weken telt deze bron mee; de vergelijking groeit elke week, van 1 week terug tot het gewone gemiddelde van 10 weken.', url: 'https://podcastindex.org/', link: 'podcastindex.org' },
     { k: 'tk', groep: 'professionals', naam: 'Parlement', kleur: '#fb923c', meet: 'Politieke aandacht: wanneer een onderwerp de Tweede en Eerste Kamer bereikt, in Kamerstukken, Kamervragen en verslagen van debatten.',
       hoe: 'De open zoekdienst van officielebekendmakingen.nl: het aantal parlementaire publicaties per week waarin een zoekterm in de tekst voorkomt.',
       vaak: 'Elke maandag, automatisch', let: 'Politiek beweegt trager dan nieuws en zoekgedrag; deze bron laat vooral zien wanneer een onderwerp echt op de politieke agenda komt.', url: 'https://zoek.officielebekendmakingen.nl/', link: 'officielebekendmakingen.nl' },
@@ -466,12 +466,14 @@
     const abs = t.absoluut || {};
     const aantallen = Object.keys(EENHEID).filter((b) => abs[b] != null && abs[b] >= 0.5).map((b) => `${getal(abs[b])} ${EENHEID[b]}`);
     const omvTekst = t.omvang != null ? `<p class="kw"><span>Omvang:</span> nr. ${t._rang} van ${D.themas.filter((x) => x.omvang != null).length} thema\'s${aantallen.length ? ' · <span>gemiddeld per week:</span> ' + esc(aantallen.join(', ')) : ''}</p>` : '';
+    const opb = Object.entries(t.opbouw || {}).map(([b, n]) => ({ b: bron(b), n })).filter((x) => x.b);
+    const opbTekst = opb.length ? `<p class="noot">Nog in opbouw: ${opb.map((x) => `${esc(x.b.naam)} vergelijkt met ${x.n} ${x.n === 1 ? 'week' : 'weken'}`).join(', ')} (groeit naar 10).</p>` : '';
     const lop = t.lopend || {};
     const lopTekst = Object.keys(lop).length ? `<p class="kw"><span>Deze week tot nu toe:</span> ${esc(Object.keys(lop).map((b) => `${getal(lop[b])} ${EENHEID[b]}`).join(', '))}</p>` : '';
     const opk = (t.opkomend || []).length ? `<p class="kw"><span>Opkomende zoektermen:</span> ${esc(t.opkomend.map((o) => o.term + ' (' + stijgTekst(o.stijging) + ')').join(', '))}</p>` : '';
     return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>${omvTekst}${lopTekst}${opk}
       <div class="hoofd">${hoofdlijn(t)}</div>
-      <p class="tik">${bevTekst}</p>
+      <p class="tik">${bevTekst}</p>${opbTekst}
       <h3>Verspreidingspad</h3>
       <p class="noot">In welke week elke bron voor het eerst duidelijk boven normaal kwam (meer dan 25%).</p>
       <ol class="pad">${padTekst}</ol>`;

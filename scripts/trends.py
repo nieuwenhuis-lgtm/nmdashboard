@@ -814,6 +814,7 @@ def bereken(themas, maandagen, ruw):
     for t in themas:
         reeksen = {}
         absoluut = {}
+        opbouw = {}
         for b in BRONNEN:
             data = ruw.get(t['naam'], {}).get(b, {})
             if b in GLAD:  # som van de week en de drie weken ervoor
@@ -831,16 +832,32 @@ def bereken(themas, maandagen, ruw):
                 # verzamelde bronnen (sinds week 51): omvang al tonen op basis van de weken die er zijn
                 er = [v for v in vals if v is not None]
                 absoluut[b] = round(gemiddelde(er[-1 - BASIS:]), 1)
-            if any(v is None for v in vals):
+            if vals[-1] is None:
                 continue
+            # Bronnen die pas kort meten (vakmedia, podcasts): vergelijk met de weken die er al zijn,
+            # eerst 1 week, dan 2, ... tot het gewone gemiddelde van BASIS weken.
+            beschikbaar = 0
+            for v in reversed(vals):
+                if v is None:
+                    break
+                beschikbaar += 1
+            if any(v is None for v in vals[-beschikbaar:]) or beschikbaar < 2:
+                continue
+            n_basis = min(BASIS, beschikbaar - 1)
             if b in OMVANG_BRONNEN and b not in absoluut:
-                absoluut[b] = round(gemiddelde(vals[-1 - BASIS:]), 1)  # gemiddeld per week, laatste 11 weken
-            nullen = sum(1 for v in vals[-1 - BASIS:-1] if v <= 0)
-            if nullen > 3:
-                log(f'  Berekenen: {t["naam"]} · {b} te dun ({nullen} van {BASIS} weken nul), telt niet mee')
+                absoluut[b] = round(gemiddelde(vals[-1 - n_basis:]), 1)  # gemiddeld per week
+            nullen = sum(1 for v in vals[-1 - n_basis:-1] if v <= 0)
+            if nullen > 0.3 * n_basis:
+                log(f'  Berekenen: {t["naam"]} · {b} te dun ({nullen} van {n_basis} weken nul), telt niet mee')
                 continue
             reeksen[b] = vals
-        norm = {b: [min(MAX_FACTOR, (v + 1) / (gemiddelde(vals[-1 - BASIS:-1]) + 1)) for v in vals] for b, vals in reeksen.items()}
+            if n_basis < BASIS:
+                opbouw[b] = n_basis
+        norm = {}
+        for b, vals in reeksen.items():
+            n_basis = opbouw.get(b, BASIS)
+            gem = gemiddelde(vals[-1 - n_basis:-1]) + 1
+            norm[b] = [1.0 if v is None else min(MAX_FACTOR, (v + 1) / gem) for v in vals]  # vóór de eerste meting: neutraal
         if not reeksen:
             log(f'  Berekenen: geen bruikbare cijfers voor {t["naam"]}')
             continue
@@ -854,11 +871,13 @@ def bereken(themas, maandagen, ruw):
                 groep_w.append(g)
         index = [sum(w * gi[j] for w, gi in zip(groep_w, groep_index)) / sum(groep_w) for j in range(N_WEKEN)]
         score = index[-1] / gemiddelde(index[-1 - BASIS:-1]) - 1
-        bron_score = {b: norm[b][-1] / gemiddelde(norm[b][-1 - BASIS:-1]) - 1 for b in reeksen}
+        bron_score = {b: norm[b][-1] / gemiddelde(norm[b][-1 - opbouw.get(b, BASIS):-1]) - 1 for b in reeksen}
         bevestigd = [b for b, s in bron_score.items() if abs(score) > 0.1 and s * score > 0 and abs(s) > 0.15]
         pad = []
         if score > 0.1:
             for b, vals in reeksen.items():
+                if b in opbouw:
+                    continue  # nog te kort gemeten voor een verspreidingspad
                 basis = gemiddelde(vals[:8])
                 for j in range(1, N_WEKEN):
                     if basis > 0 and vals[j] > 1.25 * basis:
@@ -880,6 +899,7 @@ def bereken(themas, maandagen, ruw):
             'bevestigd': bevestigd,
             'pad': pad,
             'absoluut': absoluut,
+            'opbouw': opbouw,  # bronnen die nog met minder dan BASIS weken vergelijken
             'lopend': lopend,  # lopende week tot nu toe (vakmedia en podcasts, dagelijks bijgehouden)
             'opkomend': [o for o in (ruw.get('_opkomend') or {}).get(t['naam'], []) if len(o['term']) >= 5 and not any(n in o['term'] for n in NEGEER)],
         })
