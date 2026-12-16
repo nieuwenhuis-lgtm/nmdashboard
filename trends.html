@@ -201,9 +201,9 @@
     .uitleg summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); }
     .uitleg[open] summary::after { transform: rotate(-135deg); }
     .uitleg[open] .stappen { margin-top: 14px; }
-    .stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .stappen li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 16px; color: var(--muted); }
-    .stappen b { display: block; color: var(--fg); font-size: 18px; margin-bottom: 4px; }
+    .stappen { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 80ch; }
+    .stappen li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .stappen b { display: block; color: var(--fg); font-size: 14px; margin-bottom: 2px; }
     footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
   </style>
   <details class="uitleg">
