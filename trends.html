@@ -352,6 +352,7 @@
     const y = (v) => mt + (1 - (Math.max(ymin, Math.min(ymax, v)) - ymin) / (ymax - ymin)) * (H - mt - mb);
     const x0 = x(50), y0 = y(0);
     const punten = D.themas.filter((t) => t.omvang != null).map((t) => ({ t, px: x(t.omvang), py: y(t.score) }));
+    if (!punten.length) { svg.setAttribute('viewBox', `0 0 ${W} 80`); svg.innerHTML = `<text class="kwa" x="${W / 2}" y="40" text-anchor="middle">Het kwadrant verschijnt na de volgende ronde van de monitor.</text>`; return; }
     // labels: rechts van de stip, botsingen verticaal uit elkaar duwen
     const labels = punten.map((p) => ({ p, lx: p.px + 9, ly: p.py + 4, w: p.t.naam.length * 6.4 }));
     labels.forEach((l) => { if (l.lx + l.w > W - 4) l.lx = l.p.px - 9 - l.w; });
