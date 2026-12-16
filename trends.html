@@ -305,8 +305,8 @@
   function omvStippen(t) {
     const abs = t.absoluut || {};
     return BRONNEN.map((b) => {
-      const aan = abs[b.k] != null;
-      return `<i title="${esc(b.naam)}${aan ? '' : ' (telt niet mee voor de omvang)'}" style="${aan ? 'background:' + b.kleur : 'opacity:.3'}"></i>`;
+      const aan = abs[b.k] != null && abs[b.k] >= 0.5;
+      return `<i title="${esc(b.naam)}${aan ? '' : ' (niet gemeten voor de omvang)'}" style="${aan ? 'background:' + b.kleur : 'opacity:.3'}"></i>`;
     }).join('');
   }
   function irij(t) {
@@ -314,7 +314,7 @@
     if (modus === 'omvang') {
       const o = t.omvang ?? 0;
       const bar = `<i style="left:0;width:${Math.max(o, 0.6)}%;background:var(--meer)"></i>`;
-      return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2 omv">${bar}</span><span class="pc">${t.omvang ?? '–'}</span><span class="bv"><span class="stip">${stippen(t)}</span>${hoofdaantal(t)}</span></button></li>`;
+      return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2 omv">${bar}</span><span class="pc">${t.omvang ?? '–'}</span><span class="bv"><span class="stip">${omvStippen(t)}</span>${hoofdaantal(t)}</span></button></li>`;
     }
     const a = pos(0), e = pos(t.score);
     const bar = `<i style="left:${Math.min(a, e)}%;width:${Math.max(Math.abs(e - a), 0.6)}%;background:${t.score >= 0 ? 'var(--meer)' : 'var(--minder)'};opacity:${Math.abs(t.score) > 0.1 ? 1 : 0.45}"></i>`;
@@ -337,7 +337,7 @@
     document.querySelectorAll('.schakel button').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.modus === modus)));
     if (kw) { tekenKwadrant(); return; }
     $('ikop').innerHTML = om
-      ? '<span>Thema</span><span class="schaal"><em style="left:0">kleinste</em><em style="right:0">grootste</em></span><span>Omvang</span><span>Bevestigd door</span>'
+      ? '<span>Thema</span><span class="schaal"><em style="left:0">kleinste</em><em style="right:0">grootste</em></span><span>Omvang</span><span>Gemeten in</span>'
       : '<span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span>';
     const rij = [...D.themas].sort(om ? (a, b) => (b.omvang ?? -1) - (a.omvang ?? -1) : (a, b) => b.score - a.score);
     $('index').innerHTML = rij.map(irij).join('');
@@ -435,7 +435,7 @@
       ? pad.map((s) => `<li style="border-top-color:${s.b.kleur}"><small>Week ${s.week}</small><b>${esc(s.b.naam)}</b><small>voor het eerst boven normaal</small></li>`).join('')
       : '<li style="border-top-color:var(--axis)">Geen duidelijke stijging in deze periode.</li>';
     const abs = t.absoluut || {};
-    const aantallen = Object.keys(EENHEID).filter((b) => abs[b] != null).map((b) => `${getal(abs[b])} ${EENHEID[b]}`);
+    const aantallen = Object.keys(EENHEID).filter((b) => abs[b] != null && abs[b] >= 0.5).map((b) => `${getal(abs[b])} ${EENHEID[b]}`);
     const omvTekst = t.omvang != null ? `<p class="kw"><span>Omvang:</span> ${t.omvang} van 100${aantallen.length ? ' · <span>gemiddeld per week:</span> ' + esc(aantallen.join(', ')) : ''}</p>` : '';
     const opk = (t.opkomend || []).length ? `<p class="kw"><span>Opkomende zoektermen:</span> ${esc(t.opkomend.map((o) => o.term + ' (' + stijgTekst(o.stijging) + ')').join(', '))}</p>` : '';
     return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>${omvTekst}${opk}
