@@ -103,6 +103,7 @@
   <p class="noot" style="font-size:15px" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
   <div class="paneel">
     <p class="groot" id="veranderKop" style="display:none"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
+    <p class="noot" id="veranderUitleg" style="display:none;font-size:14px;margin:-8px 0 14px;padding:0 10px">Geteld zijn thema's met een score van meer dan +25%: een kwart meer aandacht dan het gemiddelde van de tien weken ervoor. Kleinere schommelingen zijn gewoon.</p>
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
     <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span></div>
     <ul class="index" id="index"></ul>
@@ -283,6 +284,7 @@
       ? 'Welke thema\'s zijn het grootst in Nederland? De omvang (0–100) is de gemiddelde plaats in de ranglijst van de bronnen met echte aantallen: nieuws, Wikipedia, Tweede Kamer, Bluesky, vakmedia en wetenschap. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('veranderKop').style.display = om ? 'none' : '';
+    $('veranderUitleg').style.display = om ? 'none' : '';
     $('ikop').innerHTML = om
       ? '<span>Thema</span><span>kleinste · grootste</span><span>Omvang</span><span>Bevestigd door</span>'
       : '<span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span>';
