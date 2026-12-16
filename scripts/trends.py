@@ -598,9 +598,10 @@ def haal_gdelt(themas, maandagen, ruw):
     van = maandagen[0].strftime('%Y%m%d') + '000000'
     tot = (maandagen[-1] + dt.timedelta(days=6)).strftime('%Y%m%d') + '235959'
     ok, fouten = 0, 0
+    begin = time.monotonic()
     for t in themas:
-        if tijd_op() or fouten >= 4:
-            log('GDELT: gestopt (tijd of te veel fouten), rest volgende ronde')
+        if tijd_op() or fouten >= 2 or time.monotonic() - begin > 8 * 60:
+            log('GDELT: gestopt (tijd of GDELT weigert verzoeken), rest volgende ronde')
             break
         woorden = [w for w in t.get('engels', []) if len(w) >= 3][:5]
         if not woorden:
@@ -608,13 +609,13 @@ def haal_gdelt(themas, maandagen, ruw):
         delen = [f'"{w}"' if (' ' in w or '-' in w or '.' in w) else w for w in woorden]
         q = (delen[0] if len(delen) == 1 else '(' + ' OR '.join(delen) + ')') + ' sourcelang:dutch'
         try:
-            for poging in range(4):  # GDELT weigert snel (429): wacht en probeer opnieuw
+            for poging in range(2):  # GDELT weigert snel (429): één keer wachten en opnieuw proberen
                 r = requests.get('https://api.gdeltproject.org/api/v2/doc/doc',
                                  params={'query': q, 'mode': 'timelinevolraw', 'format': 'json', 'startdatetime': van, 'enddatetime': tot},
                                  headers={'User-Agent': UA}, timeout=60)
                 if r.status_code != 429:
                     break
-                time.sleep(30 * (poging + 1))
+                time.sleep(20)
             r.raise_for_status()
             if not r.text.strip().startswith('{'):
                 raise ValueError(r.text.strip()[:120])
@@ -659,10 +660,24 @@ def haal_podcasts(themas, ruw):
     nu = str(int(time.time()))
     kop = {'User-Agent': UA, 'X-Auth-Key': sleutel, 'X-Auth-Date': nu,
            'Authorization': hashlib.sha1((sleutel + geheim + nu).encode()).hexdigest()}
-    r = requests.get('https://api.podcastindex.org/api/1.0/recent/episodes',
-                     params={'max': 1000, 'lang': 'nl', 'fulltext': ''}, headers=kop, timeout=60)
+    api = 'https://api.podcastindex.org/api/1.0'
+    sinds = int(time.time()) - 3 * 86400  # drie dagen terug: dagelijkse rondes overlappen, 'gezien' voorkomt dubbel tellen
+    # 1. Nederlandstalige podcasts die de laatste dagen een nieuwe aflevering hadden
+    r = requests.get(f'{api}/recent/feeds', params={'max': 1000, 'lang': 'nl', 'since': sinds}, headers=kop, timeout=60)
     r.raise_for_status()
-    items = r.json().get('items', [])
+    feeds = [f for f in (r.json().get('feeds') or []) if str(f.get('language') or 'nl').lower().startswith('nl')]
+    ids = [str(f['id']) for f in feeds if f.get('id')]
+    # 2. de nieuwe afleveringen van die podcasts, in blokken van 200
+    items = []
+    for i in range(0, len(ids), 200):
+        r = requests.get(f'{api}/episodes/byfeedid', params={'id': ','.join(ids[i:i + 200]), 'since': sinds, 'max': 1000, 'fulltext': ''},
+                         headers=kop, timeout=60)
+        r.raise_for_status()
+        for it in r.json().get('items') or []:
+            it.setdefault('feedLanguage', 'nl')
+            items.append(it)
+        time.sleep(1)
+    log(f'Podcasts: {len(ids)} Nederlandstalige podcasts met nieuwe afleveringen')
     opslag = ruw.setdefault('_podcasts', {'gezien': {}, 'start': None})
     if not opslag.get('start'):
         opslag['start'] = weeksleutel(dt.date.today())
@@ -902,10 +917,10 @@ def main():
             ('yt', lambda: haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')),
             ('opkomend', lambda: haal_opkomend(themas, ruw)),
             ('nw', lambda: haal_nieuws(themas, maandagen, ruw)),
-            ('gd', lambda: haal_gdelt(themas, maandagen, ruw)),
             ('bs', lambda: tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)),
             ('md', lambda: haal_mastodon(themas, maandagen, ruw)),
             ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=3, versie=' | NL')),
+            ('gd', lambda: haal_gdelt(themas, maandagen, ruw)),  # als laatste: GDELT weigert vaak en mag de rest niet ophouden
         ]
         for sleutel, stap in stappen:
             try:
