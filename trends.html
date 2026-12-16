@@ -104,7 +104,6 @@
   <p class="noot" style="font-size:15px" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
   <div class="paneel">
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
-    <div class="bronbalk" id="clusterbalk" aria-label="Legenda categorieën" style="display:none"></div>
     <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span></div>
     <ul class="index" id="index"></ul>
   </div>
@@ -250,8 +249,6 @@
   }
 
   let modus = 'omvang';
-  const CLUSTERKLEUR = { 'Veiligheid': '#fbbf24', 'Haat en polarisatie': '#e879f9', 'Informatie': '#38bdf8', 'Welzijn en balans': '#4ade80', 'Plezier en creativiteit': '#fb923c', 'AI en technologie': '#a78bfa' };
-  const ckleur = (c) => CLUSTERKLEUR[c] || '#c6cdd8';
   const EENHEID = { nw: 'nieuwsberichten', wp: 'Wikipedia-weergaven', tk: 'Kamerstukken', bs: 'Bluesky-berichten', vm: 'vakmediaberichten', oa: 'publicaties' };
   const getal = (v) => Math.round(v).toLocaleString('nl-NL');
   function hoofdaantal(t) {
@@ -263,7 +260,7 @@
     const i = t._i;
     if (modus === 'omvang') {
       const o = t.omvang ?? 0;
-      const bar = `<i style="left:0;width:${Math.max(o, 0.6)}%;background:${ckleur(t.cluster)}"></i>`;
+      const bar = `<i style="left:0;width:${Math.max(o, 0.6)}%;background:var(--meer)"></i>`;
       return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2 omv">${bar}</span><span class="pc">${t.omvang ?? '–'}</span><span class="bv">${hoofdaantal(t)}</span></button></li>`;
     }
     const a = pos(0), e = pos(t.score);
@@ -282,8 +279,6 @@
       ? '<span>Thema</span><span>kleinste · grootste</span><span>Omvang</span><span>Gemiddeld</span>'
       : '<span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span>';
     $('bronbalk').style.display = om ? 'none' : '';
-    $('clusterbalk').style.display = om ? '' : 'none';
-    $('clusterbalk').innerHTML = Object.keys(CLUSTERKLEUR).filter((c) => D.themas.some((t) => t.cluster === c)).map((c) => `<span><i style="background:${ckleur(c)}"></i>${esc(c)}</span>`).join('');
     const rij = [...D.themas].sort(om ? (a, b) => (b.omvang ?? -1) - (a.omvang ?? -1) : (a, b) => b.score - a.score);
     $('index').innerHTML = rij.map(irij).join('');
     document.querySelectorAll('.schakel button').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.modus === modus)));
