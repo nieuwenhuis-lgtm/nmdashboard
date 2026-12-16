@@ -436,7 +436,7 @@
       : '<li style="border-top-color:var(--axis)">Geen duidelijke stijging in deze periode.</li>';
     const abs = t.absoluut || {};
     const aantallen = Object.keys(EENHEID).filter((b) => abs[b] != null && abs[b] >= 0.5).map((b) => `${getal(abs[b])} ${EENHEID[b]}`);
-    const omvTekst = t.omvang != null ? `<p class="kw"><span>Omvang:</span> ${t.omvang} van 100${aantallen.length ? ' · <span>gemiddeld per week:</span> ' + esc(aantallen.join(', ')) : ''}</p>` : '';
+    const omvTekst = t.omvang != null ? `<p class="kw"><span>Omvang:</span> nr. ${t._rang} van ${D.themas.filter((x) => x.omvang != null).length} thema\'s${aantallen.length ? ' · <span>gemiddeld per week:</span> ' + esc(aantallen.join(', ')) : ''}</p>` : '';
     const opk = (t.opkomend || []).length ? `<p class="kw"><span>Opkomende zoektermen:</span> ${esc(t.opkomend.map((o) => o.term + ' (' + stijgTekst(o.stijging) + ')').join(', '))}</p>` : '';
     return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>${omvTekst}${opk}
       <div class="hoofd">${hoofdlijn(t)}</div>
@@ -467,6 +467,7 @@
     $('week').innerHTML = `<option>Week ${laatst.week} · ${esc(laatst.label)}</option>`;
     D.themas.sort((a, b) => b.score - a.score);
     D.themas.forEach((t, i) => { t._i = i; });
+    [...D.themas].filter((t) => t.omvang != null).sort((a, b) => b.omvang - a.omvang).forEach((t, i) => { t._rang = i + 1; });
     const stijgers = D.themas.filter((t) => t.score > 0.25);
     $('nStijg').textContent = stijgers.length;
     $('tStijg').textContent = stijgers.length === 1 ? 'onderwerp trekt deze week duidelijk meer aandacht dan normaal' : 'onderwerpen trekken deze week duidelijk meer aandacht dan normaal';
