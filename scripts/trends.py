@@ -51,6 +51,8 @@ GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw',
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
 OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'md', 'vm', 'pc', 'oa')
+# Google Trends geeft geen aantallen; voor de omvang meten we elk thema tegen dezelfde vaste ijkterm.
+ANKER = 'bibliotheek'
 GLAD = ()  # bronnen die per vier weken worden opgeteld (nu geen)  # bronnen met echte aantallen, vergelijkbaar tussen thema's
 N_WEKEN = 13
 NEGEER = []
@@ -237,6 +239,50 @@ def haal_trends(themas, maandagen, ruw, sleutel='gt', gprop=''):
             fouten_op_rij += 1
         time.sleep(8)
     log(f'{naam}: {ok} van {len(themas)} thema\'s opgehaald')
+    return ok
+
+
+def haal_trends_omvang(themas, ruw):
+    """Omvang via Google Trends: elk thema samen met dezelfde ijkterm opvragen, zodat de schaal gelijk is.
+    Uitkomst = zoekinteresse van het thema als veelvoud van de ijkterm (afgelopen drie maanden)."""
+    try:
+        from pytrends.request import TrendReq
+    except ImportError:
+        return 0
+    pt = TrendReq(hl='nl-NL', tz=-60, timeout=(10, 30), requests_args={'headers': {'User-Agent': UA}})
+    vandaag = dt.date.today()
+    ok, fouten = 0, 0
+    for t in themas:
+        if tijd_op() or fouten >= 4:
+            log('Google Trends omvang: gestopt (tijd of te veel weigeringen), rest volgende ronde')
+            break
+        woorden = [w for w in t.get('trends', []) if w.lower() != ANKER][:4]
+        if not woorden:
+            continue
+        oud = ruw.get(t['naam'], {}).get('gt_omvang') or {}
+        if oud.get('anker') == ANKER and oud.get('vraag') == ' | '.join(woorden) and oud.get('datum') \
+                and (vandaag - dt.date.fromisoformat(oud['datum'])).days < 6:
+            ok += 1
+            continue
+        try:
+            pt.build_payload([ANKER] + woorden, timeframe='today 3-m', geo='NL')
+            df = pt.interest_over_time()
+            if df is None or df.empty:
+                raise ValueError('geen data')
+            anker = float(df[ANKER].sum())
+            thema = float(df[[c for c in df.columns if c not in ('isPartial', ANKER)]].sum().sum())
+            if anker <= 0:
+                raise ValueError('ijkterm op nul')
+            ruw.setdefault(t['naam'], {})['gt_omvang'] = {'waarde': round(thema / anker, 4), 'anker': ANKER,
+                                                          'vraag': ' | '.join(woorden), 'datum': vandaag.isoformat()}
+            ok += 1
+            fouten = 0
+        except Exception as e:  # noqa: BLE001
+            fouten += 1
+            log(f'  Google Trends omvang: fout bij {t["naam"]}: {str(e)[:100]}')
+            time.sleep(30)
+        time.sleep(8)
+    log(f'Google Trends omvang (ijkterm "{ANKER}"): {ok} van {len(themas)} thema\'s')
     return ok
 
 
@@ -799,6 +845,9 @@ def bereken(themas, maandagen, ruw):
                     if basis > 0 and vals[j] > 1.25 * basis:
                         pad.append({'bron': b, 'week': maandagen[j].isocalendar()[1]})
                         break
+        go = (ruw.get(t['naam'], {}).get('gt_omvang') or {}).get('waarde')
+        if go is not None:
+            absoluut['gt'] = round(100 * go, 1)  # zoekinteresse als % van de ijkterm
         uit.append({
             'naam': t['naam'],
             'cluster': t['cluster'],
@@ -812,9 +861,9 @@ def bereken(themas, maandagen, ruw):
             'opkomend': [o for o in (ruw.get('_opkomend') or {}).get(t['naam'], []) if len(o['term']) >= 5 and not any(n in o['term'] for n in NEGEER)],
         })
     # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),
-    # gemiddeld over de bronnen met echte aantallen. Google Trends en YouTube tellen niet mee:
-    # die geven per thema een eigen relatieve schaal.
-    for b in OMVANG_BRONNEN:
+    # gemiddeld over de bronnen met echte aantallen, plus Google Trends gemeten tegen een vaste ijkterm.
+    # YouTube telt niet mee: die geeft per thema een eigen relatieve schaal.
+    for b in OMVANG_BRONNEN + ('gt',):
         mee = sorted((r for r in uit if b in r['absoluut']), key=lambda r: r['absoluut'][b])
         for i, r in enumerate(mee):
             r.setdefault('_rang', []).append(i / (len(mee) - 1) if len(mee) > 1 else 0.5)
@@ -849,6 +898,7 @@ def main():
             ('vm', lambda: haal_vakmedia(themas, ruw)),
             ('pc', lambda: haal_podcasts(themas, ruw)),
             ('gt', lambda: haal_trends(themas, maandagen, ruw)),
+            ('gt_omvang', lambda: haal_trends_omvang(themas, ruw)),
             ('yt', lambda: haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')),
             ('opkomend', lambda: haal_opkomend(themas, ruw)),
             ('nw', lambda: haal_nieuws(themas, maandagen, ruw)),

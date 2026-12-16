@@ -256,7 +256,7 @@
   const BRONNEN = [
     { k: 'gt', groep: 'publiek', naam: 'Google Trends', kleur: '#fbbf24', meet: 'Wat Nederlanders zoeken: zorgen en vragen ("hoe lang mag mijn kind gamen").',
       hoe: 'Relatieve zoekinteresse in Nederland voor een paar zoektermen per thema, per week over het afgelopen jaar.',
-      vaak: 'Elke maandag, automatisch', let: 'Cijfers zijn relatief (0–100), geen aantallen. Bij weinig gezochte termen telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/', link: 'trends.google.nl' },
+      vaak: 'Elke maandag, automatisch', let: 'Cijfers zijn relatief (0–100), geen aantallen. Voor de omvang vragen we elk thema op samen met dezelfde vaste ijkterm ("bibliotheek"), zodat thema\'s onderling te vergelijken zijn; dat geeft een ruwe volgorde, geen exacte aantallen. Bij weinig gezochte termen telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/', link: 'trends.google.nl' },
     { k: 'nw', groep: 'professionals', naam: 'Nieuws via RSS', kleur: '#a3e635', meet: 'Media-aandacht: hoeveel Nederlandstalige nieuwsberichten er per week over een thema verschijnen.',
       hoe: 'De RSS-zoekfeed van Google Nieuws (Nederland), die onder meer NOS, NU.nl, RTL Nieuws en regionale media bundelt. Het script telt alleen berichten; het leest of bewaart geen artikelen.',
       vaak: 'Elke maandag, automatisch', let: 'Eén groot nieuwsfeit kan een week domineren; daarom altijd naast de andere bronnen lezen.', url: 'https://news.google.com/?hl=nl&gl=NL&ceid=NL:nl', link: 'Google Nieuws' },
@@ -353,7 +353,7 @@
     $('lijstUitleg').textContent = kw
       ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Rond de stippellijn is een thema stabiel. Klik op een stip voor details.'
       : om
-      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen: nieuws, GDELT, Wikipedia, parlement, Bluesky, Mastodon, vakmedia, podcasts en wetenschap. Klik op een thema voor de aantallen.'
+      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen (nieuws, GDELT, Wikipedia, parlement, Bluesky, Mastodon, vakmedia, podcasts en wetenschap) en Google Trends. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
     $('stipuitleg').style.display = kw ? 'none' : '';
