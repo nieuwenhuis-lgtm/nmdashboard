@@ -35,6 +35,9 @@ jobs:
       - name: Benodigdheden installeren
         run: pip install requests pytrends
       - name: Cijfers ophalen en index berekenen
+        env:
+          PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
+          PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
         run: |
           if [ "${{ github.event.schedule }}" = "43 4 * * *" ]; then
             python scripts/trends.py --vakmedia

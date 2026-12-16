@@ -55,11 +55,12 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 | `scripts/trends.py` | Haalt de cijfers op en berekent de index |
 | `.github/workflows/trends.yml` | Volledige ronde elke maandag 06:17; elke dag 05:43 alleen de vakmedia verzamelen; ook zodra de themalijst, de feedlijst of het script verandert |
 
-- Weging in twee groepen, binnen een groep weegt elke bron even zwaar: **publiek 60%** (Google Trends, Wikipedia-paginaweergaven, YouTube-zoekopdrachten) en **professionals 40%** (nieuws via Google Nieuws-RSS, GDELT-nieuwsvolume, vakmedia-RSS, parlement via officiële bekendmakingen, Bluesky, OpenAlex). Het script middelt eerst per groep en combineert daarna 60/40, zodat die verhouding blijft staan als een bron voor een thema wegvalt.
+- Weging in twee groepen, binnen een groep weegt elke bron even zwaar: **publiek 60%** (Google Trends, Wikipedia-paginaweergaven, YouTube-zoekopdrachten) en **professionals 40%** (nieuws via Google Nieuws-RSS, GDELT-nieuwsvolume, vakmedia-RSS, podcasts (Podcast Index, Nederlandstalig), parlement via officiële bekendmakingen, Bluesky, OpenAlex). Het script middelt eerst per groep en combineert daarna 60/40, zodat die verhouding blijft staan als een bron voor een thema wegvalt.
 - **Omvang** (schakelaar op de pagina): per bron met echte aantallen (nieuws, GDELT, Wikipedia, parlement, Bluesky, vakmedia, OpenAlex) de plaats van elk thema in de ranglijst, gemiddeld tot 0–100. Google Trends en YouTube tellen hier niet mee: die geven per thema een eigen relatieve schaal.
 - **Kwadrant** (derde knop): omvang (x) tegen verandering (y) per thema.
 - **Nieuw opgedoken**: per thema de snel stijgende verwante zoektermen uit Google Trends (Nederland, laatste 3 maanden) die nog niet in de themalijst staan.
-- Vakmedia tellen pas mee als er 13 weken verzameld zijn (feeds hebben geen geschiedenis).
+- **Podcasts** gebruiken een gratis sleutel van podcastindex.org, opgeslagen als GitHub-secrets `PODCASTINDEX_KEY` en `PODCASTINDEX_SECRET` (Settings → Secrets and variables → Actions). Zonder sleutel slaat het script podcasts over.
+- Vakmedia en podcasts tellen pas mee als er 13 weken verzameld zijn (feeds hebben geen geschiedenis).
 - Een bron die voor een thema in meer dan 3 van de 10 basisweken 0 geeft, telt voor dat thema niet mee (staat in het log). Kies dan andere zoekwoorden of een ander artikel.
 - Met de hand draaien: Actions → Trendmonitor → Run workflow.
 

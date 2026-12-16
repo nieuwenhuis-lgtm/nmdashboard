@@ -10,6 +10,7 @@ Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aan
   - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)
   - GDELT (volume Nederlandstalig nieuws, Engelse zoektermen)
   - Vakmedia via RSS (feeds in trends-bronnen.json)
+  - Podcasts (Podcast Index, Nederlandstalige afleveringen; sleutel als GitHub-secret)
   - Parlement (officiële bekendmakingen: volledige tekst Kamerstukken, Kamervragen, Handelingen)
   - Bluesky (Nederlandstalige berichten)
   - OpenAlex (wetenschappelijke publicaties)
@@ -45,10 +46,10 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek weegt 60%, professionals 40%. Binnen een groep weegt elke bron even zwaar.
-GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'gd', 'vm', 'tk', 'bs', 'oa'))}
+GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'gd', 'vm', 'pc', 'tk', 'bs', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
-OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'vm', 'oa')
+OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'vm', 'pc', 'oa')
 GLAD = ()  # bronnen die per vier weken worden opgeteld (nu geen)  # bronnen met echte aantallen, vergelijkbaar tussen thema's
 N_WEKEN = 13
 BASIS = 10  # vergelijken met het gemiddelde van de 10 weken ervoor
@@ -558,6 +559,69 @@ def haal_gdelt(themas, maandagen, ruw):
     return ok
 
 
+# ---------------------------------------------------------------- Podcasts (Podcast Index, Nederlandstalig, dagelijks verzameld)
+
+def haal_podcasts(themas, ruw):
+    """Leest de nieuwste Nederlandstalige podcastafleveringen en telt per thema per week de afleveringen met een zoekterm."""
+    sleutel = os.environ.get('PODCASTINDEX_KEY', '').strip()
+    geheim = os.environ.get('PODCASTINDEX_SECRET', '').strip()
+    if not sleutel or not geheim:
+        log('Podcasts: nog geen sleutel ingesteld (PODCASTINDEX_KEY en PODCASTINDEX_SECRET), overgeslagen')
+        return 0
+    import hashlib
+    nu = str(int(time.time()))
+    kop = {'User-Agent': UA, 'X-Auth-Key': sleutel, 'X-Auth-Date': nu,
+           'Authorization': hashlib.sha1((sleutel + geheim + nu).encode()).hexdigest()}
+    r = requests.get('https://api.podcastindex.org/api/1.0/recent/episodes',
+                     params={'max': 1000, 'lang': 'nl', 'fulltext': ''}, headers=kop, timeout=60)
+    r.raise_for_status()
+    items = r.json().get('items', [])
+    opslag = ruw.setdefault('_podcasts', {'gezien': {}, 'start': None})
+    if not opslag.get('start'):
+        opslag['start'] = weeksleutel(dt.date.today())
+    gezien = opslag['gezien']
+    nieuw, nl = 0, 0
+    for it in items:
+        taal = str(it.get('feedLanguage') or it.get('language') or 'nl').lower()
+        if not taal.startswith('nl'):
+            continue
+        nl += 1
+        ident = str(it.get('id') or it.get('guid') or it.get('title'))
+        if ident in gezien:
+            continue
+        stamp = it.get('datePublished')
+        if not stamp:
+            continue
+        d = dt.datetime.fromtimestamp(int(stamp), dt.timezone.utc).date()
+        gezien[ident] = d.isoformat()
+        nieuw += 1
+        tekst = (str(it.get('title', '')) + ' ' + str(it.get('description', ''))).lower()
+        k = weeksleutel(d)
+        if k < opslag['start']:
+            continue
+        for t in themas:
+            termen = [w.lower() for w in t.get('nieuws', []) + t.get('trends', [])]
+            if any(w in tekst for w in termen):
+                pc = ruw.setdefault(t['naam'], {}).setdefault('pc', {})
+                pc[k] = pc.get(k, 0) + 1
+    grens = (dt.date.today() - dt.timedelta(days=190)).isoformat()
+    opslag['gezien'] = {k: v for k, v in gezien.items() if v >= grens}
+    log(f'Podcasts: {len(items)} recente afleveringen, waarvan {nl} Nederlandstalig, {nieuw} nieuw (meten sinds {opslag["start"]})')
+    return nieuw
+
+
+def podcast_reeksen(themas, maandagen, ruw):
+    start = (ruw.get('_podcasts') or {}).get('start')
+    if not start:
+        return
+    for t in themas:
+        pc = ruw.setdefault(t['naam'], {}).setdefault('pc', {})
+        for m in maandagen:
+            k = weeksleutel(m)
+            if k >= start:
+                pc.setdefault(k, 0)
+
+
 # ---------------------------------------------------------------- Berekenen
 
 def gemiddelde(xs):
@@ -648,6 +712,10 @@ def main():
     if '--vakmedia' in sys.argv:  # dagelijkse ronde: alleen de vakmedia-feeds verzamelen
         log(f'Vakmedia-ronde {dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}')
         haal_vakmedia(themas, ruw)
+        try:
+            haal_podcasts(themas, ruw)
+        except Exception:  # noqa: BLE001
+            log('FOUT bij podcasts:\n' + traceback.format_exc()[-1500:])
         schrijf('trends-ruw.json', ruw)
         return
     maandagen = laatste_weken()
@@ -660,6 +728,7 @@ def main():
             ('wp', lambda: haal_wikipedia(themas, maandagen, ruw)),
             ('tk', lambda: tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)),
             ('vm', lambda: haal_vakmedia(themas, ruw)),
+            ('pc', lambda: haal_podcasts(themas, ruw)),
             ('gt', lambda: haal_trends(themas, maandagen, ruw)),
             ('yt', lambda: haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')),
             ('opkomend', lambda: haal_opkomend(themas, ruw)),
@@ -682,6 +751,7 @@ def main():
         schrijf('trends-ruw.json', ruw)
 
     vakmedia_reeksen(themas, maandagen, ruw)
+    podcast_reeksen(themas, maandagen, ruw)
     resultaat = bereken(themas, maandagen, ruw)
     telling = {b: sum(1 for r in resultaat if b in r['bronnen']) for b in GEWICHT}
     log('Meegeteld per bron: ' + ', '.join(f'{b}={n}' for b, n in telling.items()))
