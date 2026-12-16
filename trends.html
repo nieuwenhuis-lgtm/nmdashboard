@@ -321,7 +321,7 @@
   function tekenKwadrant() {
     const svg = $('kwSvg');
     const W = svg.clientWidth || 900, H = 560;
-    const ml = 56, mr = 24, mt = 34, mb = 44;
+    const ml = 64, mr = 24, mt = 34, mb = 44;
     const ymin = -0.6, ymax = 1.2;
     const x = (o) => ml + (o / 100) * (W - ml - mr);
     const y = (v) => mt + (1 - (Math.max(ymin, Math.min(ymax, v)) - ymin) / (ymax - ymin)) * (H - mt - mb);
@@ -348,6 +348,8 @@
     svg.innerHTML =
       vlak(x0, mt, W - mr, y0, 'rgba(90,169,255,.08)') + vlak(ml, mt, x0, y0, 'rgba(90,169,255,.04)') +
       `<line x1="${ml}" x2="${W - mr}" y1="${y0}" y2="${y0}" stroke="#4a5361" stroke-dasharray="5 5"/>` +
+      `<line x1="${ml}" x2="${W - mr}" y1="${H - mb}" y2="${H - mb}" stroke="#f3f5f8" stroke-width="1.5"/>` +
+      `<line x1="${ml}" x2="${ml}" y1="${mt}" y2="${H - mb}" stroke="#f3f5f8" stroke-width="1.5"/>` +
       `<line x1="${x0}" x2="${x0}" y1="${mt}" y2="${H - mb}" stroke="#4a5361" stroke-dasharray="5 5"/>` +
       `<text class="kwh" x="${W - mr - 6}" y="${mt + 16}" text-anchor="end">Groot en stijgend</text>` +
       `<text class="kwh" x="${ml + 6}" y="${mt + 16}">Klein en opkomend</text>` +
