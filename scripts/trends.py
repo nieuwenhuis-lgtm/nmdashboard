@@ -13,9 +13,9 @@ Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aan
   - Bluesky (Nederlandstalige berichten)
   - OpenAlex (wetenschappelijke publicaties)
 
-Elke bron wordt eerst gedeeld door zijn eigen gemiddelde van de 12 weken ervoor, zodat
+Elke bron wordt eerst gedeeld door zijn eigen gemiddelde van de 10 weken ervoor, zodat
 grote en kleine thema's vergelijkbaar zijn. De score is de index van de laatste volledige
-week tegenover het gemiddelde van de 12 weken ervoor.
+week tegenover het gemiddelde van de 10 weken ervoor.
 
 Bestanden in data/:
   trends-themas.json  invoer: thema's en zoekwoorden (zelf aanpassen)
@@ -46,6 +46,7 @@ GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw',
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
 N_WEKEN = 13
+BASIS = 10  # vergelijken met het gemiddelde van de 10 weken ervoor
 BEWAAR_WEKEN = 30
 MAX_FACTOR = 4.0  # één bron kan een thema hooguit vier keer zo hoog laten uitkomen als normaal
 UA = 'NM-Trendmonitor/1.0 (https://nmdashboard.oirik.com; trendmonitor Netwerk Mediawijsheid)'
@@ -474,12 +475,12 @@ def bereken(themas, maandagen, ruw):
             vals = [data.get(k) for k in sleutels]
             if any(v is None for v in vals):
                 continue
-            nullen = sum(1 for v in vals[:12] if v <= 0)
+            nullen = sum(1 for v in vals[-1 - BASIS:-1] if v <= 0)
             if nullen > 3:
-                log(f'  Berekenen: {t["naam"]} · {b} te dun ({nullen} van 12 weken nul), telt niet mee')
+                log(f'  Berekenen: {t["naam"]} · {b} te dun ({nullen} van {BASIS} weken nul), telt niet mee')
                 continue
             reeksen[b] = vals
-        norm = {b: [min(MAX_FACTOR, (v + 1) / (gemiddelde(vals[:12]) + 1)) for v in vals] for b, vals in reeksen.items()}
+        norm = {b: [min(MAX_FACTOR, (v + 1) / (gemiddelde(vals[-1 - BASIS:-1]) + 1)) for v in vals] for b, vals in reeksen.items()}
         if not reeksen:
             log(f'  Berekenen: geen bruikbare cijfers voor {t["naam"]}')
             continue
@@ -492,8 +493,8 @@ def bereken(themas, maandagen, ruw):
                 groep_index.append([gemiddelde([norm[b][j] for b in mee]) for j in range(N_WEKEN)])
                 groep_w.append(g)
         index = [sum(w * gi[j] for w, gi in zip(groep_w, groep_index)) / sum(groep_w) for j in range(N_WEKEN)]
-        score = index[-1] / gemiddelde(index[:12]) - 1
-        bron_score = {b: norm[b][-1] / gemiddelde(norm[b][:12]) - 1 for b in reeksen}
+        score = index[-1] / gemiddelde(index[-1 - BASIS:-1]) - 1
+        bron_score = {b: norm[b][-1] / gemiddelde(norm[b][-1 - BASIS:-1]) - 1 for b in reeksen}
         bevestigd = [b for b, s in bron_score.items() if abs(score) > 0.1 and s * score > 0 and abs(s) > 0.15]
         pad = []
         if score > 0.1:

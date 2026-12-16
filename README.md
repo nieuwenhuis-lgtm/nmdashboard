@@ -42,7 +42,7 @@ Nieuwe vermeldingen krijgen een eigen `onderwerp` en een eigen bestand in `data/
 
 ## Trendmonitor Mediawijsheid (`trends.html`)
 
-Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.com/trends.html`. Toont één samengestelde **aandachtsindex** per thema: hoeveel meer of minder aandacht een thema krijgt dan normaal (de 12 weken ervoor).
+Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.com/trends.html`. Toont één samengestelde **aandachtsindex** per thema: hoeveel meer of minder aandacht een thema krijgt dan normaal (de 10 weken ervoor).
 
 | Bestand | Wat het is |
 |---|---|
@@ -57,7 +57,7 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 
 - Weging in twee groepen, binnen een groep weegt elke bron even zwaar: **publiek 60%** (Google Trends, Wikipedia-paginaweergaven, YouTube-zoekopdrachten) en **professionals 40%** (nieuws via Google Nieuws-RSS, vakmedia-RSS, Tweede Kamer, Bluesky, OpenAlex). Het script middelt eerst per groep en combineert daarna 60/40, zodat die verhouding blijft staan als een bron voor een thema wegvalt.
 - Vakmedia tellen pas mee als er 13 weken verzameld zijn (feeds hebben geen geschiedenis).
-- Een bron die voor een thema in meer dan 3 van de 12 basisweken 0 geeft, telt voor dat thema niet mee (staat in het log). Kies dan andere zoekwoorden of een ander artikel.
+- Een bron die voor een thema in meer dan 3 van de 10 basisweken 0 geeft, telt voor dat thema niet mee (staat in het log). Kies dan andere zoekwoorden of een ander artikel.
 - Met de hand draaien: Actions → Trendmonitor → Run workflow.
 
 ## Beheer (vermeldingen verbergen of toevoegen)
