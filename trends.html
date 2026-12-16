@@ -195,18 +195,26 @@
 
 <section>
   <style>
+    .uitleg summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+    .uitleg summary::-webkit-details-marker { display: none; }
+    .uitleg summary h2 { margin: 0; }
+    .uitleg summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); }
+    .uitleg[open] summary::after { transform: rotate(-135deg); }
+    .uitleg[open] .stappen { margin-top: 14px; }
     .stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
     .stappen li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 16px; color: var(--muted); }
     .stappen b { display: block; color: var(--fg); font-size: 18px; margin-bottom: 4px; }
     footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
   </style>
-  <h2>Hoe de cijfers ontstaan</h2>
+  <details class="uitleg">
+    <summary><h2>Hoe de cijfers ontstaan</h2></summary>
   <ol class="stappen">
     <li><b>1 · Elke maandag ophalen</b>Een script op GitHub haalt per thema de cijfers van de laatste 13 weken op uit acht bronnen. De vakmedia worden elke dag verzameld.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
     <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) weegt samen 60%, professionals (nieuws, vakmedia, Tweede Kamer, Bluesky, OpenAlex) samen 40%. Binnen een groep weegt elke bron even zwaar. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Eens per maand leest Claude alleen de stijgers en dalers en schrijft een korte duiding.</li>
   </ol>
+  </details>
 </section>
 
 <footer>Beta · deze pagina staat (nog) niet op de startpagina van de dashboards.</footer>
