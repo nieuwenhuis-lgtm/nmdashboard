@@ -7,6 +7,7 @@ Openbaar dashboard dat laat zien hoe campagnes en onderwerpen online leven. Eers
 | Bestand | Wat het is |
 |---|---|
 | `index.html` | Startpagina: "Kies een dashboard" met een tegel per dashboard |
+| `trends.html` | Trendmonitor Mediawijsheid (losse pagina, zie hieronder) |
 | `dashboard.html` | De dashboards zelf; `dashboard.html#wvdm2026`, `#mud`, `#mdi` of `#mmo` opent direct het juiste onderwerp |
 | `data/week-van-de-mediawijsheid-2026.json` | Vermeldingen Week van de Mediawijsheid 2026 (`#wvdm2026`) |
 | `data/media-ukkie-dagen.json` | Vermeldingen Media Ukkie Dagen (`#mud`) |
@@ -38,6 +39,25 @@ Elke monitor heeft een eigen bestand in `data/` (zie de tabel hierboven). Het da
 ## Een rubriek toevoegen
 
 Nieuwe vermeldingen krijgen een eigen `onderwerp` en een eigen bestand in `data/`. Voeg dat bestand toe aan `BESTANDEN` in `assets/dash-shim.js` en aan `MONITORS` in `beheer/index.html`, en zet een optie in het keuzemenu en een eigen achtergrondfoto in `assets/`.
+
+## Trendmonitor Mediawijsheid (`trends.html`)
+
+Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.com/trends.html`. Toont één samengestelde **aandachtsindex** per thema: hoeveel meer of minder aandacht een thema krijgt dan normaal (de 12 weken ervoor).
+
+| Bestand | Wat het is |
+|---|---|
+| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`) en nieuws (`nieuws`), Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) en TikTok-hashtag |
+| `data/trends-tiktok.json` | **Zelf aanpassen, maandelijks**: maand + trending hashtags uit TikTok Creative Center (filter Nederland) |
+| `data/trends.json` | Uitkomst voor de pagina (wordt automatisch geschreven) |
+| `data/trends-ruw.json` | Werkbestand met de weekcijfers per bron (niet op de pagina) |
+| `data/trends-log.txt` | Verslag van de laatste ronde: lees dit als er iets vreemd lijkt |
+| `data/trends-duiding.json` | Optioneel: maandelijkse duiding (`{"maand": "...", "alineas": [{"kop": "...", "tekst": "..."}]}`) |
+| `scripts/trends.py` | Haalt de cijfers op en berekent de index |
+| `.github/workflows/trends.yml` | Draait het script elke maandag 06:17, en zodra de themalijst, de TikTok-check of het script verandert |
+
+- Bronnen en weging: Google Trends 35%, Wikipedia-paginaweergaven 25%, nieuws via Google Nieuws-RSS 25%, TikTok Creative Center 15% (alleen bij thema's met een hashtag, en pas als `trends-tiktok.json` een maand heeft).
+- Een bron die voor een thema in meer dan 3 van de 12 basisweken 0 geeft, telt voor dat thema niet mee (staat in het log). Kies dan andere zoekwoorden of een ander artikel.
+- Met de hand draaien: Actions → Trendmonitor → Run workflow.
 
 ## Beheer (vermeldingen verbergen of toevoegen)
 
