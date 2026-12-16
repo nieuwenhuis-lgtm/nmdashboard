@@ -73,6 +73,11 @@
     .rij .stip { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: 1px; }
     .rij .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
     .op { color: var(--meer); } .neer { color: var(--minder); }
+    #kwadrant svg { display: block; width: 100%; height: 560px; }
+    #kwadrant .kwt { font-size: 12px; fill: var(--fg); cursor: pointer; }
+    #kwadrant .kwh { font-size: 13px; font-weight: 700; fill: var(--muted); }
+    #kwadrant .kwa { font-size: 12px; fill: var(--muted); }
+    #kwadrant circle { cursor: pointer; }
     .kopbalk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
     .schakel { display: inline-flex; background: var(--panel); border: 2px solid #2f7ff5; border-radius: 999px; padding: 4px; box-shadow: 0 0 0 4px rgba(47,127,245,.15); }
     .schakel button { background: none; border: 0; color: #c6cdd8; font-size: 16px; font-weight: 700; padding: 9px 20px; border-radius: 999px; cursor: pointer; min-height: 44px; transition: background .15s, color .15s; }
@@ -102,7 +107,7 @@
     .op { color: var(--meer); } .neer { color: var(--minder); }
   </style>
   <div class="kopbalk"><h2 id="lijstTitel">Omvang per thema</h2>
-    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button></div></div>
+    <div class="schakel" role="group" aria-label="Weergave"><button type="button" data-modus="omvang" aria-pressed="true">Omvang</button><button type="button" data-modus="verandering" aria-pressed="false">Verandering</button><button type="button" data-modus="kwadrant" aria-pressed="false">Kwadrant</button></div></div>
   <p class="noot" style="font-size:15px" id="lijstUitleg">Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.</p>
   <div class="paneel">
     <p class="groot" id="veranderKop" style="display:none"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
@@ -110,7 +115,20 @@
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
     <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span></div>
     <ul class="index" id="index"></ul>
+    <div id="kwadrant" style="display:none"><svg id="kwSvg" role="img" aria-label="Kwadrant: omvang tegen verandering per thema"></svg></div>
   </div>
+</section>
+
+<section id="opkomendSectie">
+  <style>
+    .opk { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opk span { background: var(--panel2); border-radius: 8px; padding: 7px 12px; font-size: 15px; }
+    .opk span small { color: var(--muted); margin-left: 6px; font-size: 13px; }
+    .opk span b { color: var(--meer); margin-left: 6px; font-size: 13px; }
+  </style>
+  <h2>Nieuw opgedoken</h2>
+  <p class="noot" style="font-size:15px">Zoektermen die in Nederland de laatste drie maanden snel stijgen in Google, rond de thema's van de monitor, maar die (nog) niet in onze zoektermen staan. Een goede plek om nieuwe rages, apps en jongerentaal vroeg te zien.</p>
+  <div class="paneel"><div class="opk" id="opkomend"><span>Verschijnt na de volgende ronde van de monitor.</span></div></div>
 </section>
 
 <style>
@@ -280,19 +298,83 @@
   }
 
   function lijst() {
-    const om = modus === 'omvang';
-    $('lijstTitel').textContent = om ? 'Omvang per thema' : 'Aandachtsindex per thema';
-    $('lijstUitleg').textContent = om
+    const om = modus === 'omvang', kw = modus === 'kwadrant';
+    $('lijstTitel').textContent = kw ? 'Kwadrant: omvang en verandering' : om ? 'Omvang per thema' : 'Aandachtsindex per thema';
+    $('lijstUitleg').textContent = kw
+      ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Klik op een stip voor details.'
+      : om
       ? 'Welke thema\'s zijn het grootst in Nederland? De omvang (0–100) is de gemiddelde plaats in de ranglijst van de bronnen met echte aantallen: nieuws, Wikipedia, Tweede Kamer, Bluesky, vakmedia en wetenschap. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
-    $('veranderKop').style.display = om ? 'none' : '';
-    $('veranderUitleg').style.display = om ? 'none' : '';
+    $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
+    $('veranderUitleg').style.display = modus === 'verandering' ? '' : 'none';
+    ['bronbalk', 'ikop', 'index'].forEach((id) => { $(id).style.display = kw ? 'none' : ''; });
+    $('kwadrant').style.display = kw ? '' : 'none';
+    document.querySelectorAll('.schakel button').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.modus === modus)));
+    if (kw) { tekenKwadrant(); return; }
     $('ikop').innerHTML = om
       ? '<span>Thema</span><span class="schaal"><em style="left:0">kleinste</em><em style="right:0">grootste</em></span><span>Omvang</span><span>Bevestigd door</span>'
       : '<span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span>';
     const rij = [...D.themas].sort(om ? (a, b) => (b.omvang ?? -1) - (a.omvang ?? -1) : (a, b) => b.score - a.score);
     $('index').innerHTML = rij.map(irij).join('');
-    document.querySelectorAll('.schakel button').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.modus === modus)));
+  }
+
+  function tekenKwadrant() {
+    const svg = $('kwSvg');
+    const W = svg.clientWidth || 900, H = 560;
+    const ml = 56, mr = 24, mt = 34, mb = 44;
+    const ymin = -0.6, ymax = 1.2;
+    const x = (o) => ml + (o / 100) * (W - ml - mr);
+    const y = (v) => mt + (1 - (Math.max(ymin, Math.min(ymax, v)) - ymin) / (ymax - ymin)) * (H - mt - mb);
+    const x0 = x(50), y0 = y(0);
+    const punten = D.themas.filter((t) => t.omvang != null).map((t) => ({ t, px: x(t.omvang), py: y(t.score) }));
+    // labels: rechts van de stip, botsingen verticaal uit elkaar duwen
+    const labels = punten.map((p) => ({ p, lx: p.px + 9, ly: p.py + 4, w: p.t.naam.length * 6.4 }));
+    labels.forEach((l) => { if (l.lx + l.w > W - 4) l.lx = l.p.px - 9 - l.w; });
+    for (let ronde = 0; ronde < 40; ronde++) {
+      let geschoven = false;
+      for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) {
+        const a = labels[i], b = labels[j];
+        if (Math.abs(a.ly - b.ly) < 14 && a.lx < b.lx + b.w && b.lx < a.lx + a.w) {
+          const d = (14 - Math.abs(a.ly - b.ly)) / 2 + 0.5;
+          if (a.ly <= b.ly) { a.ly -= d; b.ly += d; } else { a.ly += d; b.ly -= d; }
+          geschoven = true;
+        }
+      }
+      if (!geschoven) break;
+    }
+    const kl2 = (v) => (v > 0.1 ? '#5aa9ff' : v < -0.1 ? '#ff4447' : '#8a93a1');
+    const vlak = (x1, y1, x2, y2, f) => `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${f}"/>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML =
+      vlak(x0, mt, W - mr, y0, 'rgba(90,169,255,.08)') + vlak(ml, mt, x0, y0, 'rgba(90,169,255,.04)') +
+      `<line x1="${ml}" x2="${W - mr}" y1="${y0}" y2="${y0}" stroke="#4a5361" stroke-dasharray="5 5"/>` +
+      `<line x1="${x0}" x2="${x0}" y1="${mt}" y2="${H - mb}" stroke="#4a5361" stroke-dasharray="5 5"/>` +
+      `<text class="kwh" x="${W - mr - 6}" y="${mt + 16}" text-anchor="end">Groot en stijgend</text>` +
+      `<text class="kwh" x="${ml + 6}" y="${mt + 16}">Klein en opkomend</text>` +
+      `<text class="kwh" x="${W - mr - 6}" y="${H - mb - 10}" text-anchor="end">Groot, minder aandacht</text>` +
+      `<text class="kwh" x="${ml + 6}" y="${H - mb - 10}">Klein en rustig</text>` +
+      `<text class="kwa" x="${ml}" y="${H - 14}">kleiner</text><text class="kwa" x="${W - mr}" y="${H - 14}" text-anchor="end">groter →</text>` +
+      `<text class="kwa" x="${(ml + W - mr) / 2}" y="${H - 14}" text-anchor="middle">omvang</text>` +
+      `<text class="kwa" x="${ml - 8}" y="${y(1) + 4}" text-anchor="end">+100%</text><text class="kwa" x="${ml - 8}" y="${y0 + 4}" text-anchor="end">normaal</text><text class="kwa" x="${ml - 8}" y="${y(-0.5) + 4}" text-anchor="end">−50%</text>` +
+      punten.map((p) => `<circle data-i="${p.t._i}" cx="${p.px}" cy="${p.py}" r="7" fill="${kl2(p.t.score)}" stroke="#0e1116" stroke-width="2"><title>${esc(p.t.naam)}: omvang ${p.t.omvang}, ${pct(p.t.score)}</title></circle>`).join('') +
+      labels.map((l) => `<text class="kwt" data-i="${l.p.t._i}" x="${l.lx}" y="${l.ly}">${esc(l.p.t.naam)}</text>`).join('');
+  }
+  new ResizeObserver(() => { if (D && modus === 'kwadrant') tekenKwadrant(); }).observe($('kwadrant'));
+  $('kwSvg').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-i]');
+    if (!el) return;
+    modus = 'verandering';
+    lijst();
+    toon(+el.dataset.i);
+    document.querySelector(`.ir[data-i="${el.dataset.i}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const stijgTekst = (v) => (v >= 5000 ? 'explosief' : '+' + getal(v) + '%');
+  function tekenOpkomend() {
+    const alle = D.themas.flatMap((t) => (t.opkomend || []).map((o) => ({ ...o, thema: t.naam })));
+    if (!alle.length) return;
+    alle.sort((a, b) => b.stijging - a.stijging);
+    $('opkomend').innerHTML = alle.slice(0, 40).map((o) => `<span>${esc(o.term)}<b>${stijgTekst(o.stijging)}</b><small>${esc(o.thema)}</small></span>`).join('');
   }
 
   function hoofdlijn(t) {
@@ -326,7 +408,8 @@
     const abs = t.absoluut || {};
     const aantallen = Object.keys(EENHEID).filter((b) => abs[b] != null).map((b) => `${getal(abs[b])} ${EENHEID[b]}`);
     const omvTekst = t.omvang != null ? `<p class="kw"><span>Omvang:</span> ${t.omvang} van 100${aantallen.length ? ' · <span>gemiddeld per week:</span> ' + esc(aantallen.join(', ')) : ''}</p>` : '';
-    return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>${omvTekst}
+    const opk = (t.opkomend || []).length ? `<p class="kw"><span>Opkomende zoektermen:</span> ${esc(t.opkomend.map((o) => o.term + ' (' + stijgTekst(o.stijging) + ')').join(', '))}</p>` : '';
+    return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>${omvTekst}${opk}
       <div class="hoofd">${hoofdlijn(t)}</div>
       <p class="tik">${bevTekst}</p>
       <h3>Verspreidingspad</h3>
@@ -361,6 +444,7 @@
     const bij = new Date(D.bijgewerkt);
     $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
     lijst();
+    tekenOpkomend();
   }
 
   document.querySelectorAll('.schakel button').forEach((k) => k.addEventListener('click', () => {

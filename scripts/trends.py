@@ -460,6 +460,50 @@ def tel_openalex(woorden, ma):
     return n
 
 
+# ---------------------------------------------------------------- Opkomende zoektermen (Google Trends)
+
+def haal_opkomend(themas, ruw):
+    """Vraagt per thema welke verwante zoektermen in Nederland snel stijgen (laatste 3 maanden)."""
+    try:
+        from pytrends.request import TrendReq
+    except ImportError:
+        return 0
+    pt = TrendReq(hl='nl-NL', tz=-60, timeout=(10, 30), requests_args={'headers': {'User-Agent': UA}})
+    opslag = ruw.setdefault('_opkomend', {})
+    ok, fouten = 0, 0
+    for t in themas:
+        if tijd_op() or fouten >= 4:
+            log('Opkomende zoektermen: gestopt (tijd of te veel weigeringen), rest volgende ronde')
+            break
+        woorden = t.get('trends', [])[:5]
+        if not woorden:
+            continue
+        bekend = {w.lower() for w in t.get('trends', []) + t.get('nieuws', []) + t.get('youtube', [])}
+        try:
+            pt.build_payload(woorden, timeframe='today 3-m', geo='NL')
+            rel = pt.related_queries() or {}
+            gevonden = {}
+            for kw, delen in rel.items():
+                df = (delen or {}).get('rising')
+                if df is None or df.empty:
+                    continue
+                for _, rij in df.iterrows():
+                    q = str(rij.get('query', '')).strip().lower()
+                    if not q or q in bekend:
+                        continue
+                    gevonden[q] = max(gevonden.get(q, 0), int(rij.get('value', 0)))
+            opslag[t['naam']] = [{'term': q, 'stijging': v} for q, v in sorted(gevonden.items(), key=lambda x: -x[1])[:6]]
+            ok += 1
+            fouten = 0
+        except Exception as e:  # noqa: BLE001
+            fouten += 1
+            log(f'  Opkomende zoektermen: fout bij {t["naam"]}: {str(e)[:100]}')
+            time.sleep(30)
+        time.sleep(8)
+    log(f'Opkomende zoektermen: {ok} van {len(themas)} thema\'s opgehaald')
+    return ok
+
+
 # ---------------------------------------------------------------- Berekenen
 
 def gemiddelde(xs):
@@ -518,6 +562,7 @@ def bereken(themas, maandagen, ruw):
             'bevestigd': bevestigd,
             'pad': pad,
             'absoluut': absoluut,
+            'opkomend': (ruw.get('_opkomend') or {}).get(t['naam'], []),
         })
     # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),
     # gemiddeld over de bronnen met echte aantallen. Google Trends en YouTube tellen niet mee:
@@ -552,6 +597,7 @@ def main():
         status['vm'] = haal_vakmedia(themas, ruw)
         status['gt'] = haal_trends(themas, maandagen, ruw)
         status['yt'] = haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')
+        status['opkomend'] = haal_opkomend(themas, ruw)
         status['nw'] = haal_nieuws(themas, maandagen, ruw)
         status['bs'] = tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)
         status['oa'] = tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=0.2)
