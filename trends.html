@@ -197,7 +197,7 @@
 <section>
   <h2>Duiding van de maand</h2>
   <div class="paneel duiding" id="duiding">
-    <p class="wie">Eens per maand geschreven door Claude, op basis van alleen de cijfers hierboven.</p>
+    <p class="wie">Eens per maand, op basis van alleen de cijfers hierboven.</p>
     <p>De eerste duiding volgt zodra de monitor een paar weken echte cijfers heeft verzameld.</p>
   </div>
 </section>
@@ -537,7 +537,7 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       if (!d || !d.alineas || !d.alineas.length) return;
-      $('duiding').innerHTML = `<p class="wie">${esc(d.maand || '')} · geschreven door Claude, op basis van alleen de cijfers hierboven.</p>` +
+      $('duiding').innerHTML = `<p class="wie">${esc(d.maand || '')} · eens per maand, op basis van alleen de cijfers hierboven.</p>` +
         d.alineas.map((a) => `<p><b>${esc(a.kop)}</b> ${esc(a.tekst)}</p>`).join('');
     })
     .catch(() => {});
