@@ -95,6 +95,9 @@
     .ir .bv .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
     .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 6.5rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
     .ikop span:nth-child(3) { text-align: right; }
+    .ikop { align-items: end; }
+    .ikop .schaal { position: relative; height: 18px; }
+    .ikop .schaal em { position: absolute; bottom: 0; font-style: normal; white-space: nowrap; }
     @media (max-width: 640px) { .ir, .ikop { grid-template-columns: minmax(0, 1fr) 4rem; } .ir .as2, .ir .bv, .ikop span:nth-child(2), .ikop span:nth-child(4) { display: none; } }
     .op { color: var(--meer); } .neer { color: var(--minder); }
   </style>
@@ -105,7 +108,7 @@
     <p class="groot" id="veranderKop" style="display:none"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
     <p class="noot" id="veranderUitleg" style="display:none;font-size:14px;margin:-8px 0 14px;padding:0 10px">Geteld zijn thema's met een score van meer dan +25%: een kwart meer aandacht dan het gemiddelde van de tien weken ervoor. Kleinere schommelingen zijn gewoon.</p>
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
-    <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span></div>
+    <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span></div>
     <ul class="index" id="index"></ul>
   </div>
 </section>
@@ -286,8 +289,8 @@
     $('veranderKop').style.display = om ? 'none' : '';
     $('veranderUitleg').style.display = om ? 'none' : '';
     $('ikop').innerHTML = om
-      ? '<span>Thema</span><span>kleinste · grootste</span><span>Omvang</span><span>Bevestigd door</span>'
-      : '<span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span>';
+      ? '<span>Thema</span><span class="schaal"><em style="left:0">kleinste</em><em style="right:0">grootste</em></span><span>Omvang</span><span>Bevestigd door</span>'
+      : '<span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span>';
     const rij = [...D.themas].sort(om ? (a, b) => (b.omvang ?? -1) - (a.omvang ?? -1) : (a, b) => b.score - a.score);
     $('index').innerHTML = rij.map(irij).join('');
     document.querySelectorAll('.schakel button').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.modus === modus)));
