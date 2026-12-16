@@ -2,10 +2,14 @@
 """Trendmonitor Mediawijsheid.
 
 Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aandachtsindex:
-  - Google Trends (zoekinteresse in Nederland)          weegt 35%
-  - Wikipedia-paginaweergaven (Wikimedia Pageviews-API) weegt 25%
-  - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)  weegt 25%
-  - YouTube-zoekopdrachten (Google Trends, YouTube)      weegt 15%
+  - Google Trends (zoekinteresse in Nederland)            weegt 25%
+  - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)    weegt 20%
+  - Wikipedia-paginaweergaven (Wikimedia Pageviews-API)   weegt 15%
+  - YouTube-zoekopdrachten (Google Trends, YouTube)        weegt 10%
+  - Vakmedia via RSS (feeds in trends-bronnen.json)        weegt 10%
+  - Tweede Kamer (Open Data: onderwerp/titel Kamerstukken) weegt 10%
+  - Bluesky (Nederlandstalige berichten)                   weegt  5%
+  - OpenAlex (wetenschappelijke publicaties)               weegt  5%
 
 Elke bron wordt eerst gedeeld door zijn eigen gemiddelde van de 12 weken ervoor, zodat
 grote en kleine thema's vergelijkbaar zijn. De score is de index van de laatste volledige
@@ -13,11 +17,13 @@ week tegenover het gemiddelde van de 12 weken ervoor.
 
 Bestanden in data/:
   trends-themas.json  invoer: thema's en zoekwoorden (zelf aanpassen)
+  trends-bronnen.json invoer: lijst met vakmedia-feeds (zelf aanpassen)
   trends-ruw.json     tussenopslag van de opgehaalde weekcijfers (niet op de pagina)
   trends.json         uitkomst voor de pagina trends.html
   trends-log.txt      verslag van de laatste ronde
 
 Gebruik: python scripts/trends.py            (ophalen en berekenen)
+         python scripts/trends.py --vakmedia (alleen vakmedia-feeds verzamelen, dagelijks)
          python scripts/trends.py --rekenen  (alleen opnieuw berekenen uit trends-ruw.json)
 """
 import datetime as dt
@@ -33,8 +39,8 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
-GEWICHT = {'gt': 0.35, 'wp': 0.25, 'nw': 0.25, 'yt': 0.15}
-BRONNEN = ('gt', 'wp', 'nw', 'yt')
+GEWICHT = {'gt': 0.25, 'nw': 0.20, 'wp': 0.15, 'yt': 0.10, 'vm': 0.10, 'tk': 0.10, 'bs': 0.05, 'oa': 0.05}
+BRONNEN = tuple(GEWICHT)
 N_WEKEN = 13
 BEWAAR_WEKEN = 30
 MAX_FACTOR = 4.0  # één bron kan een thema hooguit vier keer zo hoog laten uitkomen als normaal
@@ -236,6 +242,204 @@ def haal_nieuws(themas, maandagen, ruw):
     return ok
 
 
+# ---------------------------------------------------------------- Hulpfunctie: per week tellen met geheugen
+
+def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=1.0):
+    """Telt per thema per week met tel(woorden, maandag); bewaart eerdere weken, vernieuwt de laatste twee."""
+    ok, verzoeken, fouten = 0, 0, 0
+    altijd = {weeksleutel(m) for m in maandagen[-2:]}
+    for t in themas:
+        woorden = woorden_van(t)
+        if not woorden:
+            continue
+        bron = ruw.setdefault(t['naam'], {})
+        vraag = ' | '.join(woorden)
+        if bron.get(sleutel + '_vraag') != vraag:
+            bron[sleutel] = {}
+            bron[sleutel + '_vraag'] = vraag
+        bestaand = bron.setdefault(sleutel, {})
+        gelukt = True
+        for m in maandagen:
+            k = weeksleutel(m)
+            if k in bestaand and k not in altijd:
+                continue
+            if fouten >= 8:
+                gelukt = False
+                break
+            for poging in range(3):
+                try:
+                    bestaand[k] = tel(woorden, m)
+                    verzoeken += 1
+                    fouten = 0
+                    break
+                except Exception as e:  # noqa: BLE001
+                    if poging == 2:
+                        log(f'  {naam}: fout bij {t["naam"]} {k}: {str(e)[:120]}')
+                        gelukt = False
+                        fouten += 1
+                    else:
+                        time.sleep(20 * (poging + 1))
+            time.sleep(pauze)
+        if gelukt:
+            ok += 1
+    if fouten >= 8:
+        log(f'{naam}: te veel fouten achter elkaar, rest overgeslagen')
+    log(f'{naam}: {ok} van {len(themas)} thema\'s bijgewerkt ({verzoeken} zoekvragen)')
+    return ok
+
+
+# ---------------------------------------------------------------- Tweede Kamer (Open Data, OData)
+
+TK_URL = 'https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document'
+
+
+def haal_kamer(themas, maandagen, ruw):
+    """Telt Kamerstukken (Kamervragen, moties, brieven, verslagen) met een zoekterm in onderwerp of titel."""
+    van = maandagen[0].isoformat() + 'T00:00:00Z'
+    tot = (maandagen[-1] + dt.timedelta(days=7)).isoformat() + 'T00:00:00Z'
+    ok = 0
+    for t in themas:
+        woorden = [w.lower().replace("'", "''") for w in t.get('nieuws', [])]
+        if not woorden:
+            continue
+        zoek = ' or '.join(f"contains(tolower(Onderwerp),'{w}') or contains(tolower(Titel),'{w}')" for w in woorden)
+        flt = f'Verwijderd eq false and Datum ge {van} and Datum lt {tot} and ({zoek})'
+        url = TK_URL + '?' + urllib.parse.urlencode({'$filter': flt, '$select': 'Id,Datum', '$top': '250'})
+        try:
+            dagen = {}
+            pagina = 0
+            while url and pagina < 20:
+                r = requests.get(url, headers={'User-Agent': UA, 'Accept': 'application/json'}, timeout=60)
+                r.raise_for_status()
+                d = r.json()
+                for doc in d.get('value', []):
+                    if doc.get('Datum'):
+                        dag = dt.date.fromisoformat(doc['Datum'][:10])
+                        dagen[dag] = dagen.get(dag, 0) + 1
+                url = d.get('@odata.nextLink')
+                pagina += 1
+            week = per_week(dagen, maandagen)
+            for m in maandagen:
+                week.setdefault(weeksleutel(m), 0)
+            ruw.setdefault(t['naam'], {})['tk'] = week
+            ok += 1
+        except Exception as e:  # noqa: BLE001
+            log(f'  Tweede Kamer: fout bij {t["naam"]}: {str(e)[:160]}')
+        time.sleep(1)
+    log(f'Tweede Kamer: {ok} van {len(themas)} thema\'s opgehaald')
+    return ok
+
+
+# ---------------------------------------------------------------- Vakmedia (RSS, dagelijks verzameld)
+
+def lees_feed(url):
+    r = requests.get(url, headers={'User-Agent': UA}, timeout=30)
+    r.raise_for_status()
+    root = ET.fromstring(r.content)
+    items = []
+    atom = '{http://www.w3.org/2005/Atom}'
+    for it in list(root.iter('item')) + list(root.iter(atom + 'entry')):
+        titel = (it.findtext('title') or it.findtext(atom + 'title') or '').strip()
+        tekst = (it.findtext('description') or it.findtext(atom + 'summary') or '')
+        link = it.findtext('link') or ''
+        if not link:
+            l = it.find(atom + 'link')
+            link = l.get('href', '') if l is not None else ''
+        datum = it.findtext('pubDate') or it.findtext(atom + 'published') or it.findtext(atom + 'updated') or ''
+        try:
+            d = email.utils.parsedate_to_datetime(datum).date()
+        except (TypeError, ValueError, IndexError):
+            try:
+                d = dt.date.fromisoformat(datum[:10])
+            except ValueError:
+                d = None
+        items.append({'id': link or titel, 'tekst': (titel + ' ' + tekst).lower(), 'datum': d})
+    return items
+
+
+def haal_vakmedia(themas, ruw):
+    """Leest de vakmedia-feeds en telt per thema per week de berichten die een zoekterm bevatten."""
+    feeds = (lees('trends-bronnen.json', {}) or {}).get('vakmedia', [])
+    opslag = ruw.setdefault('_vakmedia', {'gezien': {}, 'start': None})
+    gezien = opslag['gezien']
+    nieuw, werkt = 0, 0
+    oudste = None
+    for f in feeds:
+        try:
+            items = lees_feed(f['url'])
+            werkt += 1
+        except Exception as e:  # noqa: BLE001
+            log(f'  Vakmedia: feed werkt niet: {f["naam"]} ({str(e)[:80]})')
+            continue
+        for it in items:
+            if not it['datum'] or it['id'] in gezien:
+                continue
+            gezien[it['id']] = it['datum'].isoformat()
+            oudste = min(oudste, it['datum']) if oudste else it['datum']
+            k = weeksleutel(it['datum'])
+            for t in themas:
+                termen = [w.lower() for w in t.get('nieuws', []) + t.get('trends', [])]
+                if any(w in it['tekst'] for w in termen):
+                    vm = ruw.setdefault(t['naam'], {}).setdefault('vm', {})
+                    vm[k] = vm.get(k, 0) + 1
+            nieuw += 1
+        time.sleep(0.5)
+    if opslag['start'] is None and oudste:
+        # vanaf de eerste volledige week waarvan we berichten hebben
+        opslag['start'] = weeksleutel(oudste + dt.timedelta(days=7 - oudste.weekday()))
+    # oude 'gezien'-regels opruimen (ouder dan een half jaar)
+    grens = (dt.date.today() - dt.timedelta(days=190)).isoformat()
+    opslag['gezien'] = {k: v for k, v in gezien.items() if v >= grens}
+    log(f'Vakmedia: {werkt} van {len(feeds)} feeds gelezen, {nieuw} nieuwe berichten (meten sinds {opslag["start"]})')
+    return werkt
+
+
+def vakmedia_reeksen(themas, maandagen, ruw):
+    """Vult weken zonder treffers met 0, maar alleen vanaf het moment dat we verzamelen."""
+    start = (ruw.get('_vakmedia') or {}).get('start')
+    if not start:
+        return
+    for t in themas:
+        vm = ruw.setdefault(t['naam'], {}).setdefault('vm', {})
+        for m in maandagen:
+            k = weeksleutel(m)
+            if k >= start:
+                vm.setdefault(k, 0)
+
+
+# ---------------------------------------------------------------- Bluesky
+
+def tel_bluesky(woorden, ma):
+    van = ma.isoformat() + 'T00:00:00Z'
+    tot = (ma + dt.timedelta(days=7)).isoformat() + 'T00:00:00Z'
+    uris = set()
+    for w in woorden[:3]:
+        q = f'"{w}"' if ' ' in w else w
+        r = requests.get('https://api.bsky.app/xrpc/app.bsky.feed.searchPosts',
+                         params={'q': q, 'lang': 'nl', 'since': van, 'until': tot, 'limit': 100, 'sort': 'latest'},
+                         headers={'User-Agent': UA}, timeout=30)
+        r.raise_for_status()
+        for p in r.json().get('posts', []):
+            uris.add(p.get('uri'))
+        time.sleep(0.3)
+    return len(uris)
+
+
+# ---------------------------------------------------------------- OpenAlex (wetenschap)
+
+def tel_openalex(woorden, ma):
+    zo = ma + dt.timedelta(days=6)
+    n = 0
+    for w in woorden[:3]:
+        flt = f'title_and_abstract.search:{w.replace(",", " ")},from_publication_date:{ma.isoformat()},to_publication_date:{zo.isoformat()}'
+        r = requests.get('https://api.openalex.org/works', params={'filter': flt, 'per-page': 1, 'mailto': 'trendmonitor@netwerkmediawijsheid.nl'},
+                         headers={'User-Agent': UA}, timeout=30)
+        r.raise_for_status()
+        n += r.json().get('meta', {}).get('count', 0)
+        time.sleep(0.15)
+    return n
+
+
 # ---------------------------------------------------------------- Berekenen
 
 def gemiddelde(xs):
@@ -291,6 +495,11 @@ def main():
     alleen_rekenen = '--rekenen' in sys.argv
     themas = lees('trends-themas.json', [])
     ruw = lees('trends-ruw.json', {}) or {}
+    if '--vakmedia' in sys.argv:  # dagelijkse ronde: alleen de vakmedia-feeds verzamelen
+        log(f'Vakmedia-ronde {dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}')
+        haal_vakmedia(themas, ruw)
+        schrijf('trends-ruw.json', ruw)
+        return
     maandagen = laatste_weken()
     nu = dt.datetime.now(dt.timezone.utc)
     log(f'Trendmonitor-ronde {nu.isoformat(timespec="minutes")} · weken {weeksleutel(maandagen[0])} t/m {weeksleutel(maandagen[-1])} · {len(themas)} thema\'s')
@@ -301,12 +510,17 @@ def main():
         status['nw'] = haal_nieuws(themas, maandagen, ruw)
         status['gt'] = haal_trends(themas, maandagen, ruw)
         status['yt'] = haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')
+        status['tk'] = haal_kamer(themas, maandagen, ruw)
+        status['vm'] = haal_vakmedia(themas, ruw)
+        status['bs'] = tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)
+        status['oa'] = tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=0.2)
         # oude weken opruimen en verdwenen thema's weghalen
         grens = weeksleutel(maandagen[-1] - dt.timedelta(days=7 * BEWAAR_WEKEN))
         namen = {t['naam'] for t in themas}
-        ruw = {n: {b: ({k: v for k, v in w.items() if k >= grens} if isinstance(w, dict) else w) for b, w in bron.items()} for n, bron in ruw.items() if n in namen}
+        ruw = {n: (bron if n.startswith('_') else {b: ({k: v for k, v in w.items() if k >= grens} if isinstance(w, dict) else w) for b, w in bron.items()}) for n, bron in ruw.items() if n in namen or n.startswith('_')}
         schrijf('trends-ruw.json', ruw)
 
+    vakmedia_reeksen(themas, maandagen, ruw)
     resultaat = bereken(themas, maandagen, ruw)
     telling = {b: sum(1 for r in resultaat if b in r['bronnen']) for b in GEWICHT}
     log('Meegeteld per bron: ' + ', '.join(f'{b}={n}' for b, n in telling.items()))

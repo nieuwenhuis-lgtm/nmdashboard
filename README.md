@@ -46,15 +46,17 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 
 | Bestand | Wat het is |
 |---|---|
-| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`, max. 5), YouTube (`youtube`, max. 5) en nieuws (`nieuws`), en Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) |
+| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`, max. 5), YouTube (`youtube`, max. 5) en nieuws (`nieuws`), Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) en Engelse onderzoekstermen voor OpenAlex (`onderzoek`) |
+| `data/trends-bronnen.json` | **Zelf aanpassen**: lijst met RSS-feeds van vakmedia |
 | `data/trends.json` | Uitkomst voor de pagina (wordt automatisch geschreven) |
 | `data/trends-ruw.json` | Werkbestand met de weekcijfers per bron (niet op de pagina) |
 | `data/trends-log.txt` | Verslag van de laatste ronde: lees dit als er iets vreemd lijkt |
 | `data/trends-duiding.json` | Optioneel: maandelijkse duiding (`{"maand": "...", "alineas": [{"kop": "...", "tekst": "..."}]}`) |
 | `scripts/trends.py` | Haalt de cijfers op en berekent de index |
-| `.github/workflows/trends.yml` | Draait het script elke maandag 06:17, en zodra de themalijst of het script verandert |
+| `.github/workflows/trends.yml` | Volledige ronde elke maandag 06:17; elke dag 05:43 alleen de vakmedia verzamelen; ook zodra de themalijst, de feedlijst of het script verandert |
 
-- Bronnen en weging: Google Trends 35%, Wikipedia-paginaweergaven 25%, nieuws via Google Nieuws-RSS 25%, YouTube-zoekopdrachten (Google Trends, YouTube, Nederland) 15%.
+- Bronnen en weging: Google Trends 25%, nieuws via Google Nieuws-RSS 20%, Wikipedia-paginaweergaven 15%, YouTube-zoekopdrachten 10%, vakmedia-RSS 10%, Tweede Kamer (open data, onderwerp/titel) 10%, Bluesky (Nederlandstalig) 5%, OpenAlex (wetenschap) 5%.
+- Vakmedia tellen pas mee als er 13 weken verzameld zijn (feeds hebben geen geschiedenis).
 - Een bron die voor een thema in meer dan 3 van de 12 basisweken 0 geeft, telt voor dat thema niet mee (staat in het log). Kies dan andere zoekwoorden of een ander artikel.
 - Met de hand draaien: Actions → Trendmonitor → Run workflow.
 

@@ -58,7 +58,7 @@
 </style>
 <section class="paneel intro">
   <p class="groot"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
-  <p class="klein">De Trendmonitor Mediawijsheid volgt hoe thema's rond mediawijsheid in Nederland online leven. Per thema worden meerdere bijbehorende zoektermen gescand. Elke week combineren we vier bronnen tot <b>één aandachtsscore per thema</b>, steeds vergeleken met het eigen gemiddelde van de twaalf weken ervoor. Zo zie je in één oogopslag wat opkomt en wat wegzakt.</p>
+  <p class="klein">De Trendmonitor Mediawijsheid volgt hoe thema's rond mediawijsheid in Nederland online leven. Per thema worden meerdere bijbehorende zoektermen gescand. Elke week combineren we acht bronnen tot <b>één aandachtsscore per thema</b>, steeds vergeleken met het eigen gemiddelde van de twaalf weken ervoor. Zo zie je in één oogopslag wat opkomt en wat wegzakt.</p>
   <div class="bronbalk" id="bronbalk"></div>
   <p class="klein" id="bijgewerkt" style="font-size:14px;margin-top:12px"></p>
 </section>
@@ -145,15 +145,18 @@
 
 <section>
   <style>
-    .bronnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 16px; }
-    .bron { border-top: 4px solid; }
-    .bron h3 { font-size: 20px; margin: 0 0 10px; }
-    .bron dl { margin: 0; font-size: 16px; }
-    .bron dt { color: var(--muted); font-size: 14px; margin-top: 8px; }
-    .bron dd { margin: 2px 0 0; }
+    .bronnen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 10px; align-items: start; }
+    .bron { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid; border-radius: 10px; }
+    .bron summary { cursor: pointer; font-size: 17px; font-weight: 700; padding: 12px 16px; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
+    .bron summary::-webkit-details-marker { display: none; }
+    .bron summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); flex: none; }
+    .bron[open] summary::after { transform: rotate(-135deg); }
+    .bron dl { margin: 0; padding: 0 16px 14px; font-size: 15px; }
+    .bron dt { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .bron dd { margin: 2px 0 0; max-width: 75ch; }
   </style>
   <h2>De bronnen</h2>
-  <p class="noot">Deze vier bronnen vormen samen de aandachtsindex. De losse cijfers toont de monitor bewust niet: die kun je bij de bron zelf bekijken.</p>
+  <p class="noot" style="font-size:15px">Klik op een bron om te zien hoe de data wordt verzameld.</p>
   <div class="bronnen" id="bronnen"></div>
 </section>
 
@@ -167,9 +170,9 @@
   <h2>Hoe de cijfers ontstaan</h2>
   <p class="noot">Verzamelen gebeurt automatisch en zonder Claude. Alleen de maandelijkse duiding kost Claude-gebruik.</p>
   <ol class="stappen">
-    <li><b>1 · Elke maandag ophalen</b>Een script op GitHub haalt per thema de cijfers van de laatste 13 weken op uit Google Trends, YouTube, Wikipedia en Google Nieuws.</li>
+    <li><b>1 · Elke maandag ophalen</b>Een script op GitHub haalt per thema de cijfers van de laatste 13 weken op uit acht bronnen. De vakmedia worden elke dag verzameld.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
-    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna een gewogen gemiddelde: Google Trends 35%, Wikipedia 25%, nieuws 25%, YouTube 15%. De index van deze week tegenover die van de 12 weken ervoor is de score.</li>
+    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna een gewogen gemiddelde: Google Trends 25%, nieuws 20%, Wikipedia 15%, YouTube 10%, vakmedia 10%, Tweede Kamer 10%, Bluesky 5% en OpenAlex 5%. De index van deze week tegenover die van de 12 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Eens per maand leest Claude alleen de stijgers en dalers en schrijft een korte duiding.</li>
   </ol>
 </section>
@@ -181,17 +184,29 @@
 {
   const BRONNEN = [
     { k: 'gt', naam: 'Google Trends', kleur: '#fbbf24', meet: 'Wat Nederlanders zoeken: zorgen en vragen ("hoe lang mag mijn kind gamen").',
-      hoe: 'Relatieve zoekinteresse in Nederland voor een paar zoekwoorden per thema. De officiële Google Trends API is nog in alpha; tot die er is, haalt het script de openbare Trends-cijfers op.',
-      vaak: 'Elke maandag, automatisch · weegt 35% mee', let: 'Cijfers zijn relatief (0–100), geen aantallen. Google weigert soms verzoeken; dan telt deze bron die week niet mee.', url: 'https://trends.google.nl/trends/', link: 'trends.google.nl' },
-    { k: 'wp', naam: 'Wikipedia-paginaweergaven', kleur: '#c084fc', meet: 'Nieuwsgierigheid: mensen zoeken een begrip op zodra het ergens opduikt.',
-      hoe: 'Gratis Pageviews-API van Wikimedia: weergaven per dag van gekozen artikelen op de Nederlandse en Engelse Wikipedia.',
-      vaak: 'Elke maandag, automatisch · weegt 25% mee', let: 'Engelse artikelen meten ook aandacht buiten Nederland. Niet elk thema heeft een eigen artikel.', url: 'https://pageviews.wmcloud.org/', link: 'pageviews.wmcloud.org' },
+      hoe: 'Relatieve zoekinteresse in Nederland voor een paar zoektermen per thema, per week over het afgelopen jaar.',
+      vaak: 'Elke maandag, automatisch · weegt 25% mee', let: 'Cijfers zijn relatief (0–100), geen aantallen. Bij weinig gezochte termen telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/', link: 'trends.google.nl' },
     { k: 'nw', naam: 'Nieuws via RSS', kleur: '#a3e635', meet: 'Media-aandacht: hoeveel Nederlandstalige nieuwsberichten er per week over een thema verschijnen.',
       hoe: 'De RSS-zoekfeed van Google Nieuws (Nederland), die onder meer NOS, NU.nl, RTL Nieuws en regionale media bundelt. Het script telt alleen berichten; het leest of bewaart geen artikelen.',
-      vaak: 'Elke maandag, automatisch · weegt 25% mee', let: 'Eén groot nieuwsfeit kan een week domineren; daarom altijd naast de andere bronnen lezen.', url: 'https://news.google.com/?hl=nl&gl=NL&ceid=NL:nl', link: 'Google Nieuws' },
+      vaak: 'Elke maandag, automatisch · weegt 20% mee', let: 'Eén groot nieuwsfeit kan een week domineren; daarom altijd naast de andere bronnen lezen.', url: 'https://news.google.com/?hl=nl&gl=NL&ceid=NL:nl', link: 'Google Nieuws' },
+    { k: 'wp', naam: 'Wikipedia-paginaweergaven', kleur: '#c084fc', meet: 'Nieuwsgierigheid: mensen zoeken een begrip op zodra het ergens opduikt.',
+      hoe: 'Gratis Pageviews-API van Wikimedia: weergaven per dag van gekozen artikelen op de Nederlandse en Engelse Wikipedia.',
+      vaak: 'Elke maandag, automatisch · weegt 15% mee', let: 'Engelse artikelen meten ook aandacht buiten Nederland. Niet elk thema heeft een eigen artikel.', url: 'https://pageviews.wmcloud.org/', link: 'pageviews.wmcloud.org' },
     { k: 'yt', naam: 'YouTube-zoekopdrachten', kleur: '#2ee6c8', meet: 'Jongerencultuur: waar Nederlanders op YouTube naar zoeken. Nieuwe termen en rages duiken hier vaak vroeg op.',
-      hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met dezelfde zoekwoorden als bij Google Trends.',
-      vaak: 'Elke maandag, automatisch · weegt 15% mee', let: 'Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
+      hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met eigen zoektermen per thema.',
+      vaak: 'Elke maandag, automatisch · weegt 10% mee', let: 'Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
+    { k: 'vm', naam: 'Vakmedia via RSS', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
+      hoe: 'RSS-feeds van onder meer Kennisnet, het Nederlands Jeugdinstituut, Trimbos, Mediawijzer.net, Security.nl, de Fraudehelpdesk, Tweakers en de Rijksoverheid. Het script telt berichten met een zoekterm.',
+      vaak: 'Elke dag verzameld, per week geteld · weegt 10% mee', let: 'Feeds hebben geen geschiedenis: deze bron telt pas mee als er 13 weken verzameld zijn.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met feeds' },
+    { k: 'tk', naam: 'Tweede Kamer', kleur: '#fb923c', meet: 'Politieke aandacht: wanneer een onderwerp de Kamer bereikt, in Kamervragen, moties, brieven en verslagen.',
+      hoe: 'De open data van de Tweede Kamer: het aantal Kamerstukken per week met een zoekterm in het onderwerp of de titel.',
+      vaak: 'Elke maandag, automatisch · weegt 10% mee', let: 'Kijkt alleen naar onderwerp en titel, niet naar de volledige tekst van documenten.', url: 'https://opendata.tweedekamer.nl/', link: 'opendata.tweedekamer.nl' },
+    { k: 'bs', naam: 'Bluesky', kleur: '#60d0ff', meet: 'Het online gesprek: Nederlandstalige berichten van onder meer journalisten, onderzoekers en professionals.',
+      hoe: 'De openbare zoekfunctie van Bluesky, gefilterd op Nederlandstalige berichten, per week geteld.',
+      vaak: 'Elke maandag, automatisch · weegt 5% mee', let: 'Per zoekvraag komen maximaal 100 berichten terug, dus bij grote onderwerpen is de telling afgetopt.', url: 'https://bsky.app/search', link: 'bsky.app' },
+    { k: 'oa', naam: 'OpenAlex (wetenschap)', kleur: '#e5e7eb', meet: 'Wetenschappelijke aandacht: hoeveel onderzoek er over een thema verschijnt.',
+      hoe: 'De gratis open database OpenAlex, met Engelse onderzoekstermen per thema, geteld op publicatiedatum.',
+      vaak: 'Elke maandag, automatisch · weegt 5% mee', let: 'Wetenschap beweegt traag en publicatiedatums zijn soms onnauwkeurig; daarom weegt deze bron licht.', url: 'https://openalex.org/', link: 'openalex.org' },
   ];
   const bron = (k) => BRONNEN.find((b) => b.k === k);
   const $ = (id) => document.getElementById(id);
@@ -202,9 +217,9 @@
   const schaal = (v) => Math.max(-0.5, Math.min(1, v));
   const pos = (v) => ((schaal(v) + 0.5) / 1.5) * 100;
 
-  $('bronnen').innerHTML = BRONNEN.map((b) => `<div class="paneel bron" style="border-top-color:${b.kleur}"><h3>${esc(b.naam)}</h3><dl>
+  $('bronnen').innerHTML = BRONNEN.map((b) => `<details class="bron" style="border-left-color:${b.kleur}"><summary>${esc(b.naam)}</summary><dl>
     <dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
-    <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl></div>`).join('');
+    <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl></details>`).join('');
   $('bronbalk').innerHTML = BRONNEN.map((b) => `<span><i style="background:${b.kleur}"></i>${esc(b.naam)}</span>`).join('');
 
   let D = null;

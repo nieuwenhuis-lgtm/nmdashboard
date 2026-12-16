@@ -5,13 +5,15 @@ name: Trendmonitor
 # en met de hand via Actions → Trendmonitor → Run workflow.
 on:
   schedule:
-    - cron: '17 5 * * 1'   # maandag 06:17 Nederlandse tijd (winter)
+    - cron: '17 5 * * 1'   # maandag 06:17 Nederlandse tijd (winter): volledige ronde
+    - cron: '43 4 * * *'   # elke dag 05:43: alleen vakmedia-feeds verzamelen
   workflow_dispatch:
   push:
     branches: [main, trendmonitor]
     paths:
       - 'scripts/trends.py'
       - 'data/trends-themas.json'
+      - 'data/trends-bronnen.json'
       - '.github/workflows/trends.yml'
 
 permissions:
@@ -24,7 +26,7 @@ concurrency:
 jobs:
   ophalen:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +35,12 @@ jobs:
       - name: Benodigdheden installeren
         run: pip install requests pytrends
       - name: Cijfers ophalen en index berekenen
-        run: python scripts/trends.py
+        run: |
+          if [ "${{ github.event.schedule }}" = "43 4 * * *" ]; then
+            python scripts/trends.py --vakmedia
+          else
+            python scripts/trends.py
+          fi
       - name: Uitkomst opslaan
         run: |
           git config user.name "Trendmonitor"
