@@ -29,14 +29,42 @@
     const s = document.querySelector('.nm-onderwerp');
     return s && BESTANDEN[s.value] ? s.value : Object.keys(BESTANDEN)[0];
   }
+  // "Laatst bijgewerkt" per monitor: het tijdstip van de laatste wijziging (commit) van het eigen databestand.
+  // GitHub Pages geeft alle bestanden hetzelfde tijdstip mee (de laatste publicatie), dus dat is niet bruikbaar.
+  // Lukt de vraag aan GitHub niet, dan de datum van de laatst gevonden vermelding in het bestand.
+  const REPO_API = 'https://api.github.com/repos/nieuwenhuis-lgtm/nmdashboard/commits?per_page=1&path=';
+  function haalCommitTijd(k) {
+    fetch(REPO_API + encodeURIComponent(BESTANDEN[k]), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((c) => {
+        const t = c && c[0] && c[0].commit && c[0].commit.committer && c[0].commit.committer.date;
+        if (t && delen[k] && delen[k].status === 'ok') { delen[k].bijgewerkt = t; versie++; redraw(); }
+      })
+      .catch(() => { /* geen verbinding met GitHub: datum uit de gegevens blijft staan */ });
+  }
   function laadDeel(k, force) {
     if (delen[k] && !force) return;
     if (!delen[k]) delen[k] = { status: 'loading', data: [] };
-    let bijgewerkt = '';
     fetch(BESTANDEN[k] + '?t=' + Date.now(), { cache: 'no-store' })
-      .then((r) => { if (!r.ok) throw new Error(r.status + ' ' + r.statusText); bijgewerkt = r.headers.get('Last-Modified') || ''; return r.json(); })
-      // Vermeldingen die via de beheerpagina zijn verborgen, telt en toont het dashboard niet.
-      .then((d) => { delen[k] = { status: 'ok', data: Array.isArray(d) ? d.filter((r) => !(r && r.verborgen === true)) : [], bijgewerkt }; versie++; redraw(); })
+      .then((r) => { if (!r.ok) throw new Error(r.status + ' ' + r.statusText); return r.text(); })
+      .then((tekst) => {
+        const oud = delen[k];
+        const d = JSON.parse(tekst);
+        const rijen = Array.isArray(d) ? d : [];
+        let laatste = null;
+        rijen.forEach((r) => { if (r && r.gevonden_op && (!laatste || r.gevonden_op > laatste.gevonden_op)) laatste = r; });
+        const zelfde = oud && oud.status === 'ok' && oud.grootte === tekst.length;
+        delen[k] = {
+          status: 'ok',
+          // Vermeldingen die via de beheerpagina zijn verborgen, telt en toont het dashboard niet.
+          data: rijen.filter((r) => !(r && r.verborgen === true)),
+          grootte: tekst.length,
+          bijgewerkt: zelfde ? oud.bijgewerkt : '',
+          bijgewerkt_label: laatste ? (laatste.gevonden_op_label || laatste.gevonden_op) : '',
+        };
+        versie++; redraw();
+        if (!zelfde) haalCommitTijd(k);
+      })
       .catch((e) => { if (!force) { delen[k] = { status: 'error', data: [], message: String(e) }; versie++; redraw(); } });
   }
   function vermeldingen() {
@@ -47,7 +75,7 @@
     if (!samengesteld || samengesteld.versie !== versie || samengesteld.k !== k) {
       const alle = [];
       Object.keys(delen).forEach((x) => { if (delen[x].status === 'ok') alle.push(...delen[x].data); });
-      samengesteld = { versie, k, uit: { status: 'ok', data: alle, bijgewerkt: d.bijgewerkt } };
+      samengesteld = { versie, k, uit: { status: 'ok', data: alle, bijgewerkt: d.bijgewerkt, bijgewerkt_label: d.bijgewerkt_label } };
     }
     return samengesteld.uit;
   }

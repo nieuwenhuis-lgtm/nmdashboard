@@ -16,7 +16,7 @@
   @media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script src="assets/dash-shim.js?v=2026121501"></script>
+<script src="assets/dash-shim.js?v=2026121601"></script>
 </head>
 <body>
 <div id="dash-root">
@@ -1136,6 +1136,7 @@
         + ', ' + t.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
       return;
     }
+    if (d.bijgewerkt_label) { el.textContent = d.bijgewerkt_label; return; }
     const s = dash.data('wvdm_totaal');
     el.textContent = s.status === 'ok' && s.data[0] && s.data[0].stand_label ? s.data[0].stand_label : '—';
   });
