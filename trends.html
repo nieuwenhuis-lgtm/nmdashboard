@@ -283,7 +283,7 @@
       ? 'Welke thema\'s zijn het grootst in Nederland? De omvang (0–100) is de gemiddelde plaats in de ranglijst van de bronnen met echte aantallen: nieuws, Wikipedia, Tweede Kamer, Bluesky, vakmedia en wetenschap. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('ikop').innerHTML = om
-      ? '<span>Thema</span><span>kleinste · grootste</span><span>Omvang</span><span>Gemiddeld</span>'
+      ? '<span>Thema</span><span>kleinste · grootste</span><span>Omvang</span><span>Bevestigd door</span>'
       : '<span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span>';
     const rij = [...D.themas].sort(om ? (a, b) => (b.omvang ?? -1) - (a.omvang ?? -1) : (a, b) => b.score - a.score);
     $('index').innerHTML = rij.map(irij).join('');
