@@ -45,6 +45,7 @@ DATA = os.path.join(ROOT, 'data')
 GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'vm', 'tk', 'bs', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
+OMVANG_BRONNEN = ('nw', 'wp', 'tk', 'bs', 'vm', 'oa')  # bronnen met echte aantallen, vergelijkbaar tussen thema's
 N_WEKEN = 13
 BASIS = 10  # vergelijken met het gemiddelde van de 10 weken ervoor
 BEWAAR_WEKEN = 30
@@ -470,11 +471,14 @@ def bereken(themas, maandagen, ruw):
     uit = []
     for t in themas:
         reeksen = {}
+        absoluut = {}
         for b in BRONNEN:
             data = ruw.get(t['naam'], {}).get(b, {})
             vals = [data.get(k) for k in sleutels]
             if any(v is None for v in vals):
                 continue
+            if b in OMVANG_BRONNEN:
+                absoluut[b] = round(gemiddelde(vals[-1 - BASIS:]), 1)  # gemiddeld per week, laatste 11 weken
             nullen = sum(1 for v in vals[-1 - BASIS:-1] if v <= 0)
             if nullen > 3:
                 log(f'  Berekenen: {t["naam"]} · {b} te dun ({nullen} van {BASIS} weken nul), telt niet mee')
@@ -513,7 +517,18 @@ def bereken(themas, maandagen, ruw):
             'bronnen': list(norm.keys()),
             'bevestigd': bevestigd,
             'pad': pad,
+            'absoluut': absoluut,
         })
+    # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),
+    # gemiddeld over de bronnen met echte aantallen. Google Trends en YouTube tellen niet mee:
+    # die geven per thema een eigen relatieve schaal.
+    for b in OMVANG_BRONNEN:
+        mee = sorted((r for r in uit if b in r['absoluut']), key=lambda r: r['absoluut'][b])
+        for i, r in enumerate(mee):
+            r.setdefault('_rang', []).append(i / (len(mee) - 1) if len(mee) > 1 else 0.5)
+    for r in uit:
+        rang = r.pop('_rang', [])
+        r['omvang'] = round(100 * gemiddelde(rang)) if rang else None
     return uit
 
 
