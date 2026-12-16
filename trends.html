@@ -453,7 +453,7 @@
     $('nStijg').textContent = stijgers.length;
     $('tStijg').textContent = stijgers.length === 1 ? 'onderwerp trekt deze week duidelijk meer aandacht dan normaal' : 'onderwerpen trekken deze week duidelijk meer aandacht dan normaal';
     const bij = new Date(D.bijgewerkt);
-    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · De monitor wordt elke maandag ververst. Vakmedia houden we dagelijks bij.';
     lijst();
     tekenOpkomend();
   }
