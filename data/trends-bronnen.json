@@ -2,22 +2,15 @@
 "uitleg": "RSS-feeds van vakmedia en organisaties uit het werkveld. De trendmonitor leest ze dagelijks en telt per thema de berichten met een zoekterm. Feeds die niet werken staan in data/trends-log.txt.",
 "vakmedia": [
 {"naam": "Kennisnet", "url": "https://www.kennisnet.nl/feed/"},
-{"naam": "Nederlands Jeugdinstituut", "url": "https://www.nji.nl/rss.xml"},
-{"naam": "Trimbos-instituut", "url": "https://www.trimbos.nl/feed/"},
 {"naam": "Mediawijzer.net", "url": "https://www.mediawijzer.net/feed/"},
 {"naam": "Netwerk Mediawijsheid", "url": "https://www.netwerkmediawijsheid.nl/feed/"},
 {"naam": "Bureau Jeugd & Media", "url": "https://www.bureaujeugdenmedia.nl/feed/"},
 {"naam": "Security.nl", "url": "https://www.security.nl/rss/headlines.xml"},
 {"naam": "Fraudehelpdesk", "url": "https://www.fraudehelpdesk.nl/feed/"},
 {"naam": "Tweakers", "url": "https://feeds.feedburner.com/tweakers/mixed"},
-{"naam": "Frankwatching", "url": "https://www.frankwatching.com/feed/"},
 {"naam": "Emerce", "url": "https://www.emerce.nl/rss"},
-{"naam": "Villamedia", "url": "https://www.villamedia.nl/rss"},
 {"naam": "NOS Tech", "url": "https://feeds.nos.nl/nosnieuwstech"},
 {"naam": "NU.nl Tech", "url": "https://www.nu.nl/rss/Tech"},
-{"naam": "Autoriteit Persoonsgegevens", "url": "https://www.autoriteitpersoonsgegevens.nl/rss"},
-{"naam": "Rijksoverheid nieuws", "url": "https://feeds.rijksoverheid.nl/nieuws.rss"},
-{"naam": "Onderwijs (Rijksoverheid)", "url": "https://feeds.rijksoverheid.nl/onderwerpen/onderwijs/nieuws.rss"},
-{"naam": "Jeugd (Rijksoverheid)", "url": "https://feeds.rijksoverheid.nl/onderwerpen/jeugd/nieuws.rss"}
+{"naam": "Autoriteit Persoonsgegevens", "url": "https://www.autoriteitpersoonsgegevens.nl/rss"}
 ]
 }

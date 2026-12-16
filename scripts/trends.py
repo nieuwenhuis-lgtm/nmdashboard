@@ -322,22 +322,26 @@ def haal_kamer(themas, maandagen, ruw):
         woorden = [w.lower().replace("'", "''") for w in t.get('nieuws', [])]
         if not woorden:
             continue
-        zoek = ' or '.join(f"contains(tolower(Onderwerp),'{w}') or contains(tolower(Titel),'{w}')" for w in woorden)
-        flt = f'Verwijderd eq false and Datum ge {van} and Datum lt {tot} and ({zoek})'
-        url = TK_URL + '?' + urllib.parse.urlencode({'$filter': flt, '$select': 'Id,Datum', '$top': '250'})
         try:
+            docs = {}
+            for i in range(0, len(woorden), 3):  # korte zoekvragen: lange filters weigert de API
+                zoek = ' or '.join(f"contains(tolower(Onderwerp),'{w}') or contains(tolower(Titel),'{w}')" for w in woorden[i:i + 3])
+                flt = f'Verwijderd eq false and Datum ge {van} and Datum lt {tot} and ({zoek})'
+                url = TK_URL + '?' + urllib.parse.urlencode({'$filter': flt, '$select': 'Id,Datum', '$top': '250'})
+                pagina = 0
+                while url and pagina < 20:
+                    r = requests.get(url, headers={'User-Agent': UA, 'Accept': 'application/json'}, timeout=60)
+                    r.raise_for_status()
+                    d = r.json()
+                    for doc in d.get('value', []):
+                        if doc.get('Datum'):
+                            docs[doc['Id']] = dt.date.fromisoformat(doc['Datum'][:10])
+                    url = d.get('@odata.nextLink')
+                    pagina += 1
+                time.sleep(0.5)
             dagen = {}
-            pagina = 0
-            while url and pagina < 20:
-                r = requests.get(url, headers={'User-Agent': UA, 'Accept': 'application/json'}, timeout=60)
-                r.raise_for_status()
-                d = r.json()
-                for doc in d.get('value', []):
-                    if doc.get('Datum'):
-                        dag = dt.date.fromisoformat(doc['Datum'][:10])
-                        dagen[dag] = dagen.get(dag, 0) + 1
-                url = d.get('@odata.nextLink')
-                pagina += 1
+            for dag in docs.values():
+                dagen[dag] = dagen.get(dag, 0) + 1
             week = per_week(dagen, maandagen)
             for m in maandagen:
                 week.setdefault(weeksleutel(m), 0)
@@ -404,9 +408,14 @@ def haal_vakmedia(themas, ruw):
                     vm[k] = vm.get(k, 0) + 1
             nieuw += 1
         time.sleep(0.5)
-    if opslag['start'] is None and oudste:
-        # vanaf de eerste volledige week waarvan we berichten hebben
-        opslag['start'] = weeksleutel(oudste + dt.timedelta(days=7 - oudste.weekday()))
+    if opslag.get('start_versie') != 2:
+        # meten vanaf de week waarin we begonnen te verzamelen (feeds hebben geen volledige geschiedenis)
+        opslag['start'] = weeksleutel(dt.date.today())
+        opslag['start_versie'] = 2
+        for t in themas:
+            vm = ruw.get(t['naam'], {}).get('vm', {})
+            for k in [k for k in vm if k < opslag['start']]:
+                del vm[k]
     # oude 'gezien'-regels opruimen (ouder dan een half jaar)
     grens = (dt.date.today() - dt.timedelta(days=190)).isoformat()
     opslag['gezien'] = {k: v for k, v in gezien.items() if v >= grens}
@@ -456,7 +465,7 @@ def tel_openalex(woorden, ma):
                          headers={'User-Agent': UA}, timeout=30)
         r.raise_for_status()
         n += r.json().get('meta', {}).get('count', 0)
-        time.sleep(0.15)
+        time.sleep(1.0)
     return n
 
 
@@ -600,7 +609,7 @@ def main():
         status['opkomend'] = haal_opkomend(themas, ruw)
         status['nw'] = haal_nieuws(themas, maandagen, ruw)
         status['bs'] = tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)
-        status['oa'] = tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=0.2)
+        status['oa'] = tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=1.5)
         # oude weken opruimen en verdwenen thema's weghalen
         grens = weeksleutel(maandagen[-1] - dt.timedelta(days=7 * BEWAAR_WEKEN))
         namen = {t['naam'] for t in themas}
