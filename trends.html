@@ -301,7 +301,7 @@
     const om = modus === 'omvang', kw = modus === 'kwadrant';
     $('lijstTitel').textContent = kw ? 'Kwadrant: omvang en verandering' : om ? 'Omvang per thema' : 'Aandachtsindex per thema';
     $('lijstUitleg').textContent = kw
-      ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Klik op een stip voor details.'
+      ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Rond de stippellijn is een thema stabiel. Klik op een stip voor details.'
       : om
       ? 'Welke thema\'s zijn het grootst in Nederland? De omvang (0–100) is de gemiddelde plaats in de ranglijst van de bronnen met echte aantallen: nieuws, Wikipedia, Tweede Kamer, Bluesky, vakmedia en wetenschap. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
@@ -351,8 +351,8 @@
       `<line x1="${x0}" x2="${x0}" y1="${mt}" y2="${H - mb}" stroke="#4a5361" stroke-dasharray="5 5"/>` +
       `<text class="kwh" x="${W - mr - 6}" y="${mt + 16}" text-anchor="end">Groot en stijgend</text>` +
       `<text class="kwh" x="${ml + 6}" y="${mt + 16}">Klein en opkomend</text>` +
-      `<text class="kwh" x="${W - mr - 6}" y="${H - mb - 10}" text-anchor="end">Groot, minder aandacht</text>` +
-      `<text class="kwh" x="${ml + 6}" y="${H - mb - 10}">Klein en rustig</text>` +
+      `<text class="kwh" x="${W - mr - 6}" y="${H - mb - 10}" text-anchor="end">Groot, maar dalend</text>` +
+      `<text class="kwh" x="${ml + 6}" y="${H - mb - 10}">Klein en dalend</text>` +
       `<text class="kwa" x="${ml}" y="${H - 14}">kleiner</text><text class="kwa" x="${W - mr}" y="${H - 14}" text-anchor="end">groter →</text>` +
       `<text class="kwa" x="${(ml + W - mr) / 2}" y="${H - 14}" text-anchor="middle">omvang</text>` +
       `<text class="kwa" x="${ml - 8}" y="${y(1) + 4}" text-anchor="end">+100%</text><text class="kwa" x="${ml - 8}" y="${y0 + 4}" text-anchor="end">normaal</text><text class="kwa" x="${ml - 8}" y="${y(-0.5) + 4}" text-anchor="end">−50%</text>` +
