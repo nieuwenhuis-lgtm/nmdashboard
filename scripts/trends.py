@@ -827,9 +827,13 @@ def bereken(themas, maandagen, ruw):
                     vals.append(sum(data[x] for x in alle[max(0, i - 3):i + 1]))
             else:
                 vals = [data.get(k) for k in sleutels]
+            if b in ('vm', 'pc') and any(v is not None for v in vals):
+                # verzamelde bronnen (sinds week 51): omvang al tonen op basis van de weken die er zijn
+                er = [v for v in vals if v is not None]
+                absoluut[b] = round(gemiddelde(er[-1 - BASIS:]), 1)
             if any(v is None for v in vals):
                 continue
-            if b in OMVANG_BRONNEN:
+            if b in OMVANG_BRONNEN and b not in absoluut:
                 absoluut[b] = round(gemiddelde(vals[-1 - BASIS:]), 1)  # gemiddeld per week, laatste 11 weken
             nullen = sum(1 for v in vals[-1 - BASIS:-1] if v <= 0)
             if nullen > 3:
@@ -860,6 +864,9 @@ def bereken(themas, maandagen, ruw):
                     if basis > 0 and vals[j] > 1.25 * basis:
                         pad.append({'bron': b, 'week': maandagen[j].isocalendar()[1]})
                         break
+        deze_week = weeksleutel(dt.date.today() - dt.timedelta(days=dt.date.today().weekday()))
+        lopend = {b: ruw.get(t['naam'], {}).get(b, {}).get(deze_week) for b in ('vm', 'pc')}
+        lopend = {b: v for b, v in lopend.items() if v is not None}
         go = (ruw.get(t['naam'], {}).get('gt_omvang') or {}).get('waarde')
         if go is not None:
             absoluut['gt'] = round(100 * go, 1)  # zoekinteresse als % van de ijkterm
@@ -873,6 +880,7 @@ def bereken(themas, maandagen, ruw):
             'bevestigd': bevestigd,
             'pad': pad,
             'absoluut': absoluut,
+            'lopend': lopend,  # lopende week tot nu toe (vakmedia en podcasts, dagelijks bijgehouden)
             'opkomend': [o for o in (ruw.get('_opkomend') or {}).get(t['naam'], []) if len(o['term']) >= 5 and not any(n in o['term'] for n in NEGEER)],
         })
     # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),

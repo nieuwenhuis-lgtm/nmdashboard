@@ -466,8 +466,10 @@
     const abs = t.absoluut || {};
     const aantallen = Object.keys(EENHEID).filter((b) => abs[b] != null && abs[b] >= 0.5).map((b) => `${getal(abs[b])} ${EENHEID[b]}`);
     const omvTekst = t.omvang != null ? `<p class="kw"><span>Omvang:</span> nr. ${t._rang} van ${D.themas.filter((x) => x.omvang != null).length} thema\'s${aantallen.length ? ' · <span>gemiddeld per week:</span> ' + esc(aantallen.join(', ')) : ''}</p>` : '';
+    const lop = t.lopend || {};
+    const lopTekst = Object.keys(lop).length ? `<p class="kw"><span>Deze week tot nu toe:</span> ${esc(Object.keys(lop).map((b) => `${getal(lop[b])} ${EENHEID[b]}`).join(', '))}</p>` : '';
     const opk = (t.opkomend || []).length ? `<p class="kw"><span>Opkomende zoektermen:</span> ${esc(t.opkomend.map((o) => o.term + ' (' + stijgTekst(o.stijging) + ')').join(', '))}</p>` : '';
-    return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>${omvTekst}${opk}
+    return `<p class="kw"><span>Zoektermen:</span> ${esc(t.zoekwoorden.join(', '))}</p>${omvTekst}${lopTekst}${opk}
       <div class="hoofd">${hoofdlijn(t)}</div>
       <p class="tik">${bevTekst}</p>
       <h3>Verspreidingspad</h3>
