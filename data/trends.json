@@ -1,5 +1,5 @@
 {
-"bijgewerkt": "2026-12-16T14:45+00:00",
+"bijgewerkt": "2026-12-16T15:24+00:00",
 "weken": [
 {
 "sleutel": "2026-W38",
@@ -68,16 +68,44 @@
 }
 ],
 "gewicht": {
-"gt": 0.35,
-"wp": 0.25,
-"nw": 0.25,
-"yt": 0.15
+"gt": 0.19999999999999998,
+"wp": 0.19999999999999998,
+"yt": 0.19999999999999998,
+"nw": 0.08,
+"vm": 0.08,
+"tk": 0.08,
+"bs": 0.08,
+"oa": 0.08
+},
+"groepen": {
+"publiek": {
+"gewicht": 0.6,
+"bronnen": [
+"gt",
+"wp",
+"yt"
+]
+},
+"professionals": {
+"gewicht": 0.4,
+"bronnen": [
+"nw",
+"vm",
+"tk",
+"bs",
+"oa"
+]
+}
 },
 "meegeteld": {
-"gt": 14,
+"gt": 17,
 "wp": 23,
-"nw": 20,
-"yt": 5
+"yt": 11,
+"nw": 22,
+"vm": 0,
+"tk": 1,
+"bs": 17,
+"oa": 5
 },
 "themas": [
 {
@@ -85,29 +113,38 @@
 "cluster": "Veiligheid",
 "zoekwoorden": [
 "sextortion",
-"afpersing met naaktfoto's"
+"afpersing naaktfoto",
+"naaktfoto gelekt",
+"nudes gelekt",
+"afpersing met naaktfoto's",
+"seksuele afpersing",
+"naaktbeelden gelekt",
+"helpwanted"
 ],
 "index": [
-0.764,
-0.815,
-0.647,
-1.183,
-1.012,
-0.724,
-0.718,
-1.139,
-1.081,
-1.431,
-1.301,
-1.185,
-1.016
+0.826,
+0.789,
+1.172,
+1.014,
+0.959,
+0.87,
+0.862,
+1.016,
+1.045,
+1.057,
+0.948,
+1.057,
+0.862
 ],
-"score": 0.016,
+"score": -0.138,
 "bronnen": [
 "wp",
-"nw"
+"nw",
+"oa"
 ],
-"bevestigd": [],
+"bevestigd": [
+"oa"
+],
 "pad": []
 },
 {
@@ -115,33 +152,47 @@
 "cluster": "Veiligheid",
 "zoekwoorden": [
 "phishing",
+"oplichting whatsapp",
+"vriend in nood fraude",
+"nep sms",
+"phishing mail",
 "vriend-in-noodfraude",
-"online oplichting"
+"online oplichting",
+"oplichting via whatsapp",
+"nepwebwinkel",
+"bankhelpdeskfraude",
+"marktplaatsfraude",
+"oplichters",
+"scammer"
 ],
 "index": [
-1.523,
-0.869,
-0.97,
-0.801,
-1.534,
-1.481,
-0.955,
-1.069,
-0.668,
-0.885,
-0.619,
-0.627,
-0.72
+1.115,
+0.901,
+1.009,
+0.793,
+1.31,
+1.255,
+1.126,
+1.103,
+0.844,
+0.873,
+0.774,
+0.913,
+0.876
 ],
-"score": -0.28,
+"score": -0.124,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"yt",
+"nw",
+"bs",
+"oa"
 ],
 "bevestigd": [
 "gt",
-"wp"
+"wp",
+"yt"
 ],
 "pad": []
 },
@@ -150,74 +201,105 @@
 "cluster": "Veiligheid",
 "zoekwoorden": [
 "cyberpesten",
-"online pesten"
+"online pesten",
+"pesten op social media",
+"digitaal pesten",
+"pesten via sociale media",
+"online shamen"
 ],
 "index": [
-0.716,
-1.28,
-0.392,
-1.291,
-0.8,
-0.577,
-0.953,
-1.022,
-1.338,
-1.353,
-1.066,
-1.211,
-1.535
+0.788,
+1.34,
+0.995,
+1.096,
+1.106,
+0.94,
+1.014,
+0.908,
+1.095,
+0.931,
+0.82,
+1.095,
+0.975
 ],
-"score": 0.535,
+"score": -0.025,
 "bronnen": [
 "wp",
-"nw"
+"nw",
+"bs",
+"oa"
 ],
-"bevestigd": [
-"wp",
-"nw"
-],
-"pad": [
-{
-"bron": "wp",
-"week": 45
-},
-{
-"bron": "nw",
-"week": 39
-}
-]
+"bevestigd": [],
+"pad": []
 },
 {
 "naam": "Privacy en datadelen",
 "cluster": "Veiligheid",
 "zoekwoorden": [
-"privacy app",
+"privacy",
 "datalek",
-"persoonsgegevens kinderen"
+"privacy instellingen",
+"persoonsgegevens",
+"privacy van kinderen",
+"autoriteit persoonsgegevens",
+"privacyschending"
 ],
 "index": [
-1.379,
-1.169,
-0.95,
-1.074,
-0.974,
-0.754,
-0.764,
-0.98,
-1.05,
-0.779,
-0.928,
-1.198,
-1.096
+1.143,
+1.459,
+1.15,
+1.242,
+1.019,
+0.78,
+0.942,
+0.634,
+0.972,
+1.042,
+1.06,
+1.161,
+1.116
 ],
-"score": 0.096,
+"score": 0.116,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"yt",
+"nw",
+"tk",
+"bs",
+"oa"
 ],
-"bevestigd": [],
-"pad": []
+"bevestigd": [
+"nw",
+"tk",
+"bs"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 39
+},
+{
+"bron": "wp",
+"week": 39
+},
+{
+"bron": "nw",
+"week": 39
+},
+{
+"bron": "tk",
+"week": 39
+},
+{
+"bron": "bs",
+"week": 39
+},
+{
+"bron": "oa",
+"week": 41
+}
+]
 },
 {
 "naam": "Online haat",
@@ -225,40 +307,56 @@
 "zoekwoorden": [
 "online haat",
 "haatreacties",
-"online discriminatie"
+"online discriminatie",
+"haatzaaien",
+"online bedreigingen",
+"racisme online",
+"online intimidatie",
+"haters"
 ],
 "index": [
-0.796,
-1.394,
-0.881,
-0.769,
+1.454,
+0.966,
+1.278,
+1.195,
+0.657,
 0.933,
-0.907,
-0.903,
-0.739,
-0.806,
-0.872,
-1.508,
-1.491,
-1.894
+1.147,
+1.012,
+0.638,
+0.983,
+1.302,
+0.856,
+1.124
 ],
-"score": 0.894,
+"score": 0.124,
 "bronnen": [
 "wp",
-"nw"
+"yt",
+"nw",
+"bs",
+"oa"
 ],
 "bevestigd": [
-"wp",
+"yt",
 "nw"
 ],
 "pad": [
 {
-"bron": "wp",
-"week": 48
+"bron": "yt",
+"week": 40
 },
 {
 "bron": "nw",
 "week": 39
+},
+{
+"bron": "bs",
+"week": 39
+},
+{
+"bron": "oa",
+"week": 40
 }
 ]
 },
@@ -268,35 +366,41 @@
 "zoekwoorden": [
 "manosphere",
 "andrew tate",
-"incel"
+"incel",
+"alpha male",
+"vrouwenhaat online",
+"looksmaxxing",
+"alfaman",
+"sigma male"
 ],
 "index": [
-1.019,
-1.172,
+0.982,
+1.648,
+1.087,
+1.239,
 0.865,
-1.192,
-0.905,
-0.901,
-0.913,
-0.912,
-0.897,
-0.889,
-1.194,
-1.14,
-1.561
+0.849,
+0.83,
+0.797,
+0.856,
+0.964,
+1.336,
+1.177,
+1.61
 ],
-"score": 0.561,
+"score": 0.61,
 "bronnen": [
 "gt",
 "wp",
+"yt",
 "nw",
-"yt"
+"bs"
 ],
 "bevestigd": [
 "gt",
 "wp",
-"nw",
-"yt"
+"yt",
+"nw"
 ],
 "pad": [
 {
@@ -305,15 +409,15 @@
 },
 {
 "bron": "wp",
-"week": 50
+"week": 39
 },
 {
 "bron": "nw",
-"week": 41
+"week": 39
 },
 {
-"bron": "yt",
-"week": 49
+"bron": "bs",
+"week": 39
 }
 ]
 },
@@ -321,27 +425,35 @@
 "naam": "Radicalisering online",
 "cluster": "Haat en polarisatie",
 "zoekwoorden": [
+"radicalisering",
+"extremisme",
+"terrorgroep jongeren",
 "online radicalisering",
 "radicaliserende jongeren",
-"extremisme online"
+"extremisme online",
+"jihadisme online",
+"rechts-extremisme online",
+"accelerationisme",
+"terreurverdachte tiener"
 ],
 "index": [
-2.613,
-0.726,
-1.355,
-0.871,
-0.629,
-1.113,
-1.016,
-0.629,
-0.532,
-1.065,
-0.677,
-0.774,
-0.968
+0.586,
+1.565,
+1.478,
+0.897,
+1.024,
+0.817,
+0.473,
+1.028,
+0.511,
+1.891,
+0.861,
+1.02,
+0.972
 ],
-"score": -0.032,
+"score": -0.028,
 "bronnen": [
+"gt",
 "wp"
 ],
 "bevestigd": [],
@@ -352,27 +464,35 @@
 "cluster": "Haat en polarisatie",
 "zoekwoorden": [
 "complottheorie",
-"complotdenken"
+"complot",
+"complotdenker",
+"complotdenken",
+"complotdenkers",
+"complottheorieën",
+"conspiracy"
 ],
 "index": [
-1.162,
-1.044,
-1.663,
-1.149,
-0.791,
-1.268,
-0.665,
-0.85,
-0.763,
-1.17,
-0.83,
-0.644,
-1.083
+1.296,
+1.029,
+1.049,
+0.863,
+0.913,
+1.182,
+1.091,
+1.187,
+0.937,
+1.083,
+0.919,
+0.775,
+1.035
 ],
-"score": 0.083,
+"score": 0.035,
 "bronnen": [
+"gt",
 "wp",
-"nw"
+"yt",
+"nw",
+"bs"
 ],
 "bevestigd": [],
 "pad": []
@@ -382,32 +502,40 @@
 "cluster": "Informatie",
 "zoekwoorden": [
 "desinformatie",
-"nepnieuws"
+"nepnieuws",
+"fake news",
+"misinformatie",
+"nepaccounts",
+"beïnvloedingscampagne",
+"trollenleger"
 ],
 "index": [
-1.334,
-1.406,
-1.021,
-1.126,
-0.796,
-0.5,
-1.079,
-1.142,
-0.978,
-0.582,
-1.107,
-0.928,
-1.148
+1.137,
+1.252,
+0.899,
+1.058,
+0.839,
+0.61,
+1.127,
+1.108,
+1.093,
+0.686,
+1.319,
+1.26,
+1.35
 ],
-"score": 0.148,
+"score": 0.35,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"nw",
+"bs"
 ],
 "bevestigd": [
 "gt",
-"nw"
+"wp",
+"nw",
+"bs"
 ],
 "pad": [
 {
@@ -415,8 +543,16 @@
 "week": 39
 },
 {
+"bron": "wp",
+"week": 46
+},
+{
 "bron": "nw",
 "week": 39
+},
+{
+"bron": "bs",
+"week": 42
 }
 ]
 },
@@ -425,32 +561,40 @@
 "cluster": "Informatie",
 "zoekwoorden": [
 "deepfake",
-"deepfakes"
+"deepfake herkennen",
+"deepnude",
+"ai nep foto",
+"deepfakes",
+"deepfakeporno",
+"nepbeelden ai",
+"ai-gegenereerde beelden",
+"ai fake"
 ],
 "index": [
-1.357,
-2.506,
-0.879,
-0.88,
-0.719,
-0.72,
-0.965,
-0.751,
-0.961,
-0.883,
-0.638,
-0.742,
-0.673
+1.011,
+2.289,
+0.97,
+1.124,
+0.769,
+0.927,
+1.059,
+0.986,
+1.083,
+0.946,
+1.1,
+1.037,
+0.882
 ],
-"score": -0.327,
+"score": -0.118,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"nw",
+"bs"
 ],
 "bevestigd": [
 "gt",
-"wp"
+"bs"
 ],
 "pad": []
 },
@@ -459,93 +603,126 @@
 "cluster": "Informatie",
 "zoekwoorden": [
 "factcheck",
-"factchecker"
+"is het echt",
+"nepnieuws herkennen",
+"factchecker",
+"factcheckers",
+"bronnenonderzoek"
 ],
 "index": [
-0.722,
-0.828,
-1.007,
-0.924,
-0.864,
-1.027,
-1.178,
-1.152,
-1.228,
-1.082,
-0.961,
-1.026,
-1.0
+0.803,
+0.846,
+0.991,
+0.893,
+0.863,
+1.053,
+1.109,
+1.033,
+1.127,
+0.963,
+0.915,
+1.053,
+0.964
 ],
-"score": -0.0,
+"score": -0.036,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"nw",
+"bs"
 ],
 "bevestigd": [],
 "pad": []
 },
 {
-"naam": "Leeftijdsgrens sociale media",
+"naam": "Leeftijdsgrens",
 "cluster": "Welzijn en balans",
 "zoekwoorden": [
+"eu kids act",
+"social media verbod",
+"leeftijdsgrens social media",
+"leeftijdsverificatie",
+"leeftijdsgrens games",
 "leeftijdsgrens sociale media",
 "socialemediaverbod",
-"minimumleeftijd sociale media"
+"minimumleeftijd sociale media",
+"verbod op sociale media voor kinderen",
+"leeftijdscontrole",
+"leeftijdsgrens voor ai",
+"leeftijdsgrens chatbots",
+"leeftijdscontrole app store",
+"social media ban",
+"age verification"
 ],
 "index": [
-1.269,
-0.99,
-1.185,
-0.986,
-0.99,
-1.09,
-0.766,
-1.265,
-1.124,
-0.621,
-0.856,
-0.857,
-1.108
+3.24,
+1.591,
+1.521,
+1.226,
+1.027,
+1.1,
+0.799,
+2.102,
+0.73,
+0.381,
+0.613,
+0.502,
+1.55
 ],
-"score": 0.108,
+"score": 0.55,
 "bronnen": [
 "wp",
 "nw"
 ],
-"bevestigd": [],
-"pad": []
+"bevestigd": [
+"nw"
+],
+"pad": [
+{
+"bron": "wp",
+"week": 45
+},
+{
+"bron": "nw",
+"week": 50
+}
+]
 },
 {
 "naam": "Smartphoneverbod op school",
 "cluster": "Welzijn en balans",
 "zoekwoorden": [
 "mobielverbod",
-"telefoonverbod op school",
-"smartphoneverbod"
+"telefoonverbod school",
+"mobiel in de klas",
+"telefoon op school",
+"telefoonverbod",
+"smartphoneverbod",
+"mobieltjesverbod",
+"telefoon in de klas",
+"smartphonevrije school"
 ],
 "index": [
-0.798,
-1.544,
-0.842,
-1.323,
-1.031,
-0.916,
-1.078,
-1.211,
+0.897,
+1.248,
+0.748,
+1.391,
+1.1,
+0.906,
+1.134,
 1.139,
-0.764,
-0.672,
-0.682,
-0.671
+1.147,
+0.8,
+0.941,
+0.694,
+0.744
 ],
-"score": -0.329,
+"score": -0.256,
 "bronnen": [
 "wp",
 "nw"
 ],
 "bevestigd": [
-"wp",
 "nw"
 ],
 "pad": []
@@ -555,108 +732,126 @@
 "cluster": "Welzijn en balans",
 "zoekwoorden": [
 "schermtijd",
-"schermgebruik kinderen"
+"screentime",
+"schermtijd kinderen",
+"ouderlijk toezicht",
+"digitale balans",
+"schermgebruik",
+"schermtijdrichtlijn",
+"screen time"
 ],
 "index": [
-1.076,
-0.967,
-0.825,
-0.978,
-0.962,
-0.963,
-1.05,
-1.111,
-1.133,
-0.899,
-1.016,
-1.021,
-1.227
+1.186,
+0.896,
+0.985,
+1.504,
+0.923,
+0.894,
+0.912,
+0.993,
+1.003,
+0.873,
+0.976,
+0.937,
+1.074
 ],
-"score": 0.227,
+"score": 0.074,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"nw",
+"bs"
 ],
-"bevestigd": [
-"wp",
-"nw"
-],
-"pad": [
-{
-"bron": "wp",
-"week": 46
-},
-{
-"bron": "nw",
-"week": 46
-}
-]
+"bevestigd": [],
+"pad": []
 },
 {
 "naam": "Doomscrolling",
 "cluster": "Welzijn en balans",
 "zoekwoorden": [
 "doomscrolling",
-"eindeloos scrollen"
+"telefoonverslaving",
+"social media verslaving",
+"scrollen",
+"eindeloos scrollen",
+"socialemediaverslaving",
+"verslavend ontwerp",
+"phone addiction"
 ],
 "index": [
-1.124,
-1.456,
-0.994,
-0.719,
-0.775,
-0.856,
-0.761,
-1.099,
-1.2,
-1.053,
-0.899,
-1.064,
-0.592
+1.119,
+1.297,
+0.955,
+0.969,
+0.952,
+0.816,
+0.905,
+1.269,
+1.079,
+0.983,
+0.999,
+1.073,
+1.195
 ],
-"score": -0.408,
+"score": 0.195,
 "bronnen": [
+"gt",
 "wp",
-"nw"
+"nw",
+"bs"
 ],
 "bevestigd": [
-"wp",
-"nw"
+"gt",
+"bs"
 ],
-"pad": []
+"pad": [
+{
+"bron": "gt",
+"week": 49
+},
+{
+"bron": "nw",
+"week": 39
+},
+{
+"bron": "bs",
+"week": 39
+}
+]
 },
 {
 "naam": "Brainrot",
 "cluster": "Welzijn en balans",
 "zoekwoorden": [
 "brainrot",
-"brain rot"
+"brain rot",
+"skibidi",
+"italian brainrot"
 ],
 "index": [
-1.052,
-1.094,
-1.031,
-1.114,
-1.11,
-1.075,
-1.04,
-1.067,
-0.829,
-0.924,
-0.8,
-0.865,
-0.834
+0.986,
+1.124,
+1.037,
+0.966,
+1.013,
+1.268,
+1.026,
+0.981,
+1.026,
+0.839,
+0.93,
+0.914,
+0.921
 ],
-"score": -0.166,
+"score": -0.079,
 "bronnen": [
 "gt",
 "wp",
-"yt"
+"yt",
+"nw",
+"bs"
 ],
-"bevestigd": [
-"yt"
-],
+"bevestigd": [],
 "pad": []
 },
 {
@@ -664,46 +859,48 @@
 "cluster": "Plezier en creativiteit",
 "zoekwoorden": [
 "gameverslaving",
+"fortnite",
 "roblox",
-"gamen kinderen"
+"minecraft",
+"gamen kinderen",
+"gamers",
+"gaming"
 ],
 "index": [
+0.818,
+1.031,
+1.067,
+1.002,
 0.9,
-0.854,
-0.837,
-0.836,
-0.832,
-0.837,
-0.949,
-0.918,
-1.12,
-1.016,
-1.199,
-1.703,
-1.737
+0.834,
+0.938,
+0.932,
+1.115,
+1.038,
+0.966,
+1.208,
+1.196
 ],
-"score": 0.737,
+"score": 0.196,
 "bronnen": [
 "gt",
 "wp",
+"yt",
 "nw",
-"yt"
+"bs"
 ],
 "bevestigd": [
-"nw"
+"nw",
+"bs"
 ],
 "pad": [
 {
-"bron": "gt",
+"bron": "nw",
 "week": 45
 },
 {
-"bron": "wp",
+"bron": "bs",
 "week": 39
-},
-{
-"bron": "nw",
-"week": 44
 }
 ]
 },
@@ -712,29 +909,40 @@
 "cluster": "Plezier en creativiteit",
 "zoekwoorden": [
 "lootbox",
+"loot box",
+"fifa packs",
+"gokken games",
 "lootboxen",
-"gokken in games"
+"gokken in games",
+"in-game aankopen",
+"kansspelautoriteit games",
+"pack opening"
 ],
 "index": [
-0.519,
-0.726,
-0.665,
-0.723,
+1.01,
+0.931,
+1.623,
+1.141,
+0.707,
+1.002,
 0.796,
-0.892,
-1.084,
-1.012,
-1.028,
-1.91,
-1.265,
-1.382,
-0.968
+1.085,
+1.004,
+0.863,
+0.814,
+0.966,
+0.624
 ],
-"score": -0.032,
+"score": -0.376,
 "bronnen": [
-"wp"
+"wp",
+"yt",
+"nw"
 ],
-"bevestigd": [],
+"bevestigd": [
+"yt",
+"nw"
+],
 "pad": []
 },
 {
@@ -743,29 +951,35 @@
 "zoekwoorden": [
 "influencer",
 "kidfluencer",
-"influencers"
+"influencer worden",
+"influencer reclame",
+"influencers",
+"influencermarketing",
+"sluikreclame",
+"vlogger"
 ],
 "index": [
-1.004,
-1.133,
-0.927,
-1.033,
-0.807,
-0.937,
-0.872,
-0.899,
-0.941,
-1.845,
-0.893,
-0.709,
-0.784
+1.076,
+1.284,
+1.095,
+1.118,
+0.919,
+0.792,
+0.895,
+0.868,
+1.167,
+1.408,
+0.907,
+0.832,
+0.893
 ],
-"score": -0.216,
+"score": -0.107,
 "bronnen": [
 "gt",
 "wp",
+"yt",
 "nw",
-"yt"
+"bs"
 ],
 "bevestigd": [
 "gt",
@@ -779,36 +993,54 @@
 "zoekwoorden": [
 "vloggen",
 "podcast maken",
-"contentcreator"
+"video maken",
+"video editen",
+"capcut",
+"contentcreator",
+"contentmaker",
+"videomaken",
+"video editing",
+"vlog maken"
 ],
 "index": [
-0.89,
-0.862,
+0.923,
 0.937,
-0.841,
-0.944,
-0.9,
-1.039,
-1.011,
-1.155,
-0.994,
-1.245,
-1.182,
-1.274
+0.842,
+0.821,
+0.882,
+0.737,
+0.957,
+0.857,
+1.26,
+1.171,
+1.289,
+1.183,
+1.215
 ],
-"score": 0.274,
+"score": 0.215,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"yt",
+"nw",
+"bs"
 ],
 "bevestigd": [
+"wp",
 "nw"
 ],
 "pad": [
 {
+"bron": "wp",
+"week": 48
+},
+{
 "bron": "nw",
 "week": 44
+},
+{
+"bron": "bs",
+"week": 39
 }
 ]
 },
@@ -817,92 +1049,126 @@
 "cluster": "AI en technologie",
 "zoekwoorden": [
 "chatgpt",
+"ai chatbot",
+"my ai",
+"gemini",
+"copilot",
 "ai-chatbot",
-"chatbot"
+"chatbot",
+"generatieve ai",
+"taalmodel",
+"ai"
 ],
 "index": [
-0.967,
-1.048,
-1.043,
-1.158,
-0.992,
-0.822,
-1.078,
-1.033,
-1.035,
-0.922,
-0.939,
-0.963,
-1.091
+0.984,
+0.999,
+1.061,
+1.082,
+0.984,
+0.856,
+1.071,
+0.962,
+0.96,
+0.957,
+0.991,
+1.075,
+1.133
 ],
-"score": 0.091,
+"score": 0.133,
 "bronnen": [
 "gt",
 "wp",
+"yt",
 "nw",
-"yt"
+"bs"
 ],
-"bevestigd": [],
-"pad": []
+"bevestigd": [
+"yt",
+"nw",
+"bs"
+],
+"pad": [
+{
+"bron": "yt",
+"week": 50
+},
+{
+"bron": "nw",
+"week": 41
+}
+]
 },
 {
 "naam": "AI-vriendjes",
 "cluster": "AI en technologie",
 "zoekwoorden": [
+"ai vriend",
+"character ai",
+"replika",
+"ai vriendin",
+"ai girlfriend",
 "ai-vriend",
 "ai-vriendin",
-"ai-companion"
+"ai-companion",
+"character.ai",
+"relatie met chatbot",
+"ai boyfriend"
 ],
 "index": [
-1.058,
-0.731,
-0.597,
-0.582,
-1.978,
-0.881,
-1.035,
-0.882,
-0.825,
-0.794,
-1.298,
-1.34,
-0.676
+0.916,
+0.754,
+0.765,
+0.712,
+1.9,
+0.994,
+0.91,
+0.938,
+0.749,
+0.809,
+1.143,
+1.08,
+1.047
 ],
-"score": -0.324,
+"score": 0.047,
 "bronnen": [
 "gt",
 "wp",
-"nw"
+"nw",
+"bs"
 ],
-"bevestigd": [
-"nw"
-],
+"bevestigd": [],
 "pad": []
 },
 {
 "naam": "AI op school",
 "cluster": "AI en technologie",
 "zoekwoorden": [
-"ai in het onderwijs",
+"ai huiswerk",
 "chatgpt school",
-"ai op school"
+"ai onderwijs",
+"ai spieken",
+"ai in het onderwijs",
+"ai op school",
+"ai-fraude",
+"spieken met ai",
+"ai in de klas"
 ],
 "index": [
-1.087,
-1.351,
-1.158,
-1.07,
-0.572,
-0.835,
-1.207,
-1.208,
-1.035,
-0.764,
-0.948,
-0.765,
-1.37
+0.987,
+1.479,
+1.102,
+0.919,
+0.848,
+0.875,
+1.172,
+1.149,
+0.998,
+0.885,
+1.196,
+0.855,
+1.704
 ],
-"score": 0.37,
+"score": 0.704,
 "bronnen": [
 "gt",
 "wp",
@@ -910,12 +1176,17 @@
 ],
 "bevestigd": [
 "gt",
+"wp",
 "nw"
 ],
 "pad": [
 {
 "bron": "gt",
 "week": 39
+},
+{
+"bron": "wp",
+"week": 49
 },
 {
 "bron": "nw",
