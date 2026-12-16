@@ -85,6 +85,9 @@
     .rij .stip { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: 1px; }
     .rij .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
     .op { color: var(--meer); } .neer { color: var(--minder); }
+    .stipuitleg { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted); margin: -6px 0 16px; padding: 0 10px; }
+    .stipuitleg span { display: inline-flex; align-items: center; gap: 7px; }
+    .stipuitleg i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
     .ir .pc .mini { display: block; font-size: 10px; font-weight: 400; color: var(--muted); line-height: 1.1; margin-top: 1px; }
     #kwadrant svg { display: block; width: 100%; height: 560px; }
     #kwadrant .kwt { font-size: 12px; fill: var(--fg); cursor: pointer; }
@@ -112,7 +115,7 @@
     .ir .pc { text-align: right; font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; }
     .ir .bv { font-size: 13px; color: var(--muted); line-height: 1.3; }
     .ir .bv .stip { display: flex; gap: 4px; margin-bottom: 3px; }
-    .ir .bv .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
+    .ir .bv .stip i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
     .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 6.5rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
     .ikop span:nth-child(3) { text-align: right; }
     .ikop { align-items: end; }
@@ -130,6 +133,7 @@
     <p class="groot" id="veranderKop" style="display:none"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
     <p class="noot" id="veranderUitleg" style="display:none;font-size:14px;margin:-8px 0 14px;padding:0 10px">Geteld zijn thema's met een score van meer dan +25%: een kwart meer aandacht dan het gemiddelde van de tien weken ervoor. Kleinere schommelingen zijn gewoon.</p>
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
+    <p class="stipuitleg" id="stipuitleg"></p>
     <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span></div>
     <ul class="index" id="index"></ul>
     <div id="kwadrant" style="display:none"><svg id="kwSvg" role="img" aria-label="Kwadrant: omvang tegen verandering per thema"></svg></div>
@@ -297,7 +301,9 @@
     return BRONNEN.map((b) => {
       const aan = t.bevestigd.includes(b.k);
       const mee = t.bronnen.includes(b.k);
-      return `<i title="${esc(b.naam)}${mee ? '' : ' (telt niet mee)'}" style="${aan ? 'background:' + b.kleur : mee ? '' : 'opacity:.3'}"></i>`;
+      const uitleg = aan ? 'bevestigt de beweging' : mee ? 'telt mee, geen duidelijke beweging' : 'telt (nog) niet mee';
+      const stijl = aan ? 'background:' + b.kleur : mee ? 'background:transparent;box-shadow:inset 0 0 0 2px ' + b.kleur : 'background:#3a414d;transform:scale(.55)';
+      return `<i title="${esc(b.naam)}: ${uitleg}" style="${stijl}"></i>`;
     }).join('');
   }
 
@@ -313,7 +319,7 @@
     const abs = t.absoluut || {};
     return BRONNEN.map((b) => {
       const aan = abs[b.k] != null && abs[b.k] >= 0.5;
-      return `<i title="${esc(b.naam)}${aan ? '' : ' (niet gemeten voor de omvang)'}" style="${aan ? 'background:' + b.kleur : 'opacity:.3'}"></i>`;
+      return `<i title="${esc(b.naam)}${aan ? ': gemeten' : ': niet gemeten voor de omvang'}" style="${aan ? 'background:' + b.kleur : 'background:#3a414d;transform:scale(.55)'}"></i>`;
     }).join('');
   }
   function irij(t) {
@@ -338,6 +344,10 @@
       ? 'Welke thema\'s zijn het grootst in Nederland? De omvang (0–100) is de gemiddelde plaats in de ranglijst van de bronnen met echte aantallen: nieuws, GDELT, Wikipedia, parlement, Bluesky, vakmedia, podcasts en wetenschap. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
+    $('stipuitleg').style.display = kw ? 'none' : '';
+    $('stipuitleg').innerHTML = om
+      ? '<span><i style="background:#c6cdd8"></i>gemeten in deze bron</span><span><i style="background:#3a414d;transform:scale(.55)"></i>niet gemeten</span>'
+      : '<span><i style="background:#c6cdd8"></i>bevestigt de beweging</span><span><i style="box-shadow:inset 0 0 0 2px #c6cdd8"></i>telt mee, geen duidelijke beweging</span><span><i style="background:#3a414d;transform:scale(.55)"></i>telt (nog) niet mee</span>';
     $('veranderUitleg').style.display = modus === 'verandering' ? '' : 'none';
     ['bronbalk', 'ikop', 'index'].forEach((id) => { $(id).style.display = kw ? 'none' : ''; });
     $('kwadrant').style.display = kw ? '' : 'none';
