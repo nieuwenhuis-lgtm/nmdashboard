@@ -1,19 +1,40 @@
-Trendmonitor-ronde 2026-12-16T14:20+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
+Trendmonitor-ronde 2026-12-16T14:31+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
 Wikipedia: 23 van 23 thema's opgehaald
-Nieuws via RSS: 23 van 23 thema's bijgewerkt (50 zoekvragen)
+Nieuws via RSS: 23 van 23 thema's bijgewerkt (46 zoekvragen)
 Google Trends: 23 van 23 thema's opgehaald
+  YouTube-zoekopdrachten: fout bij Privacy en datadelen (poging 1): The request failed: Google returned a response with code 429
+  YouTube-zoekopdrachten: fout bij Factchecken (poging 1): The request failed: Google returned a response with code 429
+YouTube-zoekopdrachten: 23 van 23 thema's opgehaald
   Berekenen: Sextortion · gt te dun (10 van 12 weken nul), telt niet mee
+  Berekenen: Sextortion · yt te dun (12 van 12 weken nul), telt niet mee
+  Berekenen: Phishing en oplichting · yt te dun (9 van 12 weken nul), telt niet mee
   Berekenen: Cyberpesten · gt te dun (10 van 12 weken nul), telt niet mee
+  Berekenen: Cyberpesten · yt te dun (12 van 12 weken nul), telt niet mee
+  Berekenen: Privacy en datadelen · yt te dun (12 van 12 weken nul), telt niet mee
   Berekenen: Online haat · gt te dun (12 van 12 weken nul), telt niet mee
+  Berekenen: Online haat · yt te dun (11 van 12 weken nul), telt niet mee
   Berekenen: Radicalisering online · gt te dun (7 van 12 weken nul), telt niet mee
   Berekenen: Radicalisering online · nw te dun (8 van 12 weken nul), telt niet mee
+  Berekenen: Radicalisering online · yt te dun (12 van 12 weken nul), telt niet mee
   Berekenen: Complotdenken · gt te dun (11 van 12 weken nul), telt niet mee
+  Berekenen: Complotdenken · yt te dun (12 van 12 weken nul), telt niet mee
+  Berekenen: Desinformatie · yt te dun (10 van 12 weken nul), telt niet mee
+  Berekenen: Deepfakes · yt te dun (9 van 12 weken nul), telt niet mee
+  Berekenen: Factchecken · yt te dun (11 van 12 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens sociale media · gt te dun (10 van 12 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens sociale media · yt te dun (12 van 12 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · gt te dun (11 van 12 weken nul), telt niet mee
+  Berekenen: Smartphoneverbod op school · yt te dun (12 van 12 weken nul), telt niet mee
+  Berekenen: Schermtijd · yt te dun (11 van 12 weken nul), telt niet mee
   Berekenen: Doomscrolling · gt te dun (11 van 12 weken nul), telt niet mee
+  Berekenen: Doomscrolling · yt te dun (10 van 12 weken nul), telt niet mee
   Berekenen: Brainrot · nw te dun (4 van 12 weken nul), telt niet mee
   Berekenen: Lootboxen · gt te dun (11 van 12 weken nul), telt niet mee
   Berekenen: Lootboxen · nw te dun (7 van 12 weken nul), telt niet mee
-Meegeteld per bron: gt=14, wp=23, nw=20, tt=0
-Hoogste scores: Online haat +92%; Gaming +85%; Manosphere +62%; Cyberpesten +54%; AI op school +37%
-Laagste scores: AI-vriendjes -32%; Deepfakes -33%; Doomscrolling -41%
+  Berekenen: Lootboxen · yt te dun (12 van 12 weken nul), telt niet mee
+  Berekenen: Creatief met media · yt te dun (7 van 12 weken nul), telt niet mee
+  Berekenen: AI-vriendjes · yt te dun (9 van 12 weken nul), telt niet mee
+  Berekenen: AI op school · yt te dun (12 van 12 weken nul), telt niet mee
+Meegeteld per bron: gt=14, wp=23, nw=20, yt=5
+Hoogste scores: Online haat +92%; Gaming +74%; Manosphere +56%; Cyberpesten +54%; AI op school +38%
+Laagste scores: Deepfakes -33%; Smartphoneverbod op school -33%; Doomscrolling -41%
