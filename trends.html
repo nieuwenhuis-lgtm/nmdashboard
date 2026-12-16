@@ -81,7 +81,7 @@
     .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 6.5rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
     .ir:hover, .ir.actief { background: var(--panel2); }
     .ir .nm { font-weight: 700; font-size: 17px; line-height: 1.25; }
-    .ir .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+    .ir .nm small { display: block; padding-left: 21px; font-weight: 400; font-size: 13px; color: var(--muted); }
     .ir .as2 { position: relative; height: 14px; }
     .ir .as2::before { content: ""; position: absolute; left: 33.3%; top: -6px; bottom: -6px; width: 1px; background: var(--axis); }
     .ir .as2 i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
@@ -95,15 +95,14 @@
     .op { color: var(--meer); } .neer { color: var(--minder); }
   </style>
   <h2>Aandachtsindex per thema</h2>
-  <p class="noot">Eén samengestelde score uit alle bronnen: hoeveel meer of minder aandacht een thema deze week krijgt dan normaal. Klik op een thema voor het verloop en het verspreidingspad.</p>
+  <p class="noot">Eén samengestelde score uit alle bronnen: hoeveel meer of minder aandacht een thema deze week krijgt dan normaal. Klik op een thema om het verloop en het verspreidingspad open te klappen.</p>
   <div class="paneel">
     <div class="ikop" aria-hidden="true"><span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span></div>
     <ul class="index" id="index"></ul>
   </div>
 </section>
 
-<section id="detail">
-  <style>
+<style>
     .dkop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
     .dkop h2 span { color: var(--muted); font-weight: 400; font-size: 18px; margin-left: 8px; }
     .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; }
@@ -121,18 +120,15 @@
     .pad { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
     .pad li { background: var(--panel2); border-radius: 8px; padding: 10px 14px; font-size: 16px; position: relative; flex: 1 1 11rem; border-top: 3px solid var(--roze); }
     .pad li small { display: block; color: var(--muted); font-size: 14px; }
+    .uitklap { list-style: none; background: var(--panel2); border-radius: 0 0 10px 10px; margin: -4px 0 8px; padding: 6px 16px 18px; border-top: 1px solid var(--line); }
+    .ir.actief { border-radius: 8px 8px 0 0; }
+    .ir[aria-expanded] .nm::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 0 2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+    .ir[aria-expanded="true"] .nm::before { transform: translateY(1px) rotate(-135deg); }
+    .uitklap .hoofd { background: var(--panel); }
+    .uitklap .pad li { background: var(--panel); }
+    .uitklap h3 { font-size: 18px; margin: 18px 0 2px; }
     .tik { font-size: 16px; color: var(--muted); margin: 14px 0 0; }
   </style>
-  <div class="paneel">
-    <div class="dkop"><h2 id="dNaam"></h2><div id="dTot" style="font-size:22px;font-weight:700"></div></div>
-    <div class="kw" id="dKw"></div>
-    <div class="hoofd" id="dHoofd"></div>
-    <p class="tik" id="dBev"></p>
-    <h3 style="font-size:20px;margin:22px 0 4px">Verspreidingspad</h3>
-    <p class="noot">In welke week elke bron voor het eerst duidelijk boven normaal kwam (meer dan 25%). Zo zie je waar een onderwerp begint en hoe het zich verspreidt.</p>
-    <ol class="pad" id="dPad"></ol>
-  </div>
-</section>
 
 <section>
   <style>
@@ -224,7 +220,7 @@
     const a = pos(0), e = pos(t.score);
     const bar = `<i style="left:${Math.min(a, e)}%;width:${Math.max(Math.abs(e - a), 0.6)}%;background:${t.score >= 0 ? 'var(--meer)' : 'var(--minder)'};opacity:${Math.abs(t.score) > 0.1 ? 1 : 0.45}"></i>`;
     const bv = Math.abs(t.score) > 0.1 ? `${t.bevestigd.length} van ${t.bronnen.length} bronnen` : 'normaal niveau';
-    return `<li><button class="ir" data-i="${i}"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2">${bar}</span><span class="pc ${kl(t.score)}">${pct(t.score)}</span><span class="bv"><span class="stip">${stippen(t)}</span>${bv}</span></button></li>`;
+    return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2">${bar}</span><span class="pc ${kl(t.score)}">${pct(t.score)}</span><span class="bv"><span class="stip">${stippen(t)}</span>${bv}</span></button></li>`;
   }
 
   function hoofdlijn(t) {
@@ -245,24 +241,35 @@
       </svg><div class="as"><span>wk ${w0}</span><span>stippellijn = normaal niveau</span><span>wk ${w1}</span></div>`;
   }
 
-  function toon(i) {
-    const t = D.themas[i];
-    if (!t) return;
-    document.querySelectorAll('.ir').forEach((el) => el.classList.toggle('actief', +el.dataset.i === i));
-    $('dNaam').innerHTML = `${esc(t.naam)}<span>${esc(t.cluster)}</span>`;
-    $('dTot').innerHTML = `Aandachtsindex <span class="${kl(t.score)}">${pct(t.score)}</span>`;
-    $('dKw').innerHTML = t.zoekwoorden.map((k) => `<span>${esc(k)}</span>`).join('');
-    $('dHoofd').innerHTML = hoofdlijn(t);
+  function detail(t) {
     const mee = t.bronnen.map(bron).filter(Boolean);
     const bev = t.bevestigd.map(bron).filter(Boolean);
-    $('dBev').innerHTML = Math.abs(t.score) <= 0.1
+    const bevTekst = Math.abs(t.score) <= 0.1
       ? `Geen duidelijke afwijking van normaal. Telt mee: ${mee.map((b) => esc(b.naam)).join(', ')}.`
       : `<b style="color:#fff">${bev.length} van ${mee.length} bronnen</b> bevestigen deze beweging` + (bev.length ? `: ${bev.map((b) => `<span style="color:${b.kleur}">${esc(b.naam)}</span>`).join(', ')}.` : '.');
-    const pad = t.pad.map((s) => ({ ...s, b: bron(s.bron) })).filter((s) => s.b)
-      .sort((a, b) => a.week - b.week);
-    $('dPad').innerHTML = pad.length
+    const pad = t.pad.map((s) => ({ ...s, b: bron(s.bron) })).filter((s) => s.b).sort((a, b) => a.week - b.week);
+    const padTekst = pad.length
       ? pad.map((s) => `<li style="border-top-color:${s.b.kleur}"><small>Week ${s.week}</small><b>${esc(s.b.naam)}</b><small>voor het eerst boven normaal</small></li>`).join('')
       : '<li style="border-top-color:var(--axis)">Geen duidelijke stijging in deze periode.</li>';
+    return `<div class="kw">${t.zoekwoorden.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
+      <div class="hoofd">${hoofdlijn(t)}</div>
+      <p class="tik">${bevTekst}</p>
+      <h3>Verspreidingspad</h3>
+      <p class="noot">In welke week elke bron voor het eerst duidelijk boven normaal kwam (meer dan 25%).</p>
+      <ol class="pad">${padTekst}</ol>`;
+  }
+
+  function toon(i) {
+    const knop = document.querySelector(`.ir[data-i="${i}"]`);
+    if (!knop) return;
+    const open = knop.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.uitklap').forEach((el) => el.remove());
+    document.querySelectorAll('.ir').forEach((el) => { el.classList.remove('actief'); el.setAttribute('aria-expanded', 'false'); });
+    if (open) return;
+    knop.classList.add('actief');
+    knop.setAttribute('aria-expanded', 'true');
+    knop.closest('li').insertAdjacentHTML('afterend', `<li class="uitklap" id="uitklap-${i}">${detail(D.themas[i])}</li>`);
+    knop.setAttribute('aria-controls', 'uitklap-' + i);
   }
 
   function teken() {
@@ -283,7 +290,6 @@
     const el = e.target.closest('.ir');
     if (!el || !D) return;
     toon(+el.dataset.i);
-    $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   fetch('data/trends.json?t=' + Date.now(), { cache: 'no-store' })
