@@ -1,13 +1,19 @@
-Trendmonitor-ronde 2026-12-16T14:09+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
+Trendmonitor-ronde 2026-12-16T14:20+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
 Wikipedia: 23 van 23 thema's opgehaald
-  Nieuws: fout bij Privacy en datadelen 2026-W38: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22privacy+app%22+OR+%22datalek%22+OR+
-  Nieuws: fout bij Privacy en datadelen 2026-W39: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22privacy+app%22+OR+%22datalek%22+OR+
-  Nieuws: fout bij Gaming 2026-W39: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22gameverslaving%22+OR+%22roblox%22+O
-  Nieuws: fout bij Creatief met media 2026-W47: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22vloggen%22+OR+%22podcast+maken%22+O
-  Nieuws: fout bij AI op school 2026-W49: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22ai+in+het+onderwijs%22+OR+%22chatgp
-  Nieuws: fout bij AI op school 2026-W50: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22ai+in+het+onderwijs%22+OR+%22chatgp
-Nieuws via RSS: 19 van 23 thema's bijgewerkt (293 zoekvragen)
+Nieuws via RSS: 23 van 23 thema's bijgewerkt (50 zoekvragen)
 Google Trends: 23 van 23 thema's opgehaald
-Meegeteld per bron: gt=21, wp=23, nw=19, tt=0
-Hoogste scores: Doomscrolling +1620%; Radicalisering online +776%; Privacy en datadelen +494%; Cyberpesten +487%; Complotdenken +374%
-Laagste scores: Influencers -19%; Smartphoneverbod op school -24%; Phishing en oplichting -27%
+  Berekenen: Sextortion · gt te dun (10 van 12 weken nul), telt niet mee
+  Berekenen: Cyberpesten · gt te dun (10 van 12 weken nul), telt niet mee
+  Berekenen: Online haat · gt te dun (12 van 12 weken nul), telt niet mee
+  Berekenen: Radicalisering online · gt te dun (7 van 12 weken nul), telt niet mee
+  Berekenen: Radicalisering online · nw te dun (8 van 12 weken nul), telt niet mee
+  Berekenen: Complotdenken · gt te dun (11 van 12 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens sociale media · gt te dun (10 van 12 weken nul), telt niet mee
+  Berekenen: Smartphoneverbod op school · gt te dun (11 van 12 weken nul), telt niet mee
+  Berekenen: Doomscrolling · gt te dun (11 van 12 weken nul), telt niet mee
+  Berekenen: Brainrot · nw te dun (4 van 12 weken nul), telt niet mee
+  Berekenen: Lootboxen · gt te dun (11 van 12 weken nul), telt niet mee
+  Berekenen: Lootboxen · nw te dun (7 van 12 weken nul), telt niet mee
+Meegeteld per bron: gt=14, wp=23, nw=20, tt=0
+Hoogste scores: Online haat +92%; Gaming +85%; Manosphere +62%; Cyberpesten +54%; AI op school +37%
+Laagste scores: AI-vriendjes -32%; Deepfakes -33%; Doomscrolling -41%
