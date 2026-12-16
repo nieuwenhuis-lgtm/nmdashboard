@@ -339,7 +339,7 @@
     if (modus === 'omvang') {
       const o = t.omvang ?? 0;
       const bar = `<i style="left:0;width:${Math.max(o, 0.6)}%;background:var(--meer)"></i>`;
-      return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2 omv">${bar}</span><span class="pc">${t.omvang ?? '–'}<small class="mini">${hoofdaantal(t)}</small></span><span class="bv"><span class="stip">${omvStippen(t)}</span></span></button></li>`;
+      return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2 omv">${bar}</span><span class="pc">${t.omvang ?? '–'}</span><span class="bv"><span class="stip">${omvStippen(t)}</span></span></button></li>`;
     }
     const a = pos(0), e = pos(t.score);
     const bar = `<i style="left:${Math.min(a, e)}%;width:${Math.max(Math.abs(e - a), 0.6)}%;background:${t.score >= 0 ? 'var(--meer)' : 'var(--minder)'};opacity:${Math.abs(t.score) > 0.1 ? 1 : 0.45}"></i>`;
@@ -353,7 +353,7 @@
     $('lijstUitleg').textContent = kw
       ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Rond de stippellijn is een thema stabiel. Klik op een stip voor details.'
       : om
-      ? 'Welke thema\'s zijn het grootst in Nederland? De omvang (0–100) is de gemiddelde plaats in de ranglijst van de bronnen met echte aantallen: nieuws, GDELT, Wikipedia, parlement, Bluesky, Mastodon, vakmedia, podcasts en wetenschap. Klik op een thema voor de aantallen.'
+      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen: nieuws, GDELT, Wikipedia, parlement, Bluesky, Mastodon, vakmedia, podcasts en wetenschap. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
     $('stipuitleg').style.display = kw ? 'none' : '';
