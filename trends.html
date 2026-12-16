@@ -75,9 +75,10 @@
     .rij .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
     .op { color: var(--meer); } .neer { color: var(--minder); }
     .kopbalk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-    .schakel { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-    .schakel button { background: none; border: 0; color: var(--muted); font-size: 15px; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer; min-height: 40px; }
-    .schakel button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+    .schakel { display: inline-flex; background: var(--panel); border: 2px solid #2f7ff5; border-radius: 999px; padding: 4px; box-shadow: 0 0 0 4px rgba(47,127,245,.15); }
+    .schakel button { background: none; border: 0; color: #c6cdd8; font-size: 16px; font-weight: 700; padding: 9px 20px; border-radius: 999px; cursor: pointer; min-height: 44px; transition: background .15s, color .15s; }
+    .schakel button:hover { color: #fff; }
+    .schakel button[aria-pressed="true"] { background: #2f7ff5; color: #fff; box-shadow: 0 2px 10px rgba(47,127,245,.45); }
     .ir .as2.omv::before { left: 0; }
   </style>
   <style>
