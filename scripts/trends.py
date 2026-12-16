@@ -6,10 +6,11 @@ Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aan
   - Google Trends (zoekinteresse in Nederland)
   - Wikipedia-paginaweergaven (Wikimedia Pageviews-API)
   - YouTube-zoekopdrachten (Google Trends, YouTube)
-  Professionals (samen 40%, elk 8%):
+  Professionals (samen 40%, elk even zwaar):
   - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)
+  - GDELT (volume Nederlandstalig nieuws, Engelse zoektermen)
   - Vakmedia via RSS (feeds in trends-bronnen.json)
-  - Tweede Kamer (Open Data: onderwerp/titel Kamerstukken)
+  - Parlement (officiële bekendmakingen: volledige tekst Kamerstukken, Kamervragen, Handelingen)
   - Bluesky (Nederlandstalige berichten)
   - OpenAlex (wetenschappelijke publicaties)
 
@@ -32,6 +33,7 @@ import datetime as dt
 import email.utils
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -42,10 +44,11 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek weegt 60%, professionals 40%. Binnen een groep weegt elke bron even zwaar.
-GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'vm', 'tk', 'bs', 'oa'))}
+GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'gd', 'vm', 'tk', 'bs', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
-OMVANG_BRONNEN = ('nw', 'wp', 'tk', 'bs', 'vm', 'oa')  # bronnen met echte aantallen, vergelijkbaar tussen thema's
+OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'vm', 'oa')
+GLAD = ()  # bronnen die per vier weken worden opgeteld (nu geen)  # bronnen met echte aantallen, vergelijkbaar tussen thema's
 N_WEKEN = 13
 BASIS = 10  # vergelijken met het gemiddelde van de 10 weken ervoor
 BEWAAR_WEKEN = 30
@@ -308,52 +311,6 @@ def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=
     return ok
 
 
-# ---------------------------------------------------------------- Tweede Kamer (Open Data, OData)
-
-TK_URL = 'https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document'
-
-
-def haal_kamer(themas, maandagen, ruw):
-    """Telt Kamerstukken (Kamervragen, moties, brieven, verslagen) met een zoekterm in onderwerp of titel."""
-    van = maandagen[0].isoformat() + 'T00:00:00Z'
-    tot = (maandagen[-1] + dt.timedelta(days=7)).isoformat() + 'T00:00:00Z'
-    ok = 0
-    for t in themas:
-        woorden = [w.lower().replace("'", "''") for w in t.get('nieuws', [])]
-        if not woorden:
-            continue
-        try:
-            docs = {}
-            for i in range(0, len(woorden), 3):  # korte zoekvragen: lange filters weigert de API
-                zoek = ' or '.join(f"contains(tolower(Onderwerp),'{w}') or contains(tolower(Titel),'{w}')" for w in woorden[i:i + 3])
-                flt = f'Verwijderd eq false and Datum ge {van} and Datum lt {tot} and ({zoek})'
-                url = TK_URL + '?' + urllib.parse.urlencode({'$filter': flt, '$select': 'Id,Datum', '$top': '250'})
-                pagina = 0
-                while url and pagina < 20:
-                    r = requests.get(url, headers={'User-Agent': UA, 'Accept': 'application/json'}, timeout=60)
-                    r.raise_for_status()
-                    d = r.json()
-                    for doc in d.get('value', []):
-                        if doc.get('Datum'):
-                            docs[doc['Id']] = dt.date.fromisoformat(doc['Datum'][:10])
-                    url = d.get('@odata.nextLink')
-                    pagina += 1
-                time.sleep(0.5)
-            dagen = {}
-            for dag in docs.values():
-                dagen[dag] = dagen.get(dag, 0) + 1
-            week = per_week(dagen, maandagen)
-            for m in maandagen:
-                week.setdefault(weeksleutel(m), 0)
-            ruw.setdefault(t['naam'], {})['tk'] = week
-            ok += 1
-        except Exception as e:  # noqa: BLE001
-            log(f'  Tweede Kamer: fout bij {t["naam"]}: {str(e)[:160]}')
-        time.sleep(1)
-    log(f'Tweede Kamer: {ok} van {len(themas)} thema\'s opgehaald')
-    return ok
-
-
 # ---------------------------------------------------------------- Vakmedia (RSS, dagelijks verzameld)
 
 def lees_feed(url):
@@ -513,6 +470,93 @@ def haal_opkomend(themas, ruw):
     return ok
 
 
+# ---------------------------------------------------------------- Parlement: officiële bekendmakingen (volledige tekst)
+
+SRU_URL = 'https://repository.overheid.nl/sru'
+SRU_FILTER = {'aan': True}
+
+
+def vergaderjaren(ma):
+    j = ma.year
+    return [f'{j - 1}-{j}', f'{j}-{j + 1}']
+
+
+def tel_overheid(woorden, ma):
+    """Aantal Kamerstukken, Kamervragen en Handelingen in een week waarin een zoekterm voorkomt."""
+    zo = ma + dt.timedelta(days=6)
+    tekst = ' OR '.join(f'cql.textAndIndexes="{w}"' for w in woorden[:4])
+    basis = f'c.product-area==officielepublicaties AND ({tekst}) AND dt.available>={ma.isoformat()} AND dt.available<={zo.isoformat()}'
+    for poging in ('met', 'zonder'):
+        q = basis
+        if SRU_FILTER['aan'] and poging == 'met':
+            q += ' AND (' + ' OR '.join(f'w.vergaderjaar=="{v}"' for v in vergaderjaren(ma)) + ')'
+        elif poging == 'met':
+            continue
+        r = requests.get(SRU_URL, params={'query': q, 'maximumRecords': 1, 'startRecord': 1}, headers={'User-Agent': UA}, timeout=60)
+        r.raise_for_status()
+        m = re.search(r'numberOfRecords>\s*(\d+)\s*<', r.text)
+        if m:
+            return int(m.group(1))
+        if poging == 'met' and SRU_FILTER['aan']:
+            SRU_FILTER['aan'] = False
+            log('  Parlement: filter op vergaderjaar niet bruikbaar, verder zonder (telt dan alle officiële publicaties)')
+            continue
+        diag = re.search(r'<[^>]*message>([^<]+)<', r.text)
+        raise ValueError('geen aantal in antwoord' + (f': {diag.group(1)}' if diag else ''))
+    raise ValueError('geen aantal in antwoord')
+
+
+# ---------------------------------------------------------------- GDELT (Nederlandstalig nieuws, Engelse zoektermen)
+
+def haal_gdelt(themas, maandagen, ruw):
+    """Aantal Nederlandstalige nieuwsartikelen per week. GDELT zoekt in Engelse vertalingen, dus Engelse termen."""
+    van = maandagen[0].strftime('%Y%m%d') + '000000'
+    tot = (maandagen[-1] + dt.timedelta(days=6)).strftime('%Y%m%d') + '235959'
+    ok, fouten = 0, 0
+    for t in themas:
+        if tijd_op() or fouten >= 4:
+            log('GDELT: gestopt (tijd of te veel fouten), rest volgende ronde')
+            break
+        woorden = [w for w in t.get('engels', []) if len(w) >= 3][:5]
+        if not woorden:
+            continue
+        delen = [f'"{w}"' if (' ' in w or '-' in w or '.' in w) else w for w in woorden]
+        q = (delen[0] if len(delen) == 1 else '(' + ' OR '.join(delen) + ')') + ' sourcelang:dutch'
+        try:
+            r = requests.get('https://api.gdeltproject.org/api/v2/doc/doc',
+                             params={'query': q, 'mode': 'timelinevolraw', 'format': 'json', 'startdatetime': van, 'enddatetime': tot},
+                             headers={'User-Agent': UA}, timeout=60)
+            r.raise_for_status()
+            if not r.text.strip().startswith('{'):
+                raise ValueError(r.text.strip()[:120])
+            reeks = (r.json().get('timeline') or [])
+            serie = next((s for s in reeks if 'count' in str(s.get('series', '')).lower() and 'total' not in str(s.get('series', '')).lower()), reeks[0] if reeks else None)
+            dagen = {}
+            for p in (serie or {}).get('data', []):
+                d = dt.datetime.strptime(str(p['date'])[:8], '%Y%m%d').date()
+                dagen[d] = dagen.get(d, 0) + int(p.get('value', 0))
+            week = per_week(dagen, maandagen)
+            bestaand = ruw.setdefault(t['naam'], {}).setdefault('gd', {})
+            if ruw[t['naam']].get('gd_vraag') != q:
+                bestaand.clear()
+                ruw[t['naam']]['gd_vraag'] = q
+            eerste = min(dagen) if dagen else None
+            for m in maandagen:
+                k = weeksleutel(m)
+                if k in week:
+                    bestaand[k] = week[k]
+                elif eerste and m >= eerste:
+                    bestaand[k] = 0
+            ok += 1
+            fouten = 0
+        except Exception as e:  # noqa: BLE001
+            fouten += 1
+            log(f'  GDELT: fout bij {t["naam"]}: {str(e)[:120]}')
+        time.sleep(6)  # GDELT staat één verzoek per 5 seconden toe
+    log(f'GDELT: {ok} van {len(themas)} thema\'s opgehaald')
+    return ok
+
+
 # ---------------------------------------------------------------- Berekenen
 
 def gemiddelde(xs):
@@ -527,7 +571,17 @@ def bereken(themas, maandagen, ruw):
         absoluut = {}
         for b in BRONNEN:
             data = ruw.get(t['naam'], {}).get(b, {})
-            vals = [data.get(k) for k in sleutels]
+            if b in GLAD:  # som van de week en de drie weken ervoor
+                alle = sorted(data)
+                vals = []
+                for k in sleutels:
+                    if k not in data:
+                        vals.append(None)
+                        continue
+                    i = alle.index(k)
+                    vals.append(sum(data[x] for x in alle[max(0, i - 3):i + 1]))
+            else:
+                vals = [data.get(k) for k in sleutels]
             if any(v is None for v in vals):
                 continue
             if b in OMVANG_BRONNEN:
@@ -602,12 +656,13 @@ def main():
     status = {}
     if not alleen_rekenen:
         status['wp'] = haal_wikipedia(themas, maandagen, ruw)
-        status['tk'] = haal_kamer(themas, maandagen, ruw)
+        status['tk'] = tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)
         status['vm'] = haal_vakmedia(themas, ruw)
         status['gt'] = haal_trends(themas, maandagen, ruw)
         status['yt'] = haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')
         status['opkomend'] = haal_opkomend(themas, ruw)
         status['nw'] = haal_nieuws(themas, maandagen, ruw)
+        status['gd'] = haal_gdelt(themas, maandagen, ruw)
         status['bs'] = tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)
         status['oa'] = tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=1.5)
         # oude weken opruimen en verdwenen thema's weghalen

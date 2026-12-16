@@ -46,7 +46,7 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 
 | Bestand | Wat het is |
 |---|---|
-| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`, max. 5), YouTube (`youtube`, max. 5) en nieuws (`nieuws`), Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) en Engelse onderzoekstermen voor OpenAlex (`onderzoek`) |
+| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`, max. 5), YouTube (`youtube`, max. 5) en nieuws (`nieuws`), Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`), Engelse onderzoekstermen voor OpenAlex (`onderzoek`) en Engelse nieuwstermen voor GDELT (`engels`) |
 | `data/trends-bronnen.json` | **Zelf aanpassen**: lijst met RSS-feeds van vakmedia |
 | `data/trends.json` | Uitkomst voor de pagina (wordt automatisch geschreven) |
 | `data/trends-ruw.json` | Werkbestand met de weekcijfers per bron (niet op de pagina) |
@@ -55,8 +55,8 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 | `scripts/trends.py` | Haalt de cijfers op en berekent de index |
 | `.github/workflows/trends.yml` | Volledige ronde elke maandag 06:17; elke dag 05:43 alleen de vakmedia verzamelen; ook zodra de themalijst, de feedlijst of het script verandert |
 
-- Weging in twee groepen, binnen een groep weegt elke bron even zwaar: **publiek 60%** (Google Trends, Wikipedia-paginaweergaven, YouTube-zoekopdrachten) en **professionals 40%** (nieuws via Google Nieuws-RSS, vakmedia-RSS, Tweede Kamer, Bluesky, OpenAlex). Het script middelt eerst per groep en combineert daarna 60/40, zodat die verhouding blijft staan als een bron voor een thema wegvalt.
-- **Omvang** (schakelaar op de pagina): per bron met echte aantallen (nieuws, Wikipedia, Tweede Kamer, Bluesky, vakmedia, OpenAlex) de plaats van elk thema in de ranglijst, gemiddeld tot 0–100. Google Trends en YouTube tellen hier niet mee: die geven per thema een eigen relatieve schaal.
+- Weging in twee groepen, binnen een groep weegt elke bron even zwaar: **publiek 60%** (Google Trends, Wikipedia-paginaweergaven, YouTube-zoekopdrachten) en **professionals 40%** (nieuws via Google Nieuws-RSS, GDELT-nieuwsvolume, vakmedia-RSS, parlement via officiële bekendmakingen, Bluesky, OpenAlex). Het script middelt eerst per groep en combineert daarna 60/40, zodat die verhouding blijft staan als een bron voor een thema wegvalt.
+- **Omvang** (schakelaar op de pagina): per bron met echte aantallen (nieuws, GDELT, Wikipedia, parlement, Bluesky, vakmedia, OpenAlex) de plaats van elk thema in de ranglijst, gemiddeld tot 0–100. Google Trends en YouTube tellen hier niet mee: die geven per thema een eigen relatieve schaal.
 - **Kwadrant** (derde knop): omvang (x) tegen verandering (y) per thema.
 - **Nieuw opgedoken**: per thema de snel stijgende verwante zoektermen uit Google Trends (Nederland, laatste 3 maanden) die nog niet in de themalijst staan.
 - Vakmedia tellen pas mee als er 13 weken verzameld zijn (feeds hebben geen geschiedenis).
