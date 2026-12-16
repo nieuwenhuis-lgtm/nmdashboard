@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trendmonitor Mediawijsheid</title>
+<meta name="claude:search" content="Trendmonitor voor mediawijsheid-onderwerpen in de donkere stijl van het Netwerk Mediawijsheid-dashboard. Toont per thema of de aandacht stijgt of daalt ten opzichte van het eigen gemiddelde, gemeten via Google Trends, Wikipedia-paginaweergaven, nieuws-RSS en TikTok Creative Center. Opent met één samengestelde aandachtsindex per thema als gerangschikte balkenlijst, met per thema het verloop van de index, hoeveel bronnen de beweging bevestigen en een verspreidingspad.">
+<link rel="icon" href="assets/logo.svg">
+<style>
+  :root { color-scheme: dark; --bg:#0e1116; --panel:#181c23; --panel2:#20252e; --line:#2b313c; --fg:#f3f5f8; --muted:#b3bcc9; --axis:#4a5361; --roze:#ec1162; --blauw:#5aa9ff; --meer:#5aa9ff; --minder:#ff4447; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; background: var(--bg); }
+  body { color: var(--fg); font: 18px/1.5 Arial, Helvetica, sans-serif; overflow-x: clip; }
+  .pagina { max-width: 1240px; margin: 0 auto; padding: 28px clamp(14px, 3vw, 40px) 48px; display: grid; gap: 28px; }
+  .paneel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  h2 { font-size: 26px; margin: 0 0 4px; line-height: 1.2; }
+  .noot { font-size: 16px; color: var(--muted); margin: 0 0 16px; }
+  a { color: #fff; text-underline-offset: 3px; }
+  button, select { font: inherit; }
+  :focus-visible { outline: 3px solid var(--roze); outline-offset: 2px; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="pagina">
+
+<style>
+  .kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .kop-l { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .logo { width: 120px; height: 53px; background: url("assets/logo.svg") no-repeat center / contain; flex: none; }
+  .kop h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.15; margin: 0; }
+  .schets { display: inline-block; font-size: 14px; font-weight: 700; color: #fff; background: var(--roze); border-radius: 999px; padding: 3px 12px; margin-top: 6px; }
+  .kies { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--muted); }
+  .kies select { appearance: none; background: #232833 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b3bcc9' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; color: var(--fg); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 40px 8px 12px; min-height: 44px; font-size: 17px; }
+</style>
+<header class="kop">
+  <div class="kop-l">
+    <span class="logo" role="img" aria-label="Netwerk Mediawijsheid"></span>
+    <div>
+      <h1>Trendmonitor Mediawijsheid</h1>
+      <span class="schets">Testversie</span>
+    </div>
+  </div>
+  <label class="kies">Week
+    <select id="week" aria-label="Week"><option>Laden…</option></select>
+  </label>
+</header>
+
+<style>
+  .intro .groot { font-size: clamp(24px, 3.2vw, 32px); font-weight: 700; line-height: 1.25; margin: 0 0 10px; }
+  .intro .groot b { font-size: clamp(44px, 6vw, 64px); vertical-align: -0.08em; font-variant-numeric: tabular-nums; color: var(--meer); }
+  .intro .klein { font-size: 17px; color: var(--muted); margin: 0; }
+  .intro .klein b { color: var(--fg); }
+  .bronbalk { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .bronbalk span { font-size: 15px; background: var(--panel2); border-radius: 999px; padding: 4px 12px; display: inline-flex; align-items: center; gap: 8px; }
+  .bronbalk i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style>
+<section class="paneel intro">
+  <p class="groot"><b id="nStijg"></b> <span id="tStijg">onderwerpen trekken deze week duidelijk meer aandacht dan normaal</span></p>
+  <p class="klein"><b id="nThema">–</b> thema's gevolgd · <b>4</b> bronnen · steeds vergeleken met het <b>eigen gemiddelde van de 12 weken ervoor</b>, zodat een groot onderwerp niet automatisch wint.</p>
+  <div class="bronbalk" id="bronbalk"></div>
+  <p class="klein" id="bijgewerkt" style="font-size:14px;margin-top:12px"></p>
+</section>
+
+<section>
+  <style>
+    .twee { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 16px; }
+    .lijst { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .rij { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 14px; align-items: center; background: var(--panel2); border-radius: 8px; padding: 12px 14px; cursor: pointer; border: 1px solid transparent; width: 100%; text-align: left; color: inherit; }
+    .rij:hover { border-color: var(--axis); }
+    .rij .naam { font-weight: 700; font-size: 18px; }
+    .rij .cl { font-size: 14px; color: var(--muted); }
+    .rij .pct { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; grid-row: span 2; }
+    .rij .stip { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: 1px; }
+    .rij .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
+    .op { color: var(--meer); } .neer { color: var(--minder); }
+  </style>
+  <style>
+    .index { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 6.5rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
+    .ir:hover, .ir.actief { background: var(--panel2); }
+    .ir .nm { font-weight: 700; font-size: 17px; line-height: 1.25; }
+    .ir .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+    .ir .as2 { position: relative; height: 14px; }
+    .ir .as2::before { content: ""; position: absolute; left: 33.3%; top: -6px; bottom: -6px; width: 1px; background: var(--axis); }
+    .ir .as2 i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+    .ir .pc { text-align: right; font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; }
+    .ir .bv { font-size: 13px; color: var(--muted); line-height: 1.3; }
+    .ir .bv .stip { display: flex; gap: 4px; margin-bottom: 3px; }
+    .ir .bv .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
+    .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 6.5rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
+    .ikop span:nth-child(3) { text-align: right; }
+    @media (max-width: 640px) { .ir, .ikop { grid-template-columns: minmax(0, 1fr) 4rem; } .ir .as2, .ir .bv, .ikop span:nth-child(2), .ikop span:nth-child(4) { display: none; } }
+    .op { color: var(--meer); } .neer { color: var(--minder); }
+  </style>
+  <h2>Aandachtsindex per thema</h2>
+  <p class="noot">Eén samengestelde score uit alle bronnen: hoeveel meer of minder aandacht een thema deze week krijgt dan normaal. Klik op een thema voor het verloop en het verspreidingspad.</p>
+  <div class="paneel">
+    <div class="ikop" aria-hidden="true"><span>Thema</span><span>−50% · normaal · +100%</span><span>Score</span><span>Bevestigd door</span></div>
+    <ul class="index" id="index"></ul>
+  </div>
+</section>
+
+<section id="detail">
+  <style>
+    .dkop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+    .dkop h2 span { color: var(--muted); font-weight: 400; font-size: 18px; margin-left: 8px; }
+    .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; }
+    .kw span { font-size: 14px; background: var(--panel2); border-radius: 6px; padding: 2px 9px; color: var(--muted); }
+    .hoofd { background: var(--panel2); border-radius: 10px; padding: 14px 16px 10px; }
+    .hoofd .lk { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; color: var(--muted); }
+    .hoofd svg { display: block; width: 100%; height: 150px; margin-top: 8px; }
+    .hoofd .as { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    .lijnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 14px; }
+    .lijn { background: var(--panel2); border-radius: 8px; padding: 12px 14px 8px; }
+    .lijn .lk { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
+    .lijn .lk b { font-size: 18px; font-variant-numeric: tabular-nums; }
+    .lijn svg { display: block; width: 100%; height: 80px; margin-top: 6px; }
+    .lijn .as { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    .pad { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .pad li { background: var(--panel2); border-radius: 8px; padding: 10px 14px; font-size: 16px; position: relative; flex: 1 1 11rem; border-top: 3px solid var(--roze); }
+    .pad li small { display: block; color: var(--muted); font-size: 14px; }
+    .tik { font-size: 16px; color: var(--muted); margin: 14px 0 0; }
+  </style>
+  <div class="paneel">
+    <div class="dkop"><h2 id="dNaam"></h2><div id="dTot" style="font-size:22px;font-weight:700"></div></div>
+    <div class="kw" id="dKw"></div>
+    <div class="hoofd" id="dHoofd"></div>
+    <p class="tik" id="dBev"></p>
+    <h3 style="font-size:20px;margin:22px 0 4px">Verspreidingspad</h3>
+    <p class="noot">In welke week elke bron voor het eerst duidelijk boven normaal kwam (meer dan 25%). Zo zie je waar een onderwerp begint en hoe het zich verspreidt.</p>
+    <ol class="pad" id="dPad"></ol>
+  </div>
+</section>
+
+<section>
+  <style>
+    .duiding p { margin: 0 0 12px; max-width: 70ch; }
+    .duiding .wie { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  </style>
+  <h2>Duiding van de maand</h2>
+  <div class="paneel duiding" id="duiding">
+    <p class="wie">Eens per maand geschreven door Claude, op basis van alleen de cijfers hierboven.</p>
+    <p>De eerste duiding volgt zodra de monitor een paar weken echte cijfers heeft verzameld.</p>
+  </div>
+</section>
+
+<section>
+  <style>
+    .bronnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 16px; }
+    .bron { border-top: 4px solid; }
+    .bron h3 { font-size: 20px; margin: 0 0 10px; }
+    .bron dl { margin: 0; font-size: 16px; }
+    .bron dt { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .bron dd { margin: 2px 0 0; }
+  </style>
+  <h2>De bronnen</h2>
+  <p class="noot">Deze vier bronnen vormen samen de aandachtsindex. De losse cijfers toont de monitor bewust niet: die kun je bij de bron zelf bekijken.</p>
+  <div class="bronnen" id="bronnen"></div>
+</section>
+
+<section>
+  <style>
+    .stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .stappen li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 16px; color: var(--muted); }
+    .stappen b { display: block; color: var(--fg); font-size: 18px; margin-bottom: 4px; }
+    footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+  </style>
+  <h2>Hoe de cijfers ontstaan</h2>
+  <p class="noot">Verzamelen gebeurt automatisch en zonder Claude. Alleen de maandelijkse duiding kost Claude-gebruik.</p>
+  <ol class="stappen">
+    <li><b>1 · Elke maandag ophalen</b>Een script op GitHub haalt per thema de cijfers van de laatste 13 weken op uit Google Trends, Wikipedia en Google Nieuws.</li>
+    <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
+    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna een gewogen gemiddelde: Google Trends 35%, Wikipedia 25%, nieuws 25%, TikTok 15%. De index van deze week tegenover die van de 12 weken ervoor is de score.</li>
+    <li><b>4 · Duiden</b>Eens per maand leest Claude alleen de stijgers en dalers en schrijft een korte duiding.</li>
+  </ol>
+</section>
+
+<footer>Testversie · deze pagina staat (nog) niet op de startpagina van de dashboards.</footer>
+</main>
+
+<script>
+{
+  const BRONNEN = [
+    { k: 'gt', naam: 'Google Trends', kleur: '#fbbf24', meet: 'Wat Nederlanders zoeken: zorgen en vragen ("hoe lang mag mijn kind gamen").',
+      hoe: 'Relatieve zoekinteresse in Nederland voor een paar zoekwoorden per thema. De officiële Google Trends API is nog in alpha; tot die er is, haalt het script de openbare Trends-cijfers op.',
+      vaak: 'Elke maandag, automatisch · weegt 35% mee', let: 'Cijfers zijn relatief (0–100), geen aantallen. Google weigert soms verzoeken; dan telt deze bron die week niet mee.', url: 'https://trends.google.nl/trends/', link: 'trends.google.nl' },
+    { k: 'wp', naam: 'Wikipedia-paginaweergaven', kleur: '#c084fc', meet: 'Nieuwsgierigheid: mensen zoeken een begrip op zodra het ergens opduikt.',
+      hoe: 'Gratis Pageviews-API van Wikimedia: weergaven per dag van gekozen artikelen op de Nederlandse en Engelse Wikipedia.',
+      vaak: 'Elke maandag, automatisch · weegt 25% mee', let: 'Engelse artikelen meten ook aandacht buiten Nederland. Niet elk thema heeft een eigen artikel.', url: 'https://pageviews.wmcloud.org/', link: 'pageviews.wmcloud.org' },
+    { k: 'nw', naam: 'Nieuws via RSS', kleur: '#a3e635', meet: 'Media-aandacht: hoeveel Nederlandstalige nieuwsberichten er per week over een thema verschijnen.',
+      hoe: 'De RSS-zoekfeed van Google Nieuws (Nederland), die onder meer NOS, NU.nl, RTL Nieuws en regionale media bundelt. Het script telt alleen berichten; het leest of bewaart geen artikelen.',
+      vaak: 'Elke maandag, automatisch · weegt 25% mee', let: 'Eén groot nieuwsfeit kan een week domineren; daarom altijd naast de andere bronnen lezen.', url: 'https://news.google.com/?hl=nl&gl=NL&ceid=NL:nl', link: 'Google Nieuws' },
+    { k: 'tt', naam: 'TikTok Creative Center', kleur: '#2ee6c8', meet: 'Jongerencultuur: nieuwe termen duiken hier vaak het eerst op.',
+      hoe: 'Openbare lijst met trending hashtags, filter op Nederland. Er is geen open koppeling, dus dit is een handmatige maandcheck.',
+      vaak: 'Maandelijks, handmatig · weegt 15% mee', let: 'Laat zien wát er speelt, niet hoeveel. Daarom weegt TikTok licht mee: een trending hashtag geeft het thema een duwtje omhoog.', url: 'https://ads.tiktok.com/business/creativecenter/', link: 'TikTok Creative Center' },
+  ];
+  const bron = (k) => BRONNEN.find((b) => b.k === k);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 100)) + '%';
+  const kl = (v) => (v > 0.1 ? 'op' : v < -0.1 ? 'neer' : '');
+  const gem = (r) => r.reduce((a, c) => a + c, 0) / r.length;
+  const schaal = (v) => Math.max(-0.5, Math.min(1, v));
+  const pos = (v) => ((schaal(v) + 0.5) / 1.5) * 100;
+
+  $('bronnen').innerHTML = BRONNEN.map((b) => `<div class="paneel bron" style="border-top-color:${b.kleur}"><h3>${esc(b.naam)}</h3><dl>
+    <dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
+    <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl></div>`).join('');
+  $('bronbalk').innerHTML = BRONNEN.map((b) => `<span><i style="background:${b.kleur}"></i>${esc(b.naam)}</span>`).join('');
+
+  let D = null;
+
+  function stippen(t) {
+    return BRONNEN.map((b) => {
+      const aan = t.bevestigd.includes(b.k);
+      const mee = t.bronnen.includes(b.k);
+      return `<i title="${esc(b.naam)}${mee ? '' : ' (telt niet mee)'}" style="${aan ? 'background:' + b.kleur : mee ? '' : 'opacity:.3'}"></i>`;
+    }).join('');
+  }
+
+  function irij(t, i) {
+    const a = pos(0), e = pos(t.score);
+    const bar = `<i style="left:${Math.min(a, e)}%;width:${Math.max(Math.abs(e - a), 0.6)}%;background:${t.score >= 0 ? 'var(--meer)' : 'var(--minder)'};opacity:${Math.abs(t.score) > 0.1 ? 1 : 0.45}"></i>`;
+    const bv = Math.abs(t.score) > 0.1 ? `${t.bevestigd.length} van ${t.bronnen.length} bronnen` : 'normaal niveau';
+    return `<li><button class="ir" data-i="${i}"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2">${bar}</span><span class="pc ${kl(t.score)}">${pct(t.score)}</span><span class="bv"><span class="stip">${stippen(t)}</span>${bv}</span></button></li>`;
+  }
+
+  function hoofdlijn(t) {
+    const r = t.index, w = 600, h = 150, p = 8, n = r.length - 1;
+    const g = gem(r.slice(0, n));
+    const max = Math.max(...r, g) * 1.1, min = Math.min(...r, g) * 0.85;
+    const x = (j) => p + (j * (w - 2 * p)) / n;
+    const y = (v) => h - p - ((v - min) / (max - min || 1)) * (h - 2 * p);
+    const pts = r.map((v, j) => `${x(j).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const c = t.score >= 0 ? '#5aa9ff' : '#ff4447';
+    const w0 = D.weken[0].week, w1 = D.weken[n].week;
+    return `<div class="lk"><span>Aandachtsindex, week ${w0} tot ${w1} (alle bronnen samen)</span></div>
+      <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Verloop aandachtsindex ${esc(t.naam)}">
+        <polygon points="${x(0)},${h} ${pts} ${x(n)},${h}" fill="${c}" opacity=".14"/>
+        <line x1="${p}" x2="${w - p}" y1="${y(g).toFixed(1)}" y2="${y(g).toFixed(1)}" stroke="#4a5361" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+        <polyline points="${pts}" fill="none" stroke="${c}" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+        <circle cx="${x(n)}" cy="${y(r[n])}" r="5" fill="${c}"/>
+      </svg><div class="as"><span>wk ${w0}</span><span>stippellijn = normaal niveau</span><span>wk ${w1}</span></div>`;
+  }
+
+  function toon(i) {
+    const t = D.themas[i];
+    if (!t) return;
+    document.querySelectorAll('.ir').forEach((el) => el.classList.toggle('actief', +el.dataset.i === i));
+    $('dNaam').innerHTML = `${esc(t.naam)}<span>${esc(t.cluster)}</span>`;
+    $('dTot').innerHTML = `Aandachtsindex <span class="${kl(t.score)}">${pct(t.score)}</span>`;
+    $('dKw').innerHTML = t.zoekwoorden.map((k) => `<span>${esc(k)}</span>`).join('');
+    $('dHoofd').innerHTML = hoofdlijn(t);
+    const mee = t.bronnen.map(bron).filter(Boolean);
+    const bev = t.bevestigd.map(bron).filter(Boolean);
+    $('dBev').innerHTML = Math.abs(t.score) <= 0.1
+      ? `Geen duidelijke afwijking van normaal. Telt mee: ${mee.map((b) => esc(b.naam)).join(', ')}.`
+      : `<b style="color:#fff">${bev.length} van ${mee.length} bronnen</b> bevestigen deze beweging` + (bev.length ? `: ${bev.map((b) => `<span style="color:${b.kleur}">${esc(b.naam)}</span>`).join(', ')}.` : '.');
+    const pad = t.pad.map((s) => ({ ...s, b: bron(s.bron) })).filter((s) => s.b)
+      .sort((a, b) => (a.week == null ? -1 : a.week) - (b.week == null ? -1 : b.week));
+    $('dPad').innerHTML = pad.length
+      ? pad.map((s) => `<li style="border-top-color:${s.b.kleur}"><small>${s.week == null ? 'Deze maand' : 'Week ' + s.week}</small><b>${esc(s.b.naam)}</b><small>${s.week == null ? 'hashtag trending' : 'voor het eerst boven normaal'}</small></li>`).join('')
+      : '<li style="border-top-color:var(--axis)">Geen duidelijke stijging in deze periode.</li>';
+  }
+
+  function teken() {
+    const laatst = D.weken[D.weken.length - 1];
+    $('week').innerHTML = `<option>Week ${laatst.week} · ${esc(laatst.label)}</option>`;
+    D.themas.sort((a, b) => b.score - a.score);
+    const stijgers = D.themas.filter((t) => t.score > 0.25);
+    $('nStijg').textContent = stijgers.length;
+    $('tStijg').textContent = stijgers.length === 1 ? 'onderwerp trekt deze week duidelijk meer aandacht dan normaal' : 'onderwerpen trekken deze week duidelijk meer aandacht dan normaal';
+    $('nThema').textContent = D.themas.length;
+    const bij = new Date(D.bijgewerkt);
+    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + (D.tiktok_maand ? ' · TikTok-maandcheck: ' + D.tiktok_maand : ' · TikTok-maandcheck nog niet ingevuld, telt nog niet mee');
+    $('index').innerHTML = D.themas.map(irij).join('');
+    toon(0);
+  }
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('.ir');
+    if (!el || !D) return;
+    toon(+el.dataset.i);
+    $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  fetch('data/trends.json?t=' + Date.now(), { cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => { D = d; teken(); })
+    .catch(() => { $('index').innerHTML = '<li class="noot" style="padding:12px">Nog geen gegevens. De eerste ronde van de trendmonitor heeft nog niet gedraaid.</li>'; });
+
+  fetch('data/trends-duiding.json?t=' + Date.now(), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || !d.alineas || !d.alineas.length) return;
+      $('duiding').innerHTML = `<p class="wie">${esc(d.maand || '')} · geschreven door Claude, op basis van alleen de cijfers hierboven.</p>` +
+        d.alineas.map((a) => `<p><b>${esc(a.kop)}</b> ${esc(a.tekst)}</p>`).join('');
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
