@@ -85,6 +85,7 @@
     .rij .stip { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: 1px; }
     .rij .stip i { width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
     .op { color: var(--meer); } .neer { color: var(--minder); }
+    .ir .pc .mini { display: block; font-size: 10px; font-weight: 400; color: var(--muted); line-height: 1.1; margin-top: 1px; }
     #kwadrant svg { display: block; width: 100%; height: 560px; }
     #kwadrant .kwt { font-size: 12px; fill: var(--fg); cursor: pointer; }
     #kwadrant .kwh { font-size: 13px; font-weight: 700; fill: var(--muted); }
@@ -314,7 +315,7 @@
     if (modus === 'omvang') {
       const o = t.omvang ?? 0;
       const bar = `<i style="left:0;width:${Math.max(o, 0.6)}%;background:var(--meer)"></i>`;
-      return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2 omv">${bar}</span><span class="pc">${t.omvang ?? '–'}</span><span class="bv"><span class="stip">${omvStippen(t)}</span>${hoofdaantal(t)}</span></button></li>`;
+      return `<li><button class="ir" data-i="${i}" aria-expanded="false"><span class="nm">${esc(t.naam)}<small>${esc(t.cluster)}</small></span><span class="as2 omv">${bar}</span><span class="pc">${t.omvang ?? '–'}<small class="mini">${hoofdaantal(t)}</small></span><span class="bv"><span class="stip">${omvStippen(t)}</span></span></button></li>`;
     }
     const a = pos(0), e = pos(t.score);
     const bar = `<i style="left:${Math.min(a, e)}%;width:${Math.max(Math.abs(e - a), 0.6)}%;background:${t.score >= 0 ? 'var(--meer)' : 'var(--minder)'};opacity:${Math.abs(t.score) > 0.1 ? 1 : 0.45}"></i>`;
