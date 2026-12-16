@@ -254,7 +254,7 @@
   function hoofdaantal(t) {
     const abs = t.absoluut || {};
     const k = ['nw', 'wp', 'tk', 'bs'].find((b) => abs[b] != null);
-    return k ? `≈ ${getal(abs[k])} ${EENHEID[k]} per week` : '';
+    return k ? `<span title="${EENHEID[k]} per week">≈ ${getal(abs[k])}</span>` : '';
   }
   function omvStippen(t) {
     const abs = t.absoluut || {};
