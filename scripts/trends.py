@@ -424,7 +424,7 @@ def tel_openalex(woorden, ma):
                          headers={'User-Agent': UA}, timeout=30)
         r.raise_for_status()
         n += r.json().get('meta', {}).get('count', 0)
-        time.sleep(1.0)
+        time.sleep(2.0)
     return n
 
 
@@ -525,9 +525,13 @@ def haal_gdelt(themas, maandagen, ruw):
         delen = [f'"{w}"' if (' ' in w or '-' in w or '.' in w) else w for w in woorden]
         q = (delen[0] if len(delen) == 1 else '(' + ' OR '.join(delen) + ')') + ' sourcelang:dutch'
         try:
-            r = requests.get('https://api.gdeltproject.org/api/v2/doc/doc',
-                             params={'query': q, 'mode': 'timelinevolraw', 'format': 'json', 'startdatetime': van, 'enddatetime': tot},
-                             headers={'User-Agent': UA}, timeout=60)
+            for poging in range(4):  # GDELT weigert snel (429): wacht en probeer opnieuw
+                r = requests.get('https://api.gdeltproject.org/api/v2/doc/doc',
+                                 params={'query': q, 'mode': 'timelinevolraw', 'format': 'json', 'startdatetime': van, 'enddatetime': tot},
+                                 headers={'User-Agent': UA}, timeout=60)
+                if r.status_code != 429:
+                    break
+                time.sleep(30 * (poging + 1))
             r.raise_for_status()
             if not r.text.strip().startswith('{'):
                 raise ValueError(r.text.strip()[:120])
@@ -554,7 +558,7 @@ def haal_gdelt(themas, maandagen, ruw):
         except Exception as e:  # noqa: BLE001
             fouten += 1
             log(f'  GDELT: fout bij {t["naam"]}: {str(e)[:120]}')
-        time.sleep(6)  # GDELT staat één verzoek per 5 seconden toe
+        time.sleep(12)  # GDELT staat hooguit één verzoek per 5 seconden toe; ruim nemen
     log(f'GDELT: {ok} van {len(themas)} thema\'s opgehaald')
     return ok
 
@@ -735,7 +739,7 @@ def main():
             ('nw', lambda: haal_nieuws(themas, maandagen, ruw)),
             ('gd', lambda: haal_gdelt(themas, maandagen, ruw)),
             ('bs', lambda: tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)),
-            ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=1.5)),
+            ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=3)),
         ]
         for sleutel, stap in stappen:
             try:
