@@ -52,6 +52,7 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 | `data/trends.json` | Uitkomst voor de pagina (wordt automatisch geschreven) |
 | `data/trends-ruw.json` | Werkbestand met de weekcijfers per bron (niet op de pagina) |
 | `data/trends-log.txt` | Verslag van de laatste ronde: lees dit als er iets vreemd lijkt |
+| `data/trends-duiding-week.json` | Wekelijkse duiding (`{"week": "...", "alineas": [{"kop": "...", "tekst": "..."}], "opmerking": "..."}`) |
 | `data/trends-duiding.json` | Optioneel: maandelijkse duiding (`{"maand": "...", "alineas": [{"kop": "...", "tekst": "..."}]}`) |
 | `scripts/trends.py` | Haalt de cijfers op en berekent de index |
 | `.github/workflows/trends.yml` | Volledige ronde elke maandag 06:17; elke dag 05:43 alleen de vakmedia verzamelen; ook zodra de themalijst, de feedlijst of het script verandert |

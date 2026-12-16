@@ -185,7 +185,16 @@
   <style>
     .duiding p { margin: 0 0 12px; max-width: 70ch; }
     .duiding .wie { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+    .duiding .opm { font-size: 13px; color: var(--muted); margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
   </style>
+  <h2>Duiding van de week</h2>
+  <div class="paneel duiding" id="duidingWeek">
+    <p class="wie">Elke week geschreven door Claude, op basis van alleen de cijfers hierboven.</p>
+    <p>De duiding van deze week volgt na de volgende ronde van de monitor.</p>
+  </div>
+</section>
+
+<section>
   <h2>Duiding van de maand</h2>
   <div class="paneel duiding" id="duiding">
     <p class="wie">Eens per maand geschreven door Claude, op basis van alleen de cijfers hierboven.</p>
@@ -513,6 +522,16 @@
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { D = d; teken(); })
     .catch(() => { $('index').innerHTML = '<li class="noot" style="padding:12px">Nog geen gegevens. De eerste ronde van de trendmonitor heeft nog niet gedraaid.</li>'; });
+
+  fetch('data/trends-duiding-week.json?t=' + Date.now(), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || !d.alineas || !d.alineas.length) return;
+      $('duidingWeek').innerHTML = `<p class="wie">${esc(d.week || '')} · geschreven door Claude, op basis van alleen de cijfers hierboven.</p>` +
+        d.alineas.map((a) => `<p><b>${esc(a.kop)}</b> ${esc(a.tekst)}</p>`).join('') +
+        (d.opmerking ? `<p class="opm">${esc(d.opmerking)}</p>` : '');
+    })
+    .catch(() => {});
 
   fetch('data/trends-duiding.json?t=' + Date.now(), { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
