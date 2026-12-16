@@ -1,4 +1,4 @@
-Trendmonitor-ronde 2026-12-16T21:01+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
+Trendmonitor-ronde 2026-12-16T21:46+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
   Wikipedia: geen Nederlandse versie van en:Revenge_porn
   Wikipedia: geen Nederlandse versie van en:Pig_butchering_scam
   Wikipedia: geen Nederlandse versie van en:Online_hate_speech
@@ -24,30 +24,28 @@ Trendmonitor-ronde 2026-12-16T21:01+00:00 · weken 2026-W38 t/m 2026-W50 · 23 t
   Wikipedia: geen Nederlandse versie van en:Artificial_intelligence_content_detection
   Wikipedia: geen Nederlandstalig artikel voor AI op school
 Wikipedia (alleen Nederlandstalig): 20 van 23 thema's opgehaald
-  (na wp: 0.6 min)
+  (na wp: 0.7 min)
 Parlement (officiële bekendmakingen): 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na tk: 1.2 min)
+  (na tk: 1.4 min)
 Vakmedia: 11 van 11 feeds gelezen, 47 nieuwe berichten (meten sinds 2026-W51)
-  (na vm: 1.5 min)
-Podcasts: 755 Nederlandstalige podcasts met nieuwe afleveringen
-Podcasts: 1399 recente afleveringen, waarvan 1399 Nederlandstalig, 1391 nieuw (meten sinds 2026-W51)
-  (na pc: 2.4 min)
-  Google Trends: fout bij Doomscrolling (poging 1): The request failed: Google returned a response with code 429
-  Google Trends: fout bij AI-chatbots (poging 1): The request failed: Google returned a response with code 429
+  (na vm: 1.6 min)
+Podcasts: 762 Nederlandstalige podcasts met nieuwe afleveringen
+Podcasts: 1404 recente afleveringen, waarvan 1404 Nederlandstalig, 1401 nieuw (meten sinds 2026-W51)
+  (na pc: 2.6 min)
 Google Trends: 23 van 23 thema's opgehaald
-  (na gt: 7.7 min)
+  (na gt: 5.7 min)
 Google Trends omvang (ijkterm "bibliotheek"): 23 van 23 thema's
-  (na gt_omvang: 11.0 min)
+  (na gt_omvang: 5.7 min)
 YouTube-zoekopdrachten: 23 van 23 thema's opgehaald
-  (na yt: 14.2 min)
+  (na yt: 8.9 min)
 Opkomende zoektermen: 23 van 23 thema's opgehaald
-  (na opkomend: 17.9 min)
+  (na opkomend: 12.7 min)
 Nieuws via RSS: 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na nw: 20.8 min)
-Bluesky: 23 van 23 thema's bijgewerkt (57 zoekvragen)
-  (na bs: 22.6 min)
+  (na nw: 15.0 min)
+Bluesky: 23 van 23 thema's bijgewerkt (101 zoekvragen)
+  (na bs: 18.1 min)
 Mastodon: 23 van 23 thema's opgehaald
-  (na md: 29.4 min)
+  (na md: 25.3 min)
   OpenAlex: fout bij Manosphere 2026-W42: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Amanospher
   OpenAlex: fout bij Manosphere 2026-W43: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Amanospher
   OpenAlex: fout bij Manosphere 2026-W44: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Amanospher
@@ -58,11 +56,13 @@ Mastodon: 23 van 23 thema's opgehaald
   OpenAlex: fout bij Manosphere 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Amanospher
 OpenAlex: te veel fouten achter elkaar, rest overgeslagen
 OpenAlex: 5 van 23 thema's bijgewerkt (69 zoekvragen)
-  (na oa: 45.1 min)
+  (na oa: 41.2 min)
+  GDELT: fout bij Sextortion: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28sextortion+OR+%22nude+
+  GDELT: fout bij Online haat: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22online+hate%22+OR+%
 GDELT: gestopt (tijd of GDELT weigert verzoeken), rest volgende ronde
-GDELT: 0 van 23 thema's opgehaald
-  (na gd: 45.1 min)
-  Berekenen: Sextortion · gt te dun (8 van 10 weken nul), telt niet mee
+GDELT: 3 van 23 thema's opgehaald
+  (na gd: 45.3 min)
+  Berekenen: Sextortion · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · tk te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · bs te dun (6 van 10 weken nul), telt niet mee
@@ -70,33 +70,35 @@ GDELT: 0 van 23 thema's opgehaald
   Berekenen: Phishing en oplichting · gd te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Phishing en oplichting · oa te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · gt te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: Cyberpesten · yt te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Cyberpesten · yt te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Cyberpesten · gd te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · md te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · oa te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Privacy en datadelen · oa te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Online haat · gt te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Online haat · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Online haat · md te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Online haat · oa te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Manosphere · tk te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · yt te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · nw te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Radicalisering online · bs te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Desinformatie · yt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Desinformatie · nw te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Deepfakes · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · gt te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Leeftijdsgrens · yt te dun (5 van 10 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens · yt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · tk te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · bs te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Smartphoneverbod op school · gt te dun (7 van 10 weken nul), telt niet mee
+  Berekenen: Smartphoneverbod op school · gt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · tk te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · bs te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · md te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: Schermtijd · yt te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Doomscrolling · gt te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Doomscrolling · yt te dun (7 van 10 weken nul), telt niet mee
+  Berekenen: Schermtijd · yt te dun (4 van 10 weken nul), telt niet mee
+  Berekenen: Doomscrolling · gt te dun (5 van 10 weken nul), telt niet mee
+  Berekenen: Doomscrolling · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Doomscrolling · tk te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Brainrot · tk te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Gaming · tk te dun (4 van 10 weken nul), telt niet mee
@@ -105,12 +107,12 @@ GDELT: 0 van 23 thema's opgehaald
   Berekenen: Lootboxen · bs te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · md te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Creatief met media · tk te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: AI-vriendjes · yt te dun (7 van 10 weken nul), telt niet mee
+  Berekenen: AI-vriendjes · yt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: AI-vriendjes · tk te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · tk te dun (6 van 10 weken nul), telt niet mee
   Berekenen: AI op school · bs te dun (4 van 10 weken nul), telt niet mee
   Berekenen: AI op school · md te dun (9 van 10 weken nul), telt niet mee
 Meegeteld per bron: gt=15, wp=20, yt=11, nw=21, gd=1, vm=0, pc=0, tk=12, bs=17, md=18, oa=0
-Hoogste scores: AI op school +77%; Online haat +45%; Manosphere +41%; Leeftijdsgrens +37%; AI-chatbots +36%
-Laagste scores: Deepfakes -22%; Lootboxen -56%; Smartphoneverbod op school -57%
+Hoogste scores: AI op school +63%; Online haat +48%; Manosphere +44%; Leeftijdsgrens +37%; AI-chatbots +35%
+Laagste scores: Deepfakes -23%; Lootboxen -56%; Smartphoneverbod op school -57%
