@@ -264,8 +264,8 @@
       hoe: 'Het open GDELT-project volgt nieuwssites wereldwijd. We tellen alleen Nederlandstalige artikelen. GDELT zoekt in Engelse vertalingen, daarom gebruikt deze bron Engelse zoektermen.',
       vaak: 'Elke maandag, automatisch', let: 'Kijkt maximaal drie maanden terug. Vult Nieuws via RSS aan, dat per zoekvraag maximaal 100 berichten telt.', url: 'https://www.gdeltproject.org/', link: 'gdeltproject.org' },
     { k: 'wp', groep: 'publiek', naam: 'Wikipedia-paginaweergaven', kleur: '#c084fc', meet: 'Nieuwsgierigheid: mensen zoeken een begrip op zodra het ergens opduikt.',
-      hoe: 'Gratis Pageviews-API van Wikimedia: weergaven per dag van gekozen artikelen op de Nederlandse en Engelse Wikipedia.',
-      vaak: 'Elke maandag, automatisch', let: 'Engelse artikelen meten ook aandacht buiten Nederland. Niet elk thema heeft een eigen artikel.', url: 'https://pageviews.wmcloud.org/', link: 'pageviews.wmcloud.org' },
+      hoe: 'Gratis Pageviews-API van Wikimedia: weergaven per dag van gekozen artikelen, alleen op de Nederlandstalige Wikipedia. Zo meten we vooral Nederlandse lezers en niet de hele wereld.',
+      vaak: 'Elke maandag, automatisch', let: 'Vlaamse lezers tellen ook mee. Niet elk thema heeft een Nederlandstalig artikel; dan telt deze bron voor dat thema niet mee.', url: 'https://pageviews.wmcloud.org/', link: 'pageviews.wmcloud.org' },
     { k: 'yt', groep: 'publiek', naam: 'YouTube-zoekopdrachten', kleur: '#2ee6c8', meet: 'Jongerencultuur: waar Nederlanders op YouTube naar zoeken. Nieuwe termen en rages duiken hier vaak vroeg op.',
       hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met eigen zoektermen per thema.',
       vaak: 'Elke maandag, automatisch', let: 'Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
@@ -285,8 +285,8 @@
       hoe: 'De openbare hashtags op mastodon.nl, de grootste Nederlandse Mastodon-server. Per thema telt het script de berichten met een paar bijbehorende hashtags, zoals #desinformatie of #schermtijd.',
       vaak: 'Elke maandag, automatisch', let: 'Alleen berichten met een hashtag tellen mee, en alleen wat op mastodon.nl zichtbaar is.', url: 'https://mastodon.nl/explore', link: 'mastodon.nl' },
     { k: 'oa', groep: 'professionals', naam: 'OpenAlex (wetenschap)', kleur: '#e5e7eb', meet: 'Wetenschappelijke aandacht: hoeveel onderzoek er over een thema verschijnt.',
-      hoe: 'De gratis open database OpenAlex, met Engelse onderzoekstermen per thema, geteld op publicatiedatum.',
-      vaak: 'Elke maandag, automatisch', let: 'Wetenschap beweegt traag en publicatiedatums zijn soms onnauwkeurig; daarom weegt deze bron licht.', url: 'https://openalex.org/', link: 'openalex.org' },
+      hoe: 'De gratis open database OpenAlex, met Engelse onderzoekstermen per thema, geteld op publicatiedatum. We tellen alleen publicaties waaraan minstens één Nederlandse onderzoeksinstelling meewerkte.',
+      vaak: 'Elke maandag, automatisch', let: 'Wetenschap beweegt traag, publicatiedatums zijn soms onnauwkeurig en de aantallen zijn klein.', url: 'https://openalex.org/', link: 'openalex.org' },
   ];
   const bron = (k) => BRONNEN.find((b) => b.k === k);
   const $ = (id) => document.getElementById(id);

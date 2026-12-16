@@ -124,20 +124,48 @@ def per_week(dagwaarden, maandagen):
 
 # ---------------------------------------------------------------- Wikipedia
 
+def nl_artikel(art):
+    """Geeft het Nederlandstalige Wikipedia-artikel terug (nl:titel), of None als dat er niet is.
+    Engelse artikelen worden via de taallinks omgezet naar hun Nederlandse versie."""
+    taal, titel = art.split(':', 1)
+    if taal == 'nl':
+        return titel
+    try:
+        r = requests.get(f'https://{taal}.wikipedia.org/w/api.php',
+                         params={'action': 'query', 'titles': titel.replace('_', ' '), 'prop': 'langlinks',
+                                 'lllang': 'nl', 'redirects': 1, 'format': 'json'},
+                         headers={'User-Agent': UA}, timeout=30)
+        r.raise_for_status()
+        for pagina in (r.json().get('query', {}).get('pages') or {}).values():
+            for ll in pagina.get('langlinks', []) or []:
+                return (ll.get('*') or ll.get('title') or '').replace(' ', '_') or None
+    except Exception as e:  # noqa: BLE001
+        log(f'  Wikipedia: taallink niet op te halen voor {art}: {str(e)[:80]}')
+    return None
+
+
 def haal_wikipedia(themas, maandagen, ruw):
+    """Alleen de Nederlandstalige Wikipedia: zo meten we (vooral) Nederlandse lezers, niet de hele wereld."""
     start = maandagen[0].strftime('%Y%m%d')
     eind = (maandagen[-1] + dt.timedelta(days=6)).strftime('%Y%m%d')
     ok = 0
     for t in themas:
         totaal, gelukt = {}, 0
+        titels = []
         for art in t.get('wiki', []):
-            taal, titel = art.split(':', 1)
+            nl = nl_artikel(art)
+            if nl and nl not in titels:
+                titels.append(nl)
+            elif not nl:
+                log(f'  Wikipedia: geen Nederlandse versie van {art}')
+            time.sleep(0.2)
+        for titel in titels:
             url = ('https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/'
-                   f'{taal}.wikipedia.org/all-access/user/{urllib.parse.quote(titel, safe="")}/daily/{start}/{eind}')
+                   f'nl.wikipedia.org/all-access/user/{urllib.parse.quote(titel, safe="")}/daily/{start}/{eind}')
             try:
                 r = requests.get(url, headers={'User-Agent': UA}, timeout=30)
                 if r.status_code == 404:
-                    log(f'  Wikipedia: artikel niet gevonden: {art}')
+                    log(f'  Wikipedia: artikel niet gevonden: nl:{titel}')
                     continue
                 r.raise_for_status()
                 dagen = {dt.datetime.strptime(i['timestamp'][:8], '%Y%m%d').date(): i['views'] for i in r.json().get('items', [])}
@@ -145,14 +173,19 @@ def haal_wikipedia(themas, maandagen, ruw):
                     totaal[k] = totaal.get(k, 0) + v
                 gelukt += 1
             except Exception as e:  # noqa: BLE001
-                log(f'  Wikipedia: fout bij {art}: {e}')
+                log(f'  Wikipedia: fout bij nl:{titel}: {e}')
             time.sleep(0.2)
+        bron = ruw.setdefault(t['naam'], {})
         if gelukt:
             for m in maandagen:
                 totaal.setdefault(weeksleutel(m), 0)
-            ruw.setdefault(t['naam'], {}).setdefault('wp', {}).update(totaal)
+            bron['wp'] = totaal
+            bron['wp_artikelen'] = titels
             ok += 1
-    log(f'Wikipedia: {ok} van {len(themas)} thema\'s opgehaald')
+        else:
+            bron.pop('wp', None)
+            log(f'  Wikipedia: geen Nederlandstalig artikel voor {t["naam"]}')
+    log(f'Wikipedia (alleen Nederlandstalig): {ok} van {len(themas)} thema\'s opgehaald')
     return ok
 
 
@@ -271,7 +304,7 @@ def haal_nieuws(themas, maandagen, ruw):
 
 # ---------------------------------------------------------------- Hulpfunctie: per week tellen met geheugen
 
-def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=1.0):
+def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=1.0, versie=''):
     """Telt per thema per week met tel(woorden, maandag); bewaart eerdere weken, vernieuwt de laatste twee."""
     ok, verzoeken, fouten = 0, 0, 0
     altijd = {weeksleutel(m) for m in maandagen[-2:]}
@@ -280,7 +313,7 @@ def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=
         if not woorden:
             continue
         bron = ruw.setdefault(t['naam'], {})
-        vraag = ' | '.join(woorden)
+        vraag = ' | '.join(woorden) + versie
         if bron.get(sleutel + '_vraag') != vraag:
             bron[sleutel] = {}
             bron[sleutel + '_vraag'] = vraag
@@ -421,7 +454,8 @@ def tel_openalex(woorden, ma):
     zo = ma + dt.timedelta(days=6)
     n = 0
     for w in woorden[:3]:
-        flt = f'title_and_abstract.search:{w.replace(",", " ")},from_publication_date:{ma.isoformat()},to_publication_date:{zo.isoformat()}'
+        flt = (f'title_and_abstract.search:{w.replace(",", " ")},from_publication_date:{ma.isoformat()},'
+               f'to_publication_date:{zo.isoformat()},authorships.institutions.country_code:nl')  # alleen met een Nederlandse instelling
         r = requests.get('https://api.openalex.org/works', params={'filter': flt, 'per-page': 1, 'mailto': 'trendmonitor@netwerkmediawijsheid.nl'},
                          headers={'User-Agent': UA}, timeout=30)
         r.raise_for_status()
@@ -821,7 +855,7 @@ def main():
             ('gd', lambda: haal_gdelt(themas, maandagen, ruw)),
             ('bs', lambda: tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)),
             ('md', lambda: haal_mastodon(themas, maandagen, ruw)),
-            ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=3)),
+            ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=3, versie=' | NL')),
         ]
         for sleutel, stap in stappen:
             try:
