@@ -147,7 +147,7 @@ def haal_trends(themas, maandagen, ruw, sleutel='gt', gprop=''):
         if fouten_op_rij >= 4:
             log(f'{naam}: te veel weigeringen achter elkaar, rest overgeslagen (vorige cijfers blijven staan)')
             break
-        woorden = t.get('trends', [])[:5]
+        woorden = (t.get('youtube') if gprop == 'youtube' and t.get('youtube') else t.get('trends', []))[:5]
         if not woorden:
             continue
         for poging in range(3):
@@ -207,7 +207,12 @@ def haal_nieuws(themas, maandagen, ruw):
         woorden = t.get('nieuws', [])
         if not woorden:
             continue
-        bestaand = ruw.setdefault(t['naam'], {}).setdefault('nw', {})
+        bron = ruw.setdefault(t['naam'], {})
+        vraag = ' | '.join(woorden)
+        if bron.get('nw_vraag') != vraag:  # zoektermen veranderd: alle weken opnieuw tellen
+            bron['nw'] = {}
+            bron['nw_vraag'] = vraag
+        bestaand = bron.setdefault('nw', {})
         gelukt = True
         for m in maandagen:
             k = weeksleutel(m)
@@ -272,7 +277,7 @@ def bereken(themas, maandagen, ruw):
         uit.append({
             'naam': t['naam'],
             'cluster': t['cluster'],
-            'zoekwoorden': t.get('nieuws', [])[:3],
+            'zoekwoorden': list(dict.fromkeys(w.lower() for w in t.get('trends', []) + t.get('nieuws', []) + t.get('youtube', []))),
             'index': [round(x, 3) for x in index],
             'score': round(score, 3),
             'bronnen': list(norm.keys()),
@@ -299,7 +304,7 @@ def main():
         # oude weken opruimen en verdwenen thema's weghalen
         grens = weeksleutel(maandagen[-1] - dt.timedelta(days=7 * BEWAAR_WEKEN))
         namen = {t['naam'] for t in themas}
-        ruw = {n: {b: {k: v for k, v in w.items() if k >= grens} for b, w in bron.items()} for n, bron in ruw.items() if n in namen}
+        ruw = {n: {b: ({k: v for k, v in w.items() if k >= grens} if isinstance(w, dict) else w) for b, w in bron.items()} for n, bron in ruw.items() if n in namen}
         schrijf('trends-ruw.json', ruw)
 
     resultaat = bereken(themas, maandagen, ruw)

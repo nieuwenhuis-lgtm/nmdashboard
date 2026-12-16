@@ -46,7 +46,7 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 
 | Bestand | Wat het is |
 |---|---|
-| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends en YouTube (`trends`) en nieuws (`nieuws`), en Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) |
+| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`, max. 5), YouTube (`youtube`, max. 5) en nieuws (`nieuws`), en Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) |
 | `data/trends.json` | Uitkomst voor de pagina (wordt automatisch geschreven) |
 | `data/trends-ruw.json` | Werkbestand met de weekcijfers per bron (niet op de pagina) |
 | `data/trends-log.txt` | Verslag van de laatste ronde: lees dit als er iets vreemd lijkt |
