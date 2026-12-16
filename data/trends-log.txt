@@ -1,42 +1,49 @@
-Trendmonitor-ronde 2026-12-16T18:16+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
+Trendmonitor-ronde 2026-12-16T18:52+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
 Wikipedia: 23 van 23 thema's opgehaald
+  (na wp: 0.4 min)
 Parlement (officiële bekendmakingen): 23 van 23 thema's bijgewerkt (299 zoekvragen)
-  Vakmedia: feed werkt niet: Kennisnet (HTTPSConnectionPool(host='www.kennisnet.nl', port=443): Max retries exceeded wit)
-Vakmedia: 10 van 11 feeds gelezen, 50 nieuwe berichten (meten sinds 2026-W51)
+  (na tk: 4.7 min)
+Vakmedia: 11 van 11 feeds gelezen, 50 nieuwe berichten (meten sinds 2026-W51)
+  (na vm: 4.9 min)
+Podcasts: nog geen sleutel ingesteld (PODCASTINDEX_KEY en PODCASTINDEX_SECRET), overgeslagen
+  (na pc: 4.9 min)
+  Google Trends: fout bij AI op school (poging 1): The request failed: Google returned a response with code 429
 Google Trends: 23 van 23 thema's opgehaald
-  YouTube-zoekopdrachten: fout bij Lootboxen (poging 1): The request failed: Google returned a response with code 429
+  (na gt: 9.1 min)
 YouTube-zoekopdrachten: 23 van 23 thema's opgehaald
-  Opkomende zoektermen: fout bij Leeftijdsgrens: The request failed: Google returned a response with code 429
+  (na yt: 12.3 min)
+  Opkomende zoektermen: fout bij Gaming: The request failed: Google returned a response with code 429
 Opkomende zoektermen: 22 van 23 thema's opgehaald
+  (na opkomend: 16.4 min)
 Nieuws via RSS: 23 van 23 thema's bijgewerkt (68 zoekvragen)
+  (na nw: 20.0 min)
   GDELT: fout bij Sextortion: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28sextortion+OR+%22nude+
+  GDELT: fout bij Phishing en oplichting: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28phishing+OR+%22online+
   GDELT: fout bij Cyberpesten: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28cyberbullying+OR+%22on
   GDELT: fout bij Online haat: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22online+hate%22+OR+%
+  GDELT: fout bij Manosphere: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28manosphere+OR+%22andre
   GDELT: fout bij Radicalisering online: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22online+radicalisati
   GDELT: fout bij Complotdenken: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22conspiracy+theory%2
-  GDELT: fout bij Desinformatie: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28disinformation+OR+misi
-  GDELT: fout bij Factchecken: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22fact+check%22+OR+%2
-  GDELT: fout bij Leeftijdsgrens: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22social+media+ban%22
-  GDELT: fout bij Smartphoneverbod op school: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22phone+ban+school%22
-  GDELT: fout bij Schermtijd: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22screen+time%22+OR+%
 GDELT: gestopt (tijd of te veel fouten), rest volgende ronde
-GDELT: 4 van 23 thema's opgehaald
+GDELT: 1 van 23 thema's opgehaald
+  (na gd: 22.4 min)
 Bluesky: 23 van 23 thema's bijgewerkt (68 zoekvragen)
-  OpenAlex: fout bij Sextortion 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Asextortio
-  OpenAlex: fout bij Sextortion 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Asextortio
-  OpenAlex: fout bij Phishing en oplichting 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aphishing%
-  OpenAlex: fout bij Phishing en oplichting 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aphishing%
-  OpenAlex: fout bij Cyberpesten 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Acyberbull
-  OpenAlex: fout bij Cyberpesten 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Acyberbull
-  OpenAlex: fout bij Privacy en datadelen 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Achildren+
-  OpenAlex: fout bij Privacy en datadelen 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Achildren+
+  (na bs: 24.6 min)
+  OpenAlex: fout bij Leeftijdsgrens 2026-W41: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
+  OpenAlex: fout bij Leeftijdsgrens 2026-W42: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
+  OpenAlex: fout bij Leeftijdsgrens 2026-W43: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
+  OpenAlex: fout bij Leeftijdsgrens 2026-W44: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
+  OpenAlex: fout bij Leeftijdsgrens 2026-W45: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
+  OpenAlex: fout bij Leeftijdsgrens 2026-W46: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
+  OpenAlex: fout bij Leeftijdsgrens 2026-W47: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
+  OpenAlex: fout bij Leeftijdsgrens 2026-W48: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aage+verif
 OpenAlex: te veel fouten achter elkaar, rest overgeslagen
-OpenAlex: 0 van 23 thema's bijgewerkt (0 zoekvragen)
+OpenAlex: 11 van 23 thema's bijgewerkt (80 zoekvragen)
+  (na oa: 37.1 min)
   Berekenen: Sextortion · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · tk te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · bs te dun (6 van 10 weken nul), telt niet mee
-  Berekenen: Phishing en oplichting · gd te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · gt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Online haat · gt te dun (9 van 10 weken nul), telt niet mee
@@ -69,6 +76,6 @@ OpenAlex: 0 van 23 thema's bijgewerkt (0 zoekvragen)
   Berekenen: AI op school · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · tk te dun (6 van 10 weken nul), telt niet mee
   Berekenen: AI op school · bs te dun (4 van 10 weken nul), telt niet mee
-Meegeteld per bron: gt=17, wp=23, yt=11, nw=22, gd=1, vm=0, tk=12, bs=17, oa=5
-Hoogste scores: AI op school +62%; Manosphere +62%; Leeftijdsgrens +45%; Radicalisering online +39%; Gaming +26%
+Meegeteld per bron: gt=17, wp=23, yt=11, nw=22, gd=1, vm=0, pc=0, tk=12, bs=17, oa=11
+Hoogste scores: AI op school +62%; Manosphere +51%; Leeftijdsgrens +45%; Radicalisering online +28%; Gaming +26%
 Laagste scores: Sextortion -14%; Smartphoneverbod op school -26%; Lootboxen -39%
