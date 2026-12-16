@@ -1,0 +1,49 @@
+name: Trendmonitor
+
+# Haalt elke maandagochtend de cijfers op voor de Trendmonitor Mediawijsheid (trends.html)
+# en zet de uitkomst in data/trends.json. Draait ook als de themalijst, de TikTok-maandcheck
+# of het script verandert, en met de hand via Actions → Trendmonitor → Run workflow.
+on:
+  schedule:
+    - cron: '17 5 * * 1'   # maandag 06:17 Nederlandse tijd (winter)
+  workflow_dispatch:
+  push:
+    branches: [main, trendmonitor]
+    paths:
+      - 'scripts/trends.py'
+      - 'data/trends-themas.json'
+      - 'data/trends-tiktok.json'
+      - '.github/workflows/trends.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trendmonitor
+  cancel-in-progress: false
+
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Benodigdheden installeren
+        run: pip install requests pytrends
+      - name: Cijfers ophalen en index berekenen
+        run: python scripts/trends.py
+      - name: Uitkomst opslaan
+        run: |
+          git config user.name "Trendmonitor"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trends.json data/trends-ruw.json data/trends-log.txt
+          if git diff --cached --quiet; then echo "Niets veranderd"; exit 0; fi
+          git commit -m "Trendmonitor: cijfers bijgewerkt"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1
