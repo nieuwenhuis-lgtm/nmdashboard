@@ -1,8 +1,8 @@
 name: Trendmonitor
 
 # Haalt elke maandagochtend de cijfers op voor de Trendmonitor Mediawijsheid (trends.html)
-# en zet de uitkomst in data/trends.json. Draait ook als de themalijst, de TikTok-maandcheck
-# of het script verandert, en met de hand via Actions → Trendmonitor → Run workflow.
+# en zet de uitkomst in data/trends.json. Draait ook als de themalijst of het script verandert,
+# en met de hand via Actions → Trendmonitor → Run workflow.
 on:
   schedule:
     - cron: '17 5 * * 1'   # maandag 06:17 Nederlandse tijd (winter)
@@ -12,7 +12,6 @@ on:
     paths:
       - 'scripts/trends.py'
       - 'data/trends-themas.json'
-      - 'data/trends-tiktok.json'
       - '.github/workflows/trends.yml'
 
 permissions:

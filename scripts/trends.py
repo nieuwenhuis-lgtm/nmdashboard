@@ -5,7 +5,7 @@ Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aan
   - Google Trends (zoekinteresse in Nederland)          weegt 35%
   - Wikipedia-paginaweergaven (Wikimedia Pageviews-API) weegt 25%
   - Nieuws via RSS (Google Nieuws-RSS, Nederlandstalig)  weegt 25%
-  - TikTok Creative Center (handmatige maandcheck)       weegt 15%
+  - YouTube-zoekopdrachten (Google Trends, YouTube)      weegt 15%
 
 Elke bron wordt eerst gedeeld door zijn eigen gemiddelde van de 12 weken ervoor, zodat
 grote en kleine thema's vergelijkbaar zijn. De score is de index van de laatste volledige
@@ -13,7 +13,6 @@ week tegenover het gemiddelde van de 12 weken ervoor.
 
 Bestanden in data/:
   trends-themas.json  invoer: thema's en zoekwoorden (zelf aanpassen)
-  trends-tiktok.json  invoer: maandcheck TikTok (zelf aanpassen)
   trends-ruw.json     tussenopslag van de opgehaalde weekcijfers (niet op de pagina)
   trends.json         uitkomst voor de pagina trends.html
   trends-log.txt      verslag van de laatste ronde
@@ -34,7 +33,8 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
-GEWICHT = {'gt': 0.35, 'wp': 0.25, 'nw': 0.25, 'tt': 0.15}
+GEWICHT = {'gt': 0.35, 'wp': 0.25, 'nw': 0.25, 'yt': 0.15}
+BRONNEN = ('gt', 'wp', 'nw', 'yt')
 N_WEKEN = 13
 BEWAAR_WEKEN = 30
 MAX_FACTOR = 4.0  # één bron kan een thema hooguit vier keer zo hoog laten uitkomen als normaal
@@ -133,25 +133,26 @@ def haal_wikipedia(themas, maandagen, ruw):
 
 # ---------------------------------------------------------------- Google Trends
 
-def haal_trends(themas, maandagen, ruw):
+def haal_trends(themas, maandagen, ruw, sleutel='gt', gprop=''):
+    naam = 'YouTube-zoekopdrachten' if gprop == 'youtube' else 'Google Trends'
     try:
         from pytrends.request import TrendReq
     except ImportError:
-        log('Google Trends: pytrends niet geïnstalleerd, overgeslagen')
+        log(f'{naam}: pytrends niet geïnstalleerd, overgeslagen')
         return 0
     tijdvak = 'today 12-m'  # weekcijfers over een jaar: ook kleinere zoektermen blijven zichtbaar
     pt = TrendReq(hl='nl-NL', tz=-60, timeout=(10, 30), requests_args={'headers': {'User-Agent': UA}})
     ok, fouten_op_rij = 0, 0
     for t in themas:
         if fouten_op_rij >= 4:
-            log('Google Trends: te veel weigeringen achter elkaar, rest overgeslagen (vorige cijfers blijven staan)')
+            log(f'{naam}: te veel weigeringen achter elkaar, rest overgeslagen (vorige cijfers blijven staan)')
             break
         woorden = t.get('trends', [])[:5]
         if not woorden:
             continue
         for poging in range(3):
             try:
-                pt.build_payload(woorden, timeframe=tijdvak, geo='NL')
+                pt.build_payload(woorden, timeframe=tijdvak, geo='NL', gprop=gprop)
                 df = pt.interest_over_time()
                 dagen = {}
                 if df is not None and not df.empty:
@@ -162,19 +163,19 @@ def haal_trends(themas, maandagen, ruw):
                 week = per_week(dagen, maandagen)
                 for m in maandagen:
                     week.setdefault(weeksleutel(m), 0)
-                ruw.setdefault(t['naam'], {})['gt'] = week
+                ruw.setdefault(t['naam'], {})[sleutel] = week
                 ok += 1
                 fouten_op_rij = 0
                 break
             except Exception as e:  # noqa: BLE001
                 wacht = 60 * (poging + 1)
-                log(f'  Google Trends: fout bij {t["naam"]} (poging {poging + 1}): {str(e)[:120]}')
+                log(f'  {naam}: fout bij {t["naam"]} (poging {poging + 1}): {str(e)[:120]}')
                 if poging < 2:
                     time.sleep(wacht)
         else:
             fouten_op_rij += 1
         time.sleep(8)
-    log(f'Google Trends: {ok} van {len(themas)} thema\'s opgehaald')
+    log(f'{naam}: {ok} van {len(themas)} thema\'s opgehaald')
     return ok
 
 
@@ -236,14 +237,12 @@ def gemiddelde(xs):
     return sum(xs) / len(xs) if xs else 0
 
 
-def bereken(themas, maandagen, ruw, tiktok):
+def bereken(themas, maandagen, ruw):
     sleutels = [weeksleutel(m) for m in maandagen]
-    tt_actief = bool(tiktok.get('maand'))
-    trending = {h.lower() for h in tiktok.get('trending', [])}
     uit = []
     for t in themas:
         reeksen = {}
-        for b in ('gt', 'wp', 'nw'):
+        for b in BRONNEN:
             data = ruw.get(t['naam'], {}).get(b, {})
             vals = [data.get(k) for k in sleutels]
             if any(v is None for v in vals):
@@ -254,9 +253,6 @@ def bereken(themas, maandagen, ruw, tiktok):
                 continue
             reeksen[b] = vals
         norm = {b: [min(MAX_FACTOR, (v + 1) / (gemiddelde(vals[:12]) + 1)) for v in vals] for b, vals in reeksen.items()}
-        is_trending = bool(t.get('tiktok')) and t['tiktok'].lower() in trending
-        if tt_actief and t.get('tiktok'):
-            norm['tt'] = [1.0] * (N_WEKEN - 4) + [1.5 if is_trending else 1.0] * 4
         if not reeksen:
             log(f'  Berekenen: geen bruikbare cijfers voor {t["naam"]}')
             continue
@@ -265,8 +261,6 @@ def bereken(themas, maandagen, ruw, tiktok):
         score = index[-1] / gemiddelde(index[:12]) - 1
         bron_score = {b: norm[b][-1] / gemiddelde(norm[b][:12]) - 1 for b in reeksen}
         bevestigd = [b for b, s in bron_score.items() if abs(score) > 0.1 and s * score > 0 and abs(s) > 0.15]
-        if is_trending and score > 0.1:
-            bevestigd.append('tt')
         pad = []
         if score > 0.1:
             for b, vals in reeksen.items():
@@ -275,8 +269,6 @@ def bereken(themas, maandagen, ruw, tiktok):
                     if basis > 0 and vals[j] > 1.25 * basis:
                         pad.append({'bron': b, 'week': maandagen[j].isocalendar()[1]})
                         break
-            if is_trending:
-                pad.append({'bron': 'tt', 'week': None})
         uit.append({
             'naam': t['naam'],
             'cluster': t['cluster'],
@@ -293,7 +285,6 @@ def bereken(themas, maandagen, ruw, tiktok):
 def main():
     alleen_rekenen = '--rekenen' in sys.argv
     themas = lees('trends-themas.json', [])
-    tiktok = lees('trends-tiktok.json', {}) or {}
     ruw = lees('trends-ruw.json', {}) or {}
     maandagen = laatste_weken()
     nu = dt.datetime.now(dt.timezone.utc)
@@ -304,13 +295,14 @@ def main():
         status['wp'] = haal_wikipedia(themas, maandagen, ruw)
         status['nw'] = haal_nieuws(themas, maandagen, ruw)
         status['gt'] = haal_trends(themas, maandagen, ruw)
+        status['yt'] = haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')
         # oude weken opruimen en verdwenen thema's weghalen
         grens = weeksleutel(maandagen[-1] - dt.timedelta(days=7 * BEWAAR_WEKEN))
         namen = {t['naam'] for t in themas}
         ruw = {n: {b: {k: v for k, v in w.items() if k >= grens} for b, w in bron.items()} for n, bron in ruw.items() if n in namen}
         schrijf('trends-ruw.json', ruw)
 
-    resultaat = bereken(themas, maandagen, ruw, tiktok)
+    resultaat = bereken(themas, maandagen, ruw)
     telling = {b: sum(1 for r in resultaat if b in r['bronnen']) for b in GEWICHT}
     log('Meegeteld per bron: ' + ', '.join(f'{b}={n}' for b, n in telling.items()))
     top = sorted(resultaat, key=lambda r: -r['score'])
@@ -321,7 +313,6 @@ def main():
         'bijgewerkt': nu.isoformat(timespec='minutes'),
         'weken': [weeklabel(m) for m in maandagen],
         'gewicht': GEWICHT,
-        'tiktok_maand': tiktok.get('maand', ''),
         'meegeteld': telling,
         'themas': resultaat,
     })

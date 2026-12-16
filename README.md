@@ -46,16 +46,15 @@ Losse pagina, **niet** gekoppeld aan de startpagina: `https://nmdashboard.oirik.
 
 | Bestand | Wat het is |
 |---|---|
-| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends (`trends`) en nieuws (`nieuws`), Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) en TikTok-hashtag |
-| `data/trends-tiktok.json` | **Zelf aanpassen, maandelijks**: maand + trending hashtags uit TikTok Creative Center (filter Nederland) |
+| `data/trends-themas.json` | **Zelf aanpassen**: thema's, cluster, zoekwoorden voor Google Trends en YouTube (`trends`) en nieuws (`nieuws`), en Wikipedia-artikelen (`wiki`, als `nl:Titel` of `en:Titel`) |
 | `data/trends.json` | Uitkomst voor de pagina (wordt automatisch geschreven) |
 | `data/trends-ruw.json` | Werkbestand met de weekcijfers per bron (niet op de pagina) |
 | `data/trends-log.txt` | Verslag van de laatste ronde: lees dit als er iets vreemd lijkt |
 | `data/trends-duiding.json` | Optioneel: maandelijkse duiding (`{"maand": "...", "alineas": [{"kop": "...", "tekst": "..."}]}`) |
 | `scripts/trends.py` | Haalt de cijfers op en berekent de index |
-| `.github/workflows/trends.yml` | Draait het script elke maandag 06:17, en zodra de themalijst, de TikTok-check of het script verandert |
+| `.github/workflows/trends.yml` | Draait het script elke maandag 06:17, en zodra de themalijst of het script verandert |
 
-- Bronnen en weging: Google Trends 35%, Wikipedia-paginaweergaven 25%, nieuws via Google Nieuws-RSS 25%, TikTok Creative Center 15% (alleen bij thema's met een hashtag, en pas als `trends-tiktok.json` een maand heeft).
+- Bronnen en weging: Google Trends 35%, Wikipedia-paginaweergaven 25%, nieuws via Google Nieuws-RSS 25%, YouTube-zoekopdrachten (Google Trends, YouTube, Nederland) 15%.
 - Een bron die voor een thema in meer dan 3 van de 12 basisweken 0 geeft, telt voor dat thema niet mee (staat in het log). Kies dan andere zoekwoorden of een ander artikel.
 - Met de hand draaien: Actions → Trendmonitor → Run workflow.
 

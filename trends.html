@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trendmonitor Mediawijsheid</title>
-<meta name="claude:search" content="Trendmonitor voor mediawijsheid-onderwerpen in de donkere stijl van het Netwerk Mediawijsheid-dashboard. Toont per thema of de aandacht stijgt of daalt ten opzichte van het eigen gemiddelde, gemeten via Google Trends, Wikipedia-paginaweergaven, nieuws-RSS en TikTok Creative Center. Opent met één samengestelde aandachtsindex per thema als gerangschikte balkenlijst, met per thema het verloop van de index, hoeveel bronnen de beweging bevestigen en een verspreidingspad.">
+<meta name="claude:search" content="Trendmonitor voor mediawijsheid-onderwerpen in de donkere stijl van het Netwerk Mediawijsheid-dashboard. Toont per thema of de aandacht stijgt of daalt ten opzichte van het eigen gemiddelde, gemeten via Google Trends, Wikipedia-paginaweergaven, nieuws-RSS en YouTube-zoekopdrachten. Opent met één samengestelde aandachtsindex per thema als gerangschikte balkenlijst, met per thema het verloop van de index, hoeveel bronnen de beweging bevestigen en een verspreidingspad.">
 <link rel="icon" href="assets/logo.svg">
 <style>
   :root { color-scheme: dark; --bg:#0e1116; --panel:#181c23; --panel2:#20252e; --line:#2b313c; --fg:#f3f5f8; --muted:#b3bcc9; --axis:#4a5361; --roze:#ec1162; --blauw:#5aa9ff; --meer:#5aa9ff; --minder:#ff4447; }
@@ -170,9 +170,9 @@
   <h2>Hoe de cijfers ontstaan</h2>
   <p class="noot">Verzamelen gebeurt automatisch en zonder Claude. Alleen de maandelijkse duiding kost Claude-gebruik.</p>
   <ol class="stappen">
-    <li><b>1 · Elke maandag ophalen</b>Een script op GitHub haalt per thema de cijfers van de laatste 13 weken op uit Google Trends, Wikipedia en Google Nieuws.</li>
+    <li><b>1 · Elke maandag ophalen</b>Een script op GitHub haalt per thema de cijfers van de laatste 13 weken op uit Google Trends, YouTube, Wikipedia en Google Nieuws.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
-    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna een gewogen gemiddelde: Google Trends 35%, Wikipedia 25%, nieuws 25%, TikTok 15%. De index van deze week tegenover die van de 12 weken ervoor is de score.</li>
+    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna een gewogen gemiddelde: Google Trends 35%, Wikipedia 25%, nieuws 25%, YouTube 15%. De index van deze week tegenover die van de 12 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Eens per maand leest Claude alleen de stijgers en dalers en schrijft een korte duiding.</li>
   </ol>
 </section>
@@ -192,9 +192,9 @@
     { k: 'nw', naam: 'Nieuws via RSS', kleur: '#a3e635', meet: 'Media-aandacht: hoeveel Nederlandstalige nieuwsberichten er per week over een thema verschijnen.',
       hoe: 'De RSS-zoekfeed van Google Nieuws (Nederland), die onder meer NOS, NU.nl, RTL Nieuws en regionale media bundelt. Het script telt alleen berichten; het leest of bewaart geen artikelen.',
       vaak: 'Elke maandag, automatisch · weegt 25% mee', let: 'Eén groot nieuwsfeit kan een week domineren; daarom altijd naast de andere bronnen lezen.', url: 'https://news.google.com/?hl=nl&gl=NL&ceid=NL:nl', link: 'Google Nieuws' },
-    { k: 'tt', naam: 'TikTok Creative Center', kleur: '#2ee6c8', meet: 'Jongerencultuur: nieuwe termen duiken hier vaak het eerst op.',
-      hoe: 'Openbare lijst met trending hashtags, filter op Nederland. Er is geen open koppeling, dus dit is een handmatige maandcheck.',
-      vaak: 'Maandelijks, handmatig · weegt 15% mee', let: 'Laat zien wát er speelt, niet hoeveel. Daarom weegt TikTok licht mee: een trending hashtag geeft het thema een duwtje omhoog.', url: 'https://ads.tiktok.com/business/creativecenter/', link: 'TikTok Creative Center' },
+    { k: 'yt', naam: 'YouTube-zoekopdrachten', kleur: '#2ee6c8', meet: 'Jongerencultuur: waar Nederlanders op YouTube naar zoeken. Nieuwe termen en rages duiken hier vaak vroeg op.',
+      hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met dezelfde zoekwoorden als bij Google Trends.',
+      vaak: 'Elke maandag, automatisch · weegt 15% mee', let: 'Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
   ];
   const bron = (k) => BRONNEN.find((b) => b.k === k);
   const $ = (id) => document.getElementById(id);
@@ -259,9 +259,9 @@
       ? `Geen duidelijke afwijking van normaal. Telt mee: ${mee.map((b) => esc(b.naam)).join(', ')}.`
       : `<b style="color:#fff">${bev.length} van ${mee.length} bronnen</b> bevestigen deze beweging` + (bev.length ? `: ${bev.map((b) => `<span style="color:${b.kleur}">${esc(b.naam)}</span>`).join(', ')}.` : '.');
     const pad = t.pad.map((s) => ({ ...s, b: bron(s.bron) })).filter((s) => s.b)
-      .sort((a, b) => (a.week == null ? -1 : a.week) - (b.week == null ? -1 : b.week));
+      .sort((a, b) => a.week - b.week);
     $('dPad').innerHTML = pad.length
-      ? pad.map((s) => `<li style="border-top-color:${s.b.kleur}"><small>${s.week == null ? 'Deze maand' : 'Week ' + s.week}</small><b>${esc(s.b.naam)}</b><small>${s.week == null ? 'hashtag trending' : 'voor het eerst boven normaal'}</small></li>`).join('')
+      ? pad.map((s) => `<li style="border-top-color:${s.b.kleur}"><small>Week ${s.week}</small><b>${esc(s.b.naam)}</b><small>voor het eerst boven normaal</small></li>`).join('')
       : '<li style="border-top-color:var(--axis)">Geen duidelijke stijging in deze periode.</li>';
   }
 
@@ -274,7 +274,7 @@
     $('tStijg').textContent = stijgers.length === 1 ? 'onderwerp trekt deze week duidelijk meer aandacht dan normaal' : 'onderwerpen trekken deze week duidelijk meer aandacht dan normaal';
     $('nThema').textContent = D.themas.length;
     const bij = new Date(D.bijgewerkt);
-    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + (D.tiktok_maand ? ' · TikTok-maandcheck: ' + D.tiktok_maand : ' · TikTok-maandcheck nog niet ingevuld, telt nog niet mee');
+    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
     $('index').innerHTML = D.themas.map(irij).join('');
     toon(0);
   }
