@@ -13,6 +13,7 @@ Haalt per thema aandachtscijfers op uit vier bronnen en telt ze op tot één aan
   - Podcasts (Podcast Index, Nederlandstalige afleveringen; sleutel als GitHub-secret)
   - Parlement (officiële bekendmakingen: volledige tekst Kamerstukken, Kamervragen, Handelingen)
   - Bluesky (Nederlandstalige berichten)
+  - Mastodon (openbare hashtags op mastodon.nl)
   - OpenAlex (wetenschappelijke publicaties)
 
 Elke bron wordt eerst gedeeld door zijn eigen gemiddelde van de 10 weken ervoor, zodat
@@ -46,10 +47,10 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek weegt 60%, professionals 40%. Binnen een groep weegt elke bron even zwaar.
-GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'gd', 'vm', 'pc', 'tk', 'bs', 'oa'))}
+GROEPEN = {'publiek': (0.60, ('gt', 'wp', 'yt')), 'professionals': (0.40, ('nw', 'gd', 'vm', 'pc', 'tk', 'bs', 'md', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
-OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'vm', 'pc', 'oa')
+OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'md', 'vm', 'pc', 'oa')
 GLAD = ()  # bronnen die per vier weken worden opgeteld (nu geen)  # bronnen met echte aantallen, vergelijkbaar tussen thema's
 N_WEKEN = 13
 BASIS = 10  # vergelijken met het gemiddelde van de 10 weken ervoor
@@ -626,6 +627,82 @@ def podcast_reeksen(themas, maandagen, ruw):
                 pc.setdefault(k, 0)
 
 
+# ---------------------------------------------------------------- Mastodon (hashtags op mastodon.nl)
+
+MASTODON = 'https://mastodon.nl'
+
+
+def hashtags_van(t):
+    """Hashtags per thema: eigen lijst 'hashtags', anders de losse woorden uit de zoektermen."""
+    if t.get('hashtags'):
+        return [h.lstrip('#').lower() for h in t['hashtags']][:5]
+    tags = []
+    for w in t.get('trends', []) + t.get('nieuws', []):
+        w = w.lower().replace('-', '').replace('.', '')
+        if ' ' in w or not w.isalnum() or len(w) < 4:
+            continue
+        if w not in tags:
+            tags.append(w)
+    return tags[:4]
+
+
+def haal_mastodon(themas, maandagen, ruw):
+    """Telt per thema per week de openbare Mastodon-berichten met een van de hashtags."""
+    van = dt.datetime.combine(maandagen[0], dt.time(), dt.timezone.utc)
+    ok = 0
+    for t in themas:
+        if tijd_op():
+            log('Mastodon: tijdslimiet bereikt, rest volgende ronde')
+            break
+        tags = hashtags_van(t)
+        if not tags:
+            continue
+        posts, volledig, oudste = {}, True, None
+        try:
+            for tag in tags:
+                url = f'{MASTODON}/api/v1/timelines/tag/{urllib.parse.quote(tag)}'
+                params = {'limit': 40}
+                for _ in range(15):  # hooguit 600 berichten per hashtag
+                    r = requests.get(url, params=params, headers={'User-Agent': UA}, timeout=30)
+                    if r.status_code == 429:
+                        time.sleep(60)
+                        continue
+                    r.raise_for_status()
+                    batch = r.json()
+                    if not batch:
+                        break
+                    klaar = False
+                    for p in batch:
+                        d = dt.datetime.fromisoformat(p['created_at'].replace('Z', '+00:00'))
+                        if d < van:
+                            klaar = True
+                            continue
+                        posts[p.get('uri') or p['id']] = d.date()
+                        oudste = min(oudste, d.date()) if oudste else d.date()
+                    if klaar:
+                        break
+                    params['max_id'] = batch[-1]['id']
+                    time.sleep(1)
+                else:
+                    volledig = False  # te veel berichten: oudere weken onbekend
+                time.sleep(1)
+            dagen = {}
+            for d in posts.values():
+                dagen[d] = dagen.get(d, 0) + 1
+            week = per_week(dagen, maandagen)
+            uit = {}
+            for m in maandagen:
+                k = weeksleutel(m)
+                if volledig or (oudste and m + dt.timedelta(days=6) >= oudste):
+                    uit[k] = week.get(k, 0)
+            ruw.setdefault(t['naam'], {})['md'] = uit
+            ok += 1
+        except Exception as e:  # noqa: BLE001
+            log(f'  Mastodon: fout bij {t["naam"]}: {str(e)[:120]}')
+    log(f'Mastodon: {ok} van {len(themas)} thema\'s opgehaald')
+    return ok
+
+
 # ---------------------------------------------------------------- Berekenen
 
 def gemiddelde(xs):
@@ -739,6 +816,7 @@ def main():
             ('nw', lambda: haal_nieuws(themas, maandagen, ruw)),
             ('gd', lambda: haal_gdelt(themas, maandagen, ruw)),
             ('bs', lambda: tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)),
+            ('md', lambda: haal_mastodon(themas, maandagen, ruw)),
             ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=3)),
         ]
         for sleutel, stap in stappen:
