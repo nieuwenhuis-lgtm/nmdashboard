@@ -12,7 +12,7 @@
     ph4: { url: 'assets/placeholder-4.jpg', type: 'dataurl' },
   };
   window.NM_EMBED = true; // op de eigen site: klik op een Instagram-tegel opent de officiële Instagram-weergave
-  window.NM_IMAGES = true; // op de eigen site: uitgelichte afbeeldingen van websites tonen
+  window.NM_IMAGES = false; // geen afbeeldingen van derden tonen (auteursrecht); alleen eigen beelden
   const VERVERS_MINUTEN = 15; // gegevens opnieuw ophalen terwijl de pagina open staat
   // Eén databestand per monitor (sleutel = waarde in het keuzemenu Onderwerp).
   // Het dashboard laadt alleen het bestand van de gekozen monitor; bij wisselen komt het volgende erbij.

@@ -31,6 +31,7 @@ Elke monitor heeft een eigen bestand in `data/` (zie de tabel hierboven). Het da
 - De `id`'s (w/a/i/f/l + nummer) zijn uniek over **alle** bestanden samen: kies een nieuw nummer dat hoger is dan het hoogste nummer met dat voorvoegsel in alle bestanden.
 - Geen dubbele links binnen een bestand. Laat de velden `verborgen` en `handmatig` met rust.
 - Opmaak: `json.dump(lijst, f, ensure_ascii=False, indent=0)`.
+- Het veld `afbeelding` blijft altijd leeg (`""`): het dashboard toont geen foto's van derden.
 - De dataset van het dashboard in Claude blijft één gezamenlijke lijst van alle monitors.
 
 ## Een rubriek toevoegen

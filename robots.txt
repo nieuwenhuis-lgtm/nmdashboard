@@ -1,0 +1,5 @@
+# Dit dashboard is niet bedoeld voor zoekmachines.
+# De pagina's zelf hebben een noindex-tag; de gegevens en afbeeldingen worden niet gecrawld.
+User-agent: *
+Disallow: /data/
+Disallow: /assets/
