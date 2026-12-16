@@ -321,7 +321,7 @@
   function tekenKwadrant() {
     const svg = $('kwSvg');
     const W = svg.clientWidth || 900, H = 560;
-    const ml = 64, mr = 24, mt = 34, mb = 44;
+    const ml = 78, mr = 24, mt = 34, mb = 44;
     const ymin = -0.6, ymax = 1.2;
     const x = (o) => ml + (o / 100) * (W - ml - mr);
     const y = (v) => mt + (1 - (Math.max(ymin, Math.min(ymax, v)) - ymin) / (ymax - ymin)) * (H - mt - mb);
@@ -357,6 +357,7 @@
       `<text class="kwh" x="${ml + 6}" y="${H - mb - 10}">Klein en dalend</text>` +
       `<text class="kwa" x="${ml}" y="${H - 14}">kleiner</text><text class="kwa" x="${W - mr}" y="${H - 14}" text-anchor="end">groter →</text>` +
       `<text class="kwa" x="${(ml + W - mr) / 2}" y="${H - 14}" text-anchor="middle">omvang</text>` +
+      `<text class="kwa" transform="translate(14 ${(mt + H - mb) / 2}) rotate(-90)" text-anchor="middle">verandering</text>` +
       `<text class="kwa" x="${ml - 8}" y="${y(1) + 4}" text-anchor="end">+100%</text><text class="kwa" x="${ml - 8}" y="${y0 + 4}" text-anchor="end">normaal</text><text class="kwa" x="${ml - 8}" y="${y(-0.5) + 4}" text-anchor="end">−50%</text>` +
       punten.map((p) => `<circle data-i="${p.t._i}" cx="${p.px}" cy="${p.py}" r="7" fill="${kl2(p.t.score)}" stroke="#0e1116" stroke-width="2"><title>${esc(p.t.naam)}: omvang ${p.t.omvang}, ${pct(p.t.score)}</title></circle>`).join('') +
       labels.map((l) => `<text class="kwt" data-i="${l.p.t._i}" x="${l.lx}" y="${l.ly}">${esc(l.p.t.naam)}</text>`).join('');
