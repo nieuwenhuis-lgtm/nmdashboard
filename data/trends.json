@@ -1,0 +1,969 @@
+{
+"bijgewerkt": "2026-12-16T14:09+00:00",
+"weken": [
+{
+"sleutel": "2026-W38",
+"week": 38,
+"label": "14–20 sep 2026"
+},
+{
+"sleutel": "2026-W39",
+"week": 39,
+"label": "21–27 sep 2026"
+},
+{
+"sleutel": "2026-W40",
+"week": 40,
+"label": "28 sep – 4 okt 2026"
+},
+{
+"sleutel": "2026-W41",
+"week": 41,
+"label": "5–11 okt 2026"
+},
+{
+"sleutel": "2026-W42",
+"week": 42,
+"label": "12–18 okt 2026"
+},
+{
+"sleutel": "2026-W43",
+"week": 43,
+"label": "19–25 okt 2026"
+},
+{
+"sleutel": "2026-W44",
+"week": 44,
+"label": "26 okt – 1 nov 2026"
+},
+{
+"sleutel": "2026-W45",
+"week": 45,
+"label": "2–8 nov 2026"
+},
+{
+"sleutel": "2026-W46",
+"week": 46,
+"label": "9–15 nov 2026"
+},
+{
+"sleutel": "2026-W47",
+"week": 47,
+"label": "16–22 nov 2026"
+},
+{
+"sleutel": "2026-W48",
+"week": 48,
+"label": "23–29 nov 2026"
+},
+{
+"sleutel": "2026-W49",
+"week": 49,
+"label": "30 nov – 6 dec 2026"
+},
+{
+"sleutel": "2026-W50",
+"week": 50,
+"label": "7–13 dec 2026"
+}
+],
+"gewicht": {
+"gt": 0.35,
+"wp": 0.25,
+"nw": 0.25,
+"tt": 0.15
+},
+"tiktok_maand": "",
+"meegeteld": {
+"gt": 21,
+"wp": 23,
+"nw": 19,
+"tt": 0
+},
+"themas": [
+{
+"naam": "Sextortion",
+"cluster": "Veiligheid",
+"zoekwoorden": [
+"sextortion",
+"afpersing met naaktfoto's"
+],
+"index": [
+0.483,
+0.513,
+0.414,
+0.729,
+0.628,
+0.459,
+0.456,
+0.703,
+0.669,
+0.875,
+0.798,
+5.273,
+1.692
+],
+"score": 0.692,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt"
+],
+"pad": [
+{
+"bron": "wp",
+"week": 46
+},
+{
+"bron": "nw",
+"week": 41
+}
+]
+},
+{
+"naam": "Phishing en oplichting",
+"cluster": "Veiligheid",
+"zoekwoorden": [
+"phishing",
+"vriend-in-noodfraude",
+"online oplichting"
+],
+"index": [
+1.567,
+0.792,
+0.985,
+0.814,
+1.576,
+1.525,
+0.95,
+1.065,
+0.661,
+0.879,
+0.571,
+0.616,
+0.728
+],
+"score": -0.272,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt",
+"wp"
+],
+"pad": []
+},
+{
+"naam": "Cyberpesten",
+"cluster": "Veiligheid",
+"zoekwoorden": [
+"cyberpesten",
+"online pesten"
+],
+"index": [
+0.428,
+0.755,
+0.239,
+0.761,
+0.477,
+0.346,
+0.566,
+0.607,
+0.79,
+0.801,
+0.633,
+5.596,
+5.871
+],
+"score": 4.871,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt",
+"wp",
+"nw"
+],
+"pad": [
+{
+"bron": "wp",
+"week": 45
+},
+{
+"bron": "nw",
+"week": 39
+}
+]
+},
+{
+"naam": "Privacy en datadelen",
+"cluster": "Veiligheid",
+"zoekwoorden": [
+"privacy app",
+"datalek",
+"persoonsgegevens kinderen"
+],
+"index": [
+3.322,
+0.691,
+0.438,
+0.548,
+0.478,
+0.415,
+0.375,
+0.307,
+0.295,
+0.453,
+0.378,
+4.3,
+5.944
+],
+"score": 4.944,
+"bronnen": [
+"gt",
+"wp"
+],
+"bevestigd": [
+"gt"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 49
+},
+{
+"bron": "wp",
+"week": 39
+}
+]
+},
+{
+"naam": "Online haat",
+"cluster": "Haat en polarisatie",
+"zoekwoorden": [
+"online haat",
+"haatreacties",
+"online discriminatie"
+],
+"index": [
+0.793,
+1.389,
+0.879,
+0.767,
+0.931,
+0.905,
+0.9,
+0.737,
+0.804,
+0.869,
+1.504,
+1.522,
+1.922
+],
+"score": 0.922,
+"bronnen": [
+"wp",
+"nw"
+],
+"bevestigd": [
+"wp",
+"nw"
+],
+"pad": [
+{
+"bron": "wp",
+"week": 48
+},
+{
+"bron": "nw",
+"week": 39
+}
+]
+},
+{
+"naam": "Manosphere",
+"cluster": "Haat en polarisatie",
+"zoekwoorden": [
+"manosphere",
+"andrew tate",
+"incel"
+],
+"index": [
+1.026,
+1.124,
+0.939,
+1.645,
+0.559,
+0.575,
+0.751,
+0.761,
+0.606,
+0.693,
+1.505,
+1.816,
+2.632
+],
+"score": 1.632,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt",
+"wp",
+"nw"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 39
+},
+{
+"bron": "wp",
+"week": 50
+},
+{
+"bron": "nw",
+"week": 41
+}
+]
+},
+{
+"naam": "Radicalisering online",
+"cluster": "Haat en polarisatie",
+"zoekwoorden": [
+"online radicalisering",
+"radicaliserende jongeren",
+"extremisme online"
+],
+"index": [
+0.99,
+0.827,
+0.62,
+0.673,
+0.406,
+0.548,
+0.52,
+0.798,
+0.378,
+0.534,
+0.616,
+5.089,
+8.758
+],
+"score": 7.758,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt"
+],
+"pad": [
+{
+"bron": "nw",
+"week": 39
+}
+]
+},
+{
+"naam": "Complotdenken",
+"cluster": "Haat en polarisatie",
+"zoekwoorden": [
+"complottheorie",
+"complotdenken"
+],
+"index": [
+0.698,
+0.629,
+0.993,
+0.691,
+0.48,
+0.761,
+0.406,
+0.515,
+0.463,
+0.703,
+0.503,
+5.156,
+4.745
+],
+"score": 3.745,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt",
+"nw"
+],
+"pad": [
+{
+"bron": "nw",
+"week": 40
+}
+]
+},
+{
+"naam": "Desinformatie",
+"cluster": "Informatie",
+"zoekwoorden": [
+"desinformatie",
+"nepnieuws"
+],
+"index": [
+1.907,
+0.782,
+0.66,
+0.589,
+0.611,
+0.492,
+1.577,
+0.604,
+0.639,
+0.574,
+0.504,
+3.06,
+3.488
+],
+"score": 2.488,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt",
+"nw"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 44
+},
+{
+"bron": "nw",
+"week": 39
+}
+]
+},
+{
+"naam": "Deepfakes",
+"cluster": "Informatie",
+"zoekwoorden": [
+"deepfake",
+"deepfakes"
+],
+"index": [
+1.771,
+3.411,
+0.641,
+0.624,
+0.607,
+0.463,
+1.083,
+0.554,
+0.786,
+0.589,
+0.555,
+0.914,
+0.972
+],
+"score": -0.028,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [],
+"pad": []
+},
+{
+"naam": "Factchecken",
+"cluster": "Informatie",
+"zoekwoorden": [
+"factcheck",
+"factchecker"
+],
+"index": [
+0.552,
+0.692,
+1.033,
+0.88,
+0.906,
+0.983,
+1.253,
+1.177,
+1.296,
+1.16,
+0.986,
+1.081,
+1.072
+],
+"score": 0.072,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [],
+"pad": []
+},
+{
+"naam": "Leeftijdsgrens sociale media",
+"cluster": "Welzijn en balans",
+"zoekwoorden": [
+"leeftijdsgrens sociale media",
+"socialemediaverbod",
+"minimumleeftijd sociale media"
+],
+"index": [
+4.754,
+0.559,
+0.816,
+0.521,
+0.559,
+0.816,
+0.41,
+0.633,
+0.633,
+0.41,
+0.963,
+0.926,
+1.911
+],
+"score": 0.911,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt",
+"wp"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 50
+},
+{
+"bron": "wp",
+"week": 40
+}
+]
+},
+{
+"naam": "Smartphoneverbod op school",
+"cluster": "Welzijn en balans",
+"zoekwoorden": [
+"mobielverbod",
+"telefoonverbod op school",
+"smartphoneverbod"
+],
+"index": [
+0.798,
+1.544,
+0.842,
+1.323,
+1.031,
+0.916,
+1.078,
+1.211,
+1.139,
+0.764,
+0.672,
+0.682,
+0.765
+],
+"score": -0.235,
+"bronnen": [
+"wp",
+"nw"
+],
+"bevestigd": [
+"wp",
+"nw"
+],
+"pad": []
+},
+{
+"naam": "Schermtijd",
+"cluster": "Welzijn en balans",
+"zoekwoorden": [
+"schermtijd",
+"schermgebruik kinderen"
+],
+"index": [
+0.938,
+0.832,
+0.861,
+1.039,
+0.928,
+0.962,
+1.117,
+1.138,
+1.181,
+0.84,
+1.039,
+1.126,
+1.255
+],
+"score": 0.255,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"wp",
+"nw"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 45
+},
+{
+"bron": "wp",
+"week": 46
+},
+{
+"bron": "nw",
+"week": 46
+}
+]
+},
+{
+"naam": "Doomscrolling",
+"cluster": "Welzijn en balans",
+"zoekwoorden": [
+"doomscrolling",
+"eindeloos scrollen"
+],
+"index": [
+0.705,
+0.9,
+0.629,
+0.467,
+0.5,
+0.548,
+0.492,
+0.69,
+0.75,
+0.664,
+0.573,
+5.082,
+17.201
+],
+"score": 16.201,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt"
+],
+"pad": [
+{
+"bron": "nw",
+"week": 39
+}
+]
+},
+{
+"naam": "Brainrot",
+"cluster": "Welzijn en balans",
+"zoekwoorden": [
+"brainrot",
+"brain rot"
+],
+"index": [
+0.673,
+1.022,
+1.192,
+1.076,
+1.028,
+1.433,
+1.333,
+1.029,
+0.828,
+0.551,
+0.675,
+1.16,
+0.932
+],
+"score": -0.068,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [],
+"pad": []
+},
+{
+"naam": "Gaming",
+"cluster": "Plezier en creativiteit",
+"zoekwoorden": [
+"gameverslaving",
+"roblox",
+"gamen kinderen"
+],
+"index": [
+0.86,
+1.032,
+1.027,
+0.928,
+0.884,
+0.905,
+0.933,
+1.065,
+1.125,
+1.114,
+0.898,
+1.229,
+0.868
+],
+"score": -0.132,
+"bronnen": [
+"gt",
+"wp"
+],
+"bevestigd": [
+"wp"
+],
+"pad": []
+},
+{
+"naam": "Lootboxen",
+"cluster": "Plezier en creativiteit",
+"zoekwoorden": [
+"lootbox",
+"lootboxen",
+"gokken in games"
+],
+"index": [
+0.363,
+0.423,
+0.405,
+0.794,
+0.444,
+0.658,
+0.529,
+0.507,
+0.884,
+0.957,
+0.582,
+5.455,
+2.102
+],
+"score": 1.102,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt"
+],
+"pad": [
+{
+"bron": "wp",
+"week": 44
+},
+{
+"bron": "nw",
+"week": 41
+}
+]
+},
+{
+"naam": "Influencers",
+"cluster": "Plezier en creativiteit",
+"zoekwoorden": [
+"influencer",
+"kidfluencer",
+"influencers"
+],
+"index": [
+1.08,
+1.054,
+0.817,
+0.901,
+0.735,
+0.938,
+0.86,
+0.877,
+1.113,
+2.04,
+0.818,
+0.765,
+0.808
+],
+"score": -0.192,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"gt"
+],
+"pad": []
+},
+{
+"naam": "Creatief met media",
+"cluster": "Plezier en creativiteit",
+"zoekwoorden": [
+"vloggen",
+"podcast maken",
+"contentcreator"
+],
+"index": [
+0.849,
+0.675,
+1.009,
+1.111,
+1.012,
+0.91,
+1.17,
+0.925,
+0.969,
+0.925,
+1.079,
+1.366,
+1.27
+],
+"score": 0.27,
+"bronnen": [
+"gt",
+"wp"
+],
+"bevestigd": [
+"gt"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 41
+}
+]
+},
+{
+"naam": "AI-chatbots",
+"cluster": "AI en technologie",
+"zoekwoorden": [
+"chatgpt",
+"ai-chatbot",
+"chatbot"
+],
+"index": [
+0.97,
+1.073,
+1.058,
+1.131,
+0.997,
+0.862,
+1.132,
+1.039,
+0.999,
+0.915,
+0.9,
+0.922,
+1.08
+],
+"score": 0.08,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [],
+"pad": []
+},
+{
+"naam": "AI-vriendjes",
+"cluster": "AI en technologie",
+"zoekwoorden": [
+"ai-vriend",
+"ai-vriendin",
+"ai-companion"
+],
+"index": [
+0.914,
+0.651,
+0.544,
+0.533,
+2.02,
+0.877,
+1.037,
+1.085,
+0.776,
+0.871,
+1.249,
+1.443,
+0.809
+],
+"score": -0.191,
+"bronnen": [
+"gt",
+"wp",
+"nw"
+],
+"bevestigd": [
+"nw"
+],
+"pad": []
+},
+{
+"naam": "AI op school",
+"cluster": "AI en technologie",
+"zoekwoorden": [
+"ai in het onderwijs",
+"chatgpt school",
+"ai op school"
+],
+"index": [
+1.634,
+0.473,
+0.44,
+1.984,
+0.373,
+0.408,
+0.435,
+0.452,
+1.95,
+0.416,
+0.365,
+3.069,
+4.47
+],
+"score": 3.47,
+"bronnen": [
+"gt",
+"wp"
+],
+"bevestigd": [
+"gt"
+],
+"pad": [
+{
+"bron": "gt",
+"week": 41
+}
+]
+}
+]
+}
