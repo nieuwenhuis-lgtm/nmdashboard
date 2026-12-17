@@ -65,7 +65,8 @@
   },
   {
    "naam": "ACM (Autoriteit Consument & Markt)",
-   "url": "https://www.acm.nl/nl/nieuws/rss"
+   "url": "https://www.acm.nl/nl/nieuws",
+   "pad": "/nl/publicaties/"
   },
   {
    "naam": "Kansspelautoriteit",
