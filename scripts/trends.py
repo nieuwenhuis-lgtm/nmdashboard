@@ -687,6 +687,10 @@ def haal_politie(themas, maandagen, ruw):
                     d = _datum(it.get('publicatieDatum') or it.get('publicatiedatum'))
                     if uid in gezien or not d:
                         continue
+                    # de zoekdienst van de politie vindt ook losse woorden ("school"): alleen tellen als de hele term erin staat
+                    tekst = schoon(' . '.join([str(it.get('titel', '')), str(it.get('introductie', '')), json.dumps(it.get('alineas') or [], ensure_ascii=False)]))
+                    if not bevat_term(tekst, [w]):
+                        continue
                     gezien.add(uid)
                     dagen[d] = dagen.get(d, 0) + 1
                 if (data.get('iterator') or {}).get('last', True):
