@@ -352,9 +352,10 @@ def haal_nieuws(themas, maandagen, ruw):
 
 # ---------------------------------------------------------------- Hulpfunctie: per week tellen met geheugen
 
-def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=1.0, versie=''):
+def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=1.0, versie='', budget_min=None):
     """Telt per thema per week met tel(woorden, maandag); bewaart eerdere weken, vernieuwt de laatste twee."""
     ok, verzoeken, fouten = 0, 0, 0
+    begin = time.monotonic()
     altijd = {weeksleutel(m) for m in maandagen[-2:]}
     for t in themas:
         woorden = woorden_van(t)
@@ -371,7 +372,7 @@ def tel_per_week(themas, maandagen, ruw, sleutel, naam, woorden_van, tel, pauze=
             k = weeksleutel(m)
             if k in bestaand and k not in altijd:
                 continue
-            if fouten >= 8 or tijd_op():
+            if fouten >= 8 or tijd_op() or (budget_min and time.monotonic() - begin > budget_min * 60):
                 gelukt = False
                 break
             for poging in range(3):
@@ -620,31 +621,22 @@ def _obv_term(w):
 
 
 def tel_gemeenteraden(woorden, ma):
-    """Aantal raadsstukken, vergaderingen en moties van gemeenten, provincies en waterschappen in een week met een zoekterm."""
+    """Aantal raadsstukken, vergaderingen en moties van gemeenten, provincies en waterschappen in een week
+    met een van de (hooguit twee) belangrijkste zoektermen. Per term een eigen vraag: OR wordt niet ondersteund."""
     zo = ma + dt.timedelta(days=6)
-    termen = [w for w in woorden if len(w) >= 3][:5]
-
-    def vraag(q):
-        for poging in range(4):
-            r = requests.get(OBV_URL, params={'query': q, 'dateFrom': ma.isoformat(), 'dateTo': zo.isoformat(), 'limit': 1},
+    totaal = 0
+    for w in [w for w in woorden if len(w) >= 3][:2]:
+        for poging in range(3):
+            r = requests.get(OBV_URL, params={'query': _obv_term(w), 'dateFrom': ma.isoformat(), 'dateTo': zo.isoformat(), 'limit': 1},
                              headers={'User-Agent': UA}, timeout=60)
             if r.status_code in (429, 503):
                 time.sleep(min(60, int(r.headers.get('Retry-After') or 10)) + 1)
                 continue
-            return r
-        return r
-
-    r = vraag(' OR '.join(_obv_term(w) for w in termen))
-    if r.status_code == 400:  # samengestelde vraag niet geaccepteerd: per term optellen
-        totaal = 0
-        for w in termen:
-            r1 = vraag(_obv_term(w))
-            r1.raise_for_status()
-            totaal += int(r1.json().get('totalCount') or 0)
-            time.sleep(1.1)
-        return totaal
-    r.raise_for_status()
-    return int(r.json().get('totalCount') or 0)
+            break
+        r.raise_for_status()
+        totaal += int(r.json().get('totalCount') or 0)
+        time.sleep(1.1)
+    return totaal
 
 
 # ---------------------------------------------------------------- Politie (nieuwsberichten politie.nl)
@@ -664,8 +656,9 @@ def haal_politie(themas, maandagen, ruw):
     van = maandagen[0].strftime('%Y%m%d')
     tot = (maandagen[-1] + dt.timedelta(days=6)).strftime('%Y%m%d')
     ok, verzoeken, fouten = 0, 0, 0
+    begin = time.monotonic()
     for t in themas:
-        if tijd_op() or fouten >= 6:
+        if tijd_op() or fouten >= 6 or time.monotonic() - begin > 6 * 60:
             log('Politie: gestopt (tijd of te veel fouten), rest volgende ronde')
             break
         termen = list(dict.fromkeys(w for w in t.get('nieuws', []) + t.get('trends', []) if len(w) >= 4))[:5]
@@ -1065,8 +1058,6 @@ def main():
         stappen = [
             ('wp', lambda: haal_wikipedia(themas, maandagen, ruw)),
             ('tk', lambda: tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)),
-            ('gr', lambda: tel_per_week(themas, maandagen, ruw, 'gr', 'Gemeenteraden (OpenBesluitvorming)', lambda t: t.get('nieuws', []), tel_gemeenteraden, pauze=1.2)),
-            ('po', lambda: haal_politie(themas, maandagen, ruw)),
             ('vm', lambda: haal_vakmedia(themas, ruw)),
             ('pc', lambda: haal_podcasts(themas, ruw)),
             ('gt', lambda: haal_trends(themas, maandagen, ruw)),
@@ -1077,6 +1068,8 @@ def main():
             ('nw', lambda: haal_nieuws(themas, maandagen, ruw)),
             ('bs', lambda: tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)),
             ('md', lambda: haal_mastodon(themas, maandagen, ruw)),
+            ('po', lambda: haal_politie(themas, maandagen, ruw)),
+            ('gr', lambda: tel_per_week(themas, maandagen, ruw, 'gr', 'Gemeenteraden (OpenBesluitvorming)', lambda t: t.get('nieuws', []), tel_gemeenteraden, pauze=0.5, versie=' | v2', budget_min=8)),
             ('oa', lambda: tel_per_week(themas, maandagen, ruw, 'oa', 'OpenAlex', lambda t: t.get('onderzoek', []), tel_openalex, pauze=3, versie=' | NL')),
             ('gd', lambda: haal_gdelt(themas, maandagen, ruw)),  # als laatste: GDELT weigert vaak en mag de rest niet ophouden
         ]
