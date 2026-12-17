@@ -108,7 +108,7 @@
   </style>
   <style>
     .index { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-    .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 14rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
+    .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 13rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
     .ir:hover, .ir.actief { background: var(--panel2); }
     .ir .nm { font-weight: 700; font-size: 17px; line-height: 1.25; position: relative; padding-left: 21px; }
     .ir .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
@@ -119,7 +119,7 @@
     .ir .bv { font-size: 13px; color: var(--muted); line-height: 1.3; }
     .ir .bv .stip { display: flex; gap: 4px; margin-bottom: 3px; }
     .ir .bv .stip i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
-    .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 14rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
+    .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 13rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
     .ikop span:nth-child(3) { text-align: right; }
     .ikop { align-items: end; }
     .ikop .schaal { position: relative; height: 18px; }
@@ -243,7 +243,7 @@
     <summary><h2>Hoe de cijfers ontstaan</h2></summary>
     <p class="noot" style="font-size:14px;margin:12px 0 0">De monitor wordt elke maandag ververst. Vakmedia en podcasts houden we dagelijks bij.</p>
   <ol class="stappen">
-    <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit zestien bronnen. De vakmedia, meld- en hulporganisaties, toezichthouders, De Kindertelefoon en podcasts worden elke dag verzameld.</li>
+    <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit vijftien bronnen. De vakmedia, meld- en hulporganisaties, toezichthouders en podcasts worden elke dag verzameld.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
     <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) en professionals (nieuws, GDELT, vakmedia, podcasts, parlement, Bluesky, Mastodon, OpenAlex) wegen elk 50%, zodat wat er onder het grote publiek leeft even zwaar telt als wat er onder professionals speelt. Binnen een groep weegt elke bron even zwaar. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Elke week leest Claude alleen de cijfers en schrijft een korte duiding van de week. Eens per maand volgt een duiding van de hele maand.</li>
@@ -272,14 +272,11 @@
     { k: 'yt', groep: 'publiek', naam: 'YouTube-zoekopdrachten', kleur: '#2ee6c8', meet: 'Jongerencultuur: waar Nederlanders op YouTube naar zoeken. Nieuwe termen en rages duiken hier vaak vroeg op.',
       hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met eigen zoektermen per thema.',
       vaak: 'Elke maandag, automatisch', let: 'Cijfers zijn relatief, geen aantallen. Voor de omvang vragen we elk thema op samen met dezelfde vaste ijkterm ("muziek"), zodat thema\'s onderling te vergelijken zijn: een ruwe volgorde. Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
-    { k: 'kt', groep: 'publiek', naam: 'De Kindertelefoon', kleur: '#a7f3d0', meet: 'Wat kinderen zelf aankaarten: de onderwerpen die De Kindertelefoon uit gesprekken met kinderen naar buiten brengt.',
-      hoe: 'Het script leest elke dag de nieuwspagina van De Kindertelefoon en telt nieuwe berichten waarin een zoekterm staat. Alleen het openbare nieuws, nooit het forum of gesprekken.',
-      vaak: 'Elke dag verzameld, per week geteld', let: 'Weinig berichten (een paar per maand), dus vaak nul; dan telt deze bron niet mee. Geen geschiedenis: we verzamelen sinds week 51. Een bericht telt in de week waarin het voor het eerst verschijnt.', url: 'https://www.kindertelefoon.nl/volwassenen/nieuws', link: 'kindertelefoon.nl' },
     { k: 'vm', groep: 'professionals', naam: 'Vakmedia via RSS', legenda: 'Vakmedia via RSS (onderwijs, jeugd, veiligheid, tech, privacy)', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
       hoe: 'RSS-feeds van onder meer Kennisnet, Mediawijzer.net, Bureau Jeugd & Media, Security.nl, Tweakers en Emerce. Het script telt berichten met een zoekterm.',
       vaak: 'Elke dag verzameld, per week geteld', let: 'Feeds hebben geen geschiedenis: we verzamelen sinds week 51. Na twee weken telt deze bron mee; de vergelijking groeit elke week, van 1 week terug tot het gewone gemiddelde van 10 weken.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met feeds' },
-    { k: 'mh', groep: 'professionals', naam: 'Meld- en hulporganisaties', legenda: 'Meld- en hulporganisaties (online veiligheid)', kleur: '#fca5a5', meet: 'Wat organisaties zien die meldingen en hulpvragen binnenkrijgen: waarschuwingen, nieuwe vormen van misbruik en wat kinderen aankaarten.',
-      hoe: 'Het nieuws van de Fraudehelpdesk, het NCSC (Nationaal Cyber Security Centrum) en Offlimits (met onder meer Helpwanted en het Meldpunt Kinderporno). Waar geen RSS-feed is, leest het script elke dag de nieuwspagina. Het telt berichten met een zoekterm.',
+    { k: 'mh', groep: 'professionals', naam: 'Meld- en hulporganisaties', legenda: 'Meld- en hulporganisaties (online veiligheid, hulp aan kinderen)', kleur: '#fca5a5', meet: 'Wat organisaties zien die meldingen en hulpvragen binnenkrijgen: waarschuwingen, nieuwe vormen van misbruik en wat kinderen aankaarten.',
+      hoe: 'Het nieuws van de Fraudehelpdesk, het NCSC (Nationaal Cyber Security Centrum), Offlimits (met onder meer Helpwanted en het Meldpunt Kinderporno) en De Kindertelefoon. Waar geen RSS-feed is, leest het script elke dag de nieuwspagina. Het telt berichten met een zoekterm.',
       vaak: 'Elke dag verzameld, per week geteld', let: 'Kleine aantallen, en geen geschiedenis: we verzamelen sinds week 51. Bij organisaties zonder feed telt een bericht in de week waarin het voor het eerst op de nieuwspagina verscheen.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met organisaties' },
     { k: 'tz', groep: 'professionals', naam: 'Toezichthouders', legenda: 'Toezichthouders (privacy, consument, kansspelen, media)', kleur: '#7c4a21', meet: 'Waar toezichthouders op letten: onderzoeken, waarschuwingen, boetes en nieuwe regels, bijvoorbeeld over privacy, misleidende apps, lootboxen of influencers.',
       hoe: 'Het nieuws van de Autoriteit Persoonsgegevens, de ACM (Autoriteit Consument & Markt), de Kansspelautoriteit en het Commissariaat voor de Media, via hun RSS-feeds. Het script telt berichten met een zoekterm.',
@@ -318,7 +315,7 @@
   const kaart = (b) => `<details class="bron" style="border-left-color:${b.kleur}"><summary>${esc(b.naam)}</summary><dl>
     <dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
     <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl></details>`;
-  const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en leest, en wat kinderen zelf aankaarten', '50%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '50%']];
+  const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en opzoekt', '50%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '50%']];
   $('bronnen').innerHTML = GROEP.map(([k, titel, uitleg, w]) => {
     const lijst = BRONNEN.filter((b) => b.groep === k);
     return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · ${lijst.length} bronnen, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;
@@ -337,7 +334,7 @@
     md: 'Hashtags op mastodon.nl',
     oa: 'OpenAlex: wetenschappelijke publicaties met een Nederlandse onderzoeksinstelling',
   };
-  const LIJST = { vm: 'vakmedia', mh: 'meldhulp', tz: 'toezicht', kt: 'kindertelefoon' };
+  const LIJST = { vm: 'vakmedia', mh: 'meldhulp', tz: 'toezicht' };
   function legenda(feeds) {
     $('bronbalk').innerHTML = BRONNEN.map((b) => {
       const namen = LIJST[b.k] && feeds ? (feeds[LIJST[b.k]] || []).map((f) => '· ' + f.naam).join('\n') : '';
@@ -361,7 +358,7 @@
   }
 
   let modus = 'omvang';
-  const EENHEID = { md: 'Mastodon-berichten', pc: 'podcastafleveringen', nw: 'nieuwsberichten', gd: 'nieuwsartikelen (GDELT)', wp: 'Wikipedia-weergaven', tk: 'parlementaire stukken', gr: 'raadsstukken', po: 'politieberichten', bs: 'Bluesky-berichten', vm: 'vakmediaberichten', mh: 'berichten van meld- en hulporganisaties', tz: 'berichten van toezichthouders', kt: 'berichten van De Kindertelefoon', oa: 'publicaties' };
+  const EENHEID = { md: 'Mastodon-berichten', pc: 'podcastafleveringen', nw: 'nieuwsberichten', gd: 'nieuwsartikelen (GDELT)', wp: 'Wikipedia-weergaven', tk: 'parlementaire stukken', gr: 'raadsstukken', po: 'politieberichten', bs: 'Bluesky-berichten', vm: 'vakmediaberichten', mh: 'berichten van meld- en hulporganisaties', tz: 'berichten van toezichthouders', oa: 'publicaties' };
   const getal = (v) => Math.round(v).toLocaleString('nl-NL');
   function hoofdaantal(t) {
     const abs = t.absoluut || {};
@@ -394,7 +391,7 @@
     $('lijstUitleg').textContent = kw
       ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Rond de stippellijn is een thema stabiel. Klik op een stip voor details.'
       : om
-      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen (nieuws, GDELT, Wikipedia, parlement, gemeenteraden, politie, Bluesky, Mastodon, vakmedia, meld- en hulporganisaties, toezichthouders, De Kindertelefoon, podcasts en wetenschap), plus Google Trends en YouTube. Klik op een thema voor de aantallen.'
+      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen (nieuws, GDELT, Wikipedia, parlement, gemeenteraden, politie, Bluesky, Mastodon, vakmedia, meld- en hulporganisaties, toezichthouders, podcasts en wetenschap), plus Google Trends en YouTube. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
     $('stipuitleg').style.display = kw ? 'none' : '';

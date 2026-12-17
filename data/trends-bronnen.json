@@ -1,5 +1,5 @@
 {
- "uitleg": "RSS-feeds van vakmedia en organisaties uit het werkveld. De trendmonitor leest ze dagelijks en telt per thema de berichten met een zoekterm. Feeds die niet werken staan in data/trends-log.txt. 'meldhulp' zijn meld- en hulporganisaties; zonder RSS lezen we de nieuwspagina (adres in 'url', 'pad' = deel van de adressen van losse berichten). 'toezicht' zijn toezichthouders. 'kindertelefoon' telt mee bij het publiek.",
+ "uitleg": "RSS-feeds van vakmedia en organisaties uit het werkveld. De trendmonitor leest ze dagelijks en telt per thema de berichten met een zoekterm. Feeds die niet werken staan in data/trends-log.txt. 'meldhulp' zijn meld- en hulporganisaties; zonder RSS lezen we de nieuwspagina (adres in 'url', 'pad' = deel van de adressen van losse berichten). 'toezicht' zijn toezichthouders.",
  "vakmedia": [
   {
    "naam": "Kennisnet",
@@ -51,6 +51,11 @@
    "naam": "Offlimits (o.a. Helpwanted, Meldpunt Kinderporno)",
    "url": "https://www.offlimits.nl/nieuws",
    "pad": "/nieuws/"
+  },
+  {
+   "naam": "De Kindertelefoon",
+   "url": "https://www.kindertelefoon.nl/volwassenen/nieuws",
+   "pad": "/nieuws/"
   }
  ],
  "toezicht": [
@@ -69,13 +74,6 @@
   {
    "naam": "Commissariaat voor de Media",
    "url": "https://www.cvdm.nl/feed/"
-  }
- ],
- "kindertelefoon": [
-  {
-   "naam": "De Kindertelefoon",
-   "url": "https://www.kindertelefoon.nl/volwassenen/nieuws",
-   "pad": "/nieuws/"
   }
  ]
 }
