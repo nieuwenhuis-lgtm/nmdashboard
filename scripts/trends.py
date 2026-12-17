@@ -47,10 +47,10 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek en professionals wegen elk 50%. Binnen een groep weegt elke bron even zwaar.
-GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'pc', 'tk', 'gr', 'po', 'bs', 'md', 'oa'))}
+GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'mh', 'pc', 'tk', 'gr', 'po', 'bs', 'md', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
-OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'gr', 'po', 'bs', 'md', 'vm', 'pc', 'oa')
+OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'gr', 'po', 'bs', 'md', 'vm', 'mh', 'pc', 'oa')
 # Google Trends geeft geen aantallen; voor de omvang meten we elk thema tegen dezelfde vaste ijkterm.
 ANKER = 'bibliotheek'
 ANKER_YT = 'muziek'  # op YouTube wordt anders gezocht: een eigen, grotere ijkterm
@@ -440,59 +440,87 @@ def bevat_term(tekst, termen):
     return any(re.search(r'(?<![\w])' + re.escape(w.lower()) + r'(?![\w])', tekst) for w in termen if len(w) >= 3)
 
 
-def haal_vakmedia(themas, ruw):
-    """Leest de vakmedia-feeds en telt per thema per week de berichten die een zoekterm bevatten."""
-    feeds = (lees('trends-bronnen.json', {}) or {}).get('vakmedia', [])
-    opslag = ruw.setdefault('_vakmedia', {'gezien': {}, 'start': None})
+def lees_pagina(url, pad):
+    """Voor organisaties zonder RSS: leest de nieuwspagina en geeft de links naar berichten (adres bevat `pad`)."""
+    r = requests.get(url, headers={'User-Agent': UA}, timeout=30)
+    r.raise_for_status()
+    items, gezien = [], set()
+    for href, tekst in re.findall(r'<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', r.text, flags=re.S | re.I):
+        tekst = re.sub(r'<[^>]+>', ' ', tekst)
+        tekst = re.sub(r'\s+', ' ', tekst).strip()
+        adres = urllib.parse.urljoin(url, href)
+        if pad not in adres or adres.rstrip('/') == url.rstrip('/') or len(tekst) < 15 or adres in gezien:
+            continue
+        gezien.add(adres)
+        items.append({'id': adres, 'tekst': schoon(tekst), 'datum': None})
+    return items
+
+
+def haal_vakmedia(themas, ruw, sleutel='vm', lijst='vakmedia', naam='Vakmedia'):
+    """Leest de feeds (of nieuwspagina's) en telt per thema per week de berichten die een zoekterm bevatten."""
+    feeds = (lees('trends-bronnen.json', {}) or {}).get(lijst, [])
+    opslag = ruw.setdefault('_' + lijst, {'gezien': {}, 'start': None})
     gezien = opslag['gezien']
+    paginas = opslag.setdefault('paginas', [])
+    vandaag = dt.date.today()
     nieuw, werkt = 0, 0
-    oudste = None
     for f in feeds:
         try:
-            items = lees_feed(f['url'])
+            if f.get('pad'):
+                items = lees_pagina(f['url'], f['pad'])
+                if f['url'] not in paginas:  # eerste keer: wat er al staat is oud, niet meetellen
+                    for it in items:
+                        gezien[it['id']] = vandaag.isoformat()
+                    paginas.append(f['url'])
+                    werkt += 1
+                    log(f'  {naam}: {f["naam"]} voor het eerst gelezen ({len(items)} berichten als bestaand gemarkeerd)')
+                    continue
+                for it in items:
+                    it['datum'] = vandaag  # geen datum op de pagina: dag van eerste verschijnen
+            else:
+                items = lees_feed(f['url'])
             werkt += 1
         except Exception as e:  # noqa: BLE001
-            log(f'  Vakmedia: feed werkt niet: {f["naam"]} ({str(e)[:80]})')
+            log(f'  {naam}: feed werkt niet: {f["naam"]} ({str(e)[:80]})')
             continue
         for it in items:
             if not it['datum'] or it['id'] in gezien:
                 continue
             gezien[it['id']] = it['datum'].isoformat()
-            oudste = min(oudste, it['datum']) if oudste else it['datum']
             k = weeksleutel(it['datum'])
             for t in themas:
                 termen = [w.lower() for w in t.get('nieuws', []) + t.get('trends', [])]
                 if bevat_term(it['tekst'], termen):
-                    vm = ruw.setdefault(t['naam'], {}).setdefault('vm', {})
-                    vm[k] = vm.get(k, 0) + 1
+                    tel = ruw.setdefault(t['naam'], {}).setdefault(sleutel, {})
+                    tel[k] = tel.get(k, 0) + 1
             nieuw += 1
         time.sleep(0.5)
     if opslag.get('start_versie') != 2:
         # meten vanaf de week waarin we begonnen te verzamelen (feeds hebben geen volledige geschiedenis)
-        opslag['start'] = weeksleutel(dt.date.today())
+        opslag['start'] = weeksleutel(vandaag)
         opslag['start_versie'] = 2
         for t in themas:
-            vm = ruw.get(t['naam'], {}).get('vm', {})
-            for k in [k for k in vm if k < opslag['start']]:
-                del vm[k]
+            tel = ruw.get(t['naam'], {}).get(sleutel, {})
+            for k in [k for k in tel if k < opslag['start']]:
+                del tel[k]
     # oude 'gezien'-regels opruimen (ouder dan een half jaar)
-    grens = (dt.date.today() - dt.timedelta(days=190)).isoformat()
+    grens = (vandaag - dt.timedelta(days=190)).isoformat()
     opslag['gezien'] = {k: v for k, v in gezien.items() if v >= grens}
-    log(f'Vakmedia: {werkt} van {len(feeds)} feeds gelezen, {nieuw} nieuwe berichten (meten sinds {opslag["start"]})')
+    log(f'{naam}: {werkt} van {len(feeds)} bronnen gelezen, {nieuw} nieuwe berichten (meten sinds {opslag["start"]})')
     return werkt
 
 
-def vakmedia_reeksen(themas, maandagen, ruw):
+def vakmedia_reeksen(themas, maandagen, ruw, sleutel='vm', lijst='vakmedia'):
     """Vult weken zonder treffers met 0, maar alleen vanaf het moment dat we verzamelen."""
-    start = (ruw.get('_vakmedia') or {}).get('start')
+    start = (ruw.get('_' + lijst) or {}).get('start')
     if not start:
         return
     for t in themas:
-        vm = ruw.setdefault(t['naam'], {}).setdefault('vm', {})
+        tel = ruw.setdefault(t['naam'], {}).setdefault(sleutel, {})
         for m in maandagen:
             k = weeksleutel(m)
             if k >= start:
-                vm.setdefault(k, 0)
+                tel.setdefault(k, 0)
 
 
 # ---------------------------------------------------------------- Bluesky
@@ -949,7 +977,7 @@ def bereken(themas, maandagen, ruw):
                     vals.append(sum(data[x] for x in alle[max(0, i - 3):i + 1]))
             else:
                 vals = [data.get(k) for k in sleutels]
-            if b in ('vm', 'pc') and any(v is not None for v in vals):
+            if b in ('vm', 'mh', 'pc') and any(v is not None for v in vals):
                 # verzamelde bronnen (sinds week 51): omvang al tonen op basis van de weken die er zijn
                 er = [v for v in vals if v is not None]
                 absoluut[b] = round(gemiddelde(er[-1 - BASIS:]), 1)
@@ -1005,7 +1033,7 @@ def bereken(themas, maandagen, ruw):
                         pad.append({'bron': b, 'week': maandagen[j].isocalendar()[1]})
                         break
         deze_week = weeksleutel(dt.date.today() - dt.timedelta(days=dt.date.today().weekday()))
-        lopend = {b: ruw.get(t['naam'], {}).get(b, {}).get(deze_week) for b in ('vm', 'pc')}
+        lopend = {b: ruw.get(t['naam'], {}).get(b, {}).get(deze_week) for b in ('vm', 'mh', 'pc')}
         lopend = {b: v for b, v in lopend.items() if v is not None}
         go = (ruw.get(t['naam'], {}).get('gt_omvang') or {}).get('waarde')
         if go is not None:
@@ -1047,6 +1075,7 @@ def main():
     if '--vakmedia' in sys.argv:  # dagelijkse ronde: alleen de vakmedia-feeds verzamelen
         log(f'Vakmedia-ronde {dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}')
         haal_vakmedia(themas, ruw)
+        haal_vakmedia(themas, ruw, sleutel='mh', lijst='meldhulp', naam='Meld- en hulporganisaties')
         try:
             haal_podcasts(themas, ruw)
         except Exception:  # noqa: BLE001
@@ -1063,6 +1092,7 @@ def main():
             ('wp', lambda: haal_wikipedia(themas, maandagen, ruw)),
             ('tk', lambda: tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)),
             ('vm', lambda: haal_vakmedia(themas, ruw)),
+            ('mh', lambda: haal_vakmedia(themas, ruw, sleutel='mh', lijst='meldhulp', naam='Meld- en hulporganisaties')),
             ('pc', lambda: haal_podcasts(themas, ruw)),
             ('gt', lambda: haal_trends(themas, maandagen, ruw)),
             ('gt_omvang', lambda: haal_trends_omvang(themas, ruw)),
@@ -1091,6 +1121,7 @@ def main():
         schrijf('trends-ruw.json', ruw)
 
     vakmedia_reeksen(themas, maandagen, ruw)
+    vakmedia_reeksen(themas, maandagen, ruw, sleutel='mh', lijst='meldhulp')
     podcast_reeksen(themas, maandagen, ruw)
     resultaat = bereken(themas, maandagen, ruw)
     telling = {b: sum(1 for r in resultaat if b in r['bronnen']) for b in GEWICHT}
