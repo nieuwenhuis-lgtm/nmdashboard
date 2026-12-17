@@ -105,7 +105,7 @@
   </style>
   <style>
     .index { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-    .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 9rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
+    .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 11rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
     .ir:hover, .ir.actief { background: var(--panel2); }
     .ir .nm { font-weight: 700; font-size: 17px; line-height: 1.25; position: relative; padding-left: 21px; }
     .ir .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
@@ -116,7 +116,7 @@
     .ir .bv { font-size: 13px; color: var(--muted); line-height: 1.3; }
     .ir .bv .stip { display: flex; gap: 4px; margin-bottom: 3px; }
     .ir .bv .stip i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
-    .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 9rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
+    .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 11rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
     .ikop span:nth-child(3) { text-align: right; }
     .ikop { align-items: end; }
     .ikop .schaal { position: relative; height: 18px; }
@@ -240,7 +240,7 @@
     <summary><h2>Hoe de cijfers ontstaan</h2></summary>
     <p class="noot" style="font-size:14px;margin:12px 0 0">De monitor wordt elke maandag ververst. Vakmedia en podcasts houden we dagelijks bij.</p>
   <ol class="stappen">
-    <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit elf bronnen. De vakmedia worden elke dag verzameld.</li>
+    <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit dertien bronnen. De vakmedia en podcasts worden elke dag verzameld.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
     <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) en professionals (nieuws, GDELT, vakmedia, podcasts, parlement, Bluesky, Mastodon, OpenAlex) wegen elk 50%, zodat wat er onder het grote publiek leeft even zwaar telt als wat er onder professionals speelt. Binnen een groep weegt elke bron even zwaar. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Elke week leest Claude alleen de cijfers en schrijft een korte duiding van de week. Eens per maand volgt een duiding van de hele maand.</li>
@@ -269,7 +269,7 @@
     { k: 'yt', groep: 'publiek', naam: 'YouTube-zoekopdrachten', kleur: '#2ee6c8', meet: 'Jongerencultuur: waar Nederlanders op YouTube naar zoeken. Nieuwe termen en rages duiken hier vaak vroeg op.',
       hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met eigen zoektermen per thema.',
       vaak: 'Elke maandag, automatisch', let: 'Cijfers zijn relatief, geen aantallen. Voor de omvang vragen we elk thema op samen met dezelfde vaste ijkterm ("muziek"), zodat thema\'s onderling te vergelijken zijn: een ruwe volgorde. Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
-    { k: 'vm', groep: 'professionals', naam: 'Vakmedia via RSS', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
+    { k: 'vm', groep: 'professionals', naam: 'Vakmedia via RSS', legenda: 'Vakmedia via RSS (onderwijs, jeugd, veiligheid, tech, privacy)', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
       hoe: 'RSS-feeds van onder meer Kennisnet, Mediawijzer.net, Bureau Jeugd & Media, Security.nl, de Fraudehelpdesk, Tweakers, Emerce en de Autoriteit Persoonsgegevens. Het script telt berichten met een zoekterm.',
       vaak: 'Elke dag verzameld, per week geteld', let: 'Feeds hebben geen geschiedenis: we verzamelen sinds week 51. Na twee weken telt deze bron mee; de vergelijking groeit elke week, van 1 week terug tot het gewone gemiddelde van 10 weken.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met feeds' },
     { k: 'pc', groep: 'professionals', naam: 'Podcasts', kleur: '#22c55e', meet: 'Het gesprek in podcasts: hoeveel Nederlandstalige podcastafleveringen per week een thema noemen.',
@@ -278,6 +278,12 @@
     { k: 'tk', groep: 'professionals', naam: 'Parlement', kleur: '#fb923c', meet: 'Politieke aandacht: wanneer een onderwerp de Tweede en Eerste Kamer bereikt, in Kamerstukken, Kamervragen en verslagen van debatten.',
       hoe: 'De open zoekdienst van officielebekendmakingen.nl: het aantal parlementaire publicaties per week waarin een zoekterm in de tekst voorkomt.',
       vaak: 'Elke maandag, automatisch', let: 'Politiek beweegt trager dan nieuws en zoekgedrag; deze bron laat vooral zien wanneer een onderwerp echt op de politieke agenda komt.', url: 'https://zoek.officielebekendmakingen.nl/', link: 'officielebekendmakingen.nl' },
+    { k: 'gr', groep: 'professionals', naam: 'Gemeenteraden', legenda: 'Gemeenteraden (ook provincies, waterschappen)', kleur: '#d6b370', meet: 'Lokale politiek: wanneer een onderwerp in gemeenteraden, Provinciale Staten of waterschappen op tafel komt, zoals een smartphoneverbod, schermtijd of online pesten.',
+      hoe: 'De open zoekdienst van OpenBesluitvorming.nl (opvolger van Open Raadsinformatie): het aantal raadsstukken, vergaderingen en moties per week waarin een zoekterm voorkomt.',
+      vaak: 'Elke maandag, automatisch', let: 'Niet elke gemeente is aangesloten. Een stuk telt in de week van de vergadering waarin het werd besproken.', url: 'https://openbesluitvorming.nl/', link: 'openbesluitvorming.nl' },
+    { k: 'po', groep: 'professionals', naam: 'Politie', kleur: '#2563eb', meet: 'Veiligheid en handhaving: waarschuwingen en nieuws van de politie, bijvoorbeeld over nieuwe vormen van oplichting, sextortion of online misbruik.',
+      hoe: 'De open data van politie.nl: het aantal nieuwsberichten van de politie per week waarin een zoekterm voorkomt.',
+      vaak: 'Elke maandag, automatisch', let: 'Kleine aantallen; vooral sterk bij de veiligheidsthema\'s. Bij andere thema\'s telt deze bron vaak niet mee.', url: 'https://www.politie.nl/algemeen/open-data.html', link: 'politie.nl open data' },
     { k: 'bs', groep: 'professionals', naam: 'Bluesky', legenda: 'Bluesky (journalisten, onderzoekers)', kleur: '#60d0ff', meet: 'Het online gesprek: Nederlandstalige berichten van onder meer journalisten, onderzoekers en professionals.',
       hoe: 'De openbare zoekfunctie van Bluesky, gefilterd op Nederlandstalige berichten, per week geteld.',
       vaak: 'Elke maandag, automatisch', let: 'Per zoekvraag komen maximaal 100 berichten terug, dus bij grote onderwerpen is de telling afgetopt.', url: 'https://bsky.app/search', link: 'bsky.app' },
@@ -320,7 +326,7 @@
   }
 
   let modus = 'omvang';
-  const EENHEID = { md: 'Mastodon-berichten', pc: 'podcastafleveringen', nw: 'nieuwsberichten', gd: 'nieuwsartikelen (GDELT)', wp: 'Wikipedia-weergaven', tk: 'parlementaire stukken', bs: 'Bluesky-berichten', vm: 'vakmediaberichten', oa: 'publicaties' };
+  const EENHEID = { md: 'Mastodon-berichten', pc: 'podcastafleveringen', nw: 'nieuwsberichten', gd: 'nieuwsartikelen (GDELT)', wp: 'Wikipedia-weergaven', tk: 'parlementaire stukken', gr: 'raadsstukken', po: 'politieberichten', bs: 'Bluesky-berichten', vm: 'vakmediaberichten', oa: 'publicaties' };
   const getal = (v) => Math.round(v).toLocaleString('nl-NL');
   function hoofdaantal(t) {
     const abs = t.absoluut || {};
@@ -353,7 +359,7 @@
     $('lijstUitleg').textContent = kw
       ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Rond de stippellijn is een thema stabiel. Klik op een stip voor details.'
       : om
-      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen (nieuws, GDELT, Wikipedia, parlement, Bluesky, Mastodon, vakmedia, podcasts en wetenschap), plus Google Trends en YouTube. Klik op een thema voor de aantallen.'
+      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen (nieuws, GDELT, Wikipedia, parlement, gemeenteraden, politie, Bluesky, Mastodon, vakmedia, podcasts en wetenschap), plus Google Trends en YouTube. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
     $('stipuitleg').style.display = kw ? 'none' : '';

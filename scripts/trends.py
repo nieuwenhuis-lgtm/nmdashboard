@@ -47,10 +47,10 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek en professionals wegen elk 50%. Binnen een groep weegt elke bron even zwaar.
-GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'pc', 'tk', 'bs', 'md', 'oa'))}
+GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'pc', 'tk', 'gr', 'po', 'bs', 'md', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
-OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'md', 'vm', 'pc', 'oa')
+OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'gr', 'po', 'bs', 'md', 'vm', 'pc', 'oa')
 # Google Trends geeft geen aantallen; voor de omvang meten we elk thema tegen dezelfde vaste ijkterm.
 ANKER = 'bibliotheek'
 ANKER_YT = 'muziek'  # op YouTube wordt anders gezocht: een eigen, grotere ijkterm
@@ -609,6 +609,107 @@ def tel_overheid(woorden, ma):
     raise ValueError('geen aantal in antwoord')
 
 
+# ---------------------------------------------------------------- Gemeenteraden (OpenBesluitvorming)
+
+OBV_URL = 'https://openbesluitvorming.nl/api/search'
+
+
+def _obv_term(w):
+    w = w.replace('"', '').strip()
+    return f'"{w}"' if ' ' in w else w
+
+
+def tel_gemeenteraden(woorden, ma):
+    """Aantal raadsstukken, vergaderingen en moties van gemeenten, provincies en waterschappen in een week met een zoekterm."""
+    zo = ma + dt.timedelta(days=6)
+    termen = [w for w in woorden if len(w) >= 3][:5]
+
+    def vraag(q):
+        for poging in range(4):
+            r = requests.get(OBV_URL, params={'query': q, 'dateFrom': ma.isoformat(), 'dateTo': zo.isoformat(), 'limit': 1},
+                             headers={'User-Agent': UA}, timeout=60)
+            if r.status_code in (429, 503):
+                time.sleep(min(60, int(r.headers.get('Retry-After') or 10)) + 1)
+                continue
+            return r
+        return r
+
+    r = vraag(' OR '.join(_obv_term(w) for w in termen))
+    if r.status_code == 400:  # samengestelde vraag niet geaccepteerd: per term optellen
+        totaal = 0
+        for w in termen:
+            r1 = vraag(_obv_term(w))
+            r1.raise_for_status()
+            totaal += int(r1.json().get('totalCount') or 0)
+            time.sleep(1.1)
+        return totaal
+    r.raise_for_status()
+    return int(r.json().get('totalCount') or 0)
+
+
+# ---------------------------------------------------------------- Politie (nieuwsberichten politie.nl)
+
+def _datum(tekst):
+    tekst = str(tekst or '')
+    for fmt, n in (('%Y-%m-%d', 10), ('%d-%m-%Y', 10), ('%Y%m%d', 8)):
+        try:
+            return dt.datetime.strptime(tekst[:n], fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def haal_politie(themas, maandagen, ruw):
+    """Nieuwsberichten van de politie per week waarin een zoekterm voorkomt (open data van politie.nl)."""
+    van = maandagen[0].strftime('%Y%m%d')
+    tot = (maandagen[-1] + dt.timedelta(days=6)).strftime('%Y%m%d')
+    ok, verzoeken, fouten = 0, 0, 0
+    for t in themas:
+        if tijd_op() or fouten >= 6:
+            log('Politie: gestopt (tijd of te veel fouten), rest volgende ronde')
+            break
+        termen = list(dict.fromkeys(w for w in t.get('nieuws', []) + t.get('trends', []) if len(w) >= 4))[:5]
+        if not termen:
+            continue
+        gezien, dagen, gelukt = set(), {}, True
+        for w in termen:
+            offset = 0
+            while offset < 500:
+                try:
+                    r = requests.get('https://api.politie.nl/v4/nieuws',
+                                     params={'query': w[:100], 'fromdate': van, 'todate': tot, 'maxnumberofitems': 25, 'offset': offset},
+                                     headers={'User-Agent': UA, 'Accept': 'application/json'}, timeout=60)
+                    verzoeken += 1
+                    if r.status_code == 204:
+                        break
+                    r.raise_for_status()
+                    data = r.json()
+                except Exception as e:  # noqa: BLE001
+                    fouten += 1
+                    gelukt = False
+                    log(f'  Politie: fout bij {t["naam"]} ({w}): {str(e)[:120]}')
+                    break
+                for it in data.get('nieuwsberichten') or []:
+                    uid = it.get('uid') or it.get('url') or it.get('titel')
+                    d = _datum(it.get('publicatieDatum') or it.get('publicatiedatum'))
+                    if uid in gezien or not d:
+                        continue
+                    gezien.add(uid)
+                    dagen[d] = dagen.get(d, 0) + 1
+                if (data.get('iterator') or {}).get('last', True):
+                    break
+                offset += 25
+                time.sleep(0.5)
+            time.sleep(0.5)
+        if gelukt:
+            week = per_week(dagen, maandagen)
+            ruw.setdefault(t['naam'], {})['po'] = {weeksleutel(m): week.get(weeksleutel(m), 0) for m in maandagen}
+            ok += 1
+            fouten = 0
+    log(f'Politie: {ok} van {len(themas)} thema\'s opgehaald ({verzoeken} verzoeken)')
+    return ok
+
+
 # ---------------------------------------------------------------- GDELT (Nederlandstalig nieuws, Engelse zoektermen)
 
 def haal_gdelt(themas, maandagen, ruw):
@@ -964,6 +1065,8 @@ def main():
         stappen = [
             ('wp', lambda: haal_wikipedia(themas, maandagen, ruw)),
             ('tk', lambda: tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)),
+            ('gr', lambda: tel_per_week(themas, maandagen, ruw, 'gr', 'Gemeenteraden (OpenBesluitvorming)', lambda t: t.get('nieuws', []), tel_gemeenteraden, pauze=1.2)),
+            ('po', lambda: haal_politie(themas, maandagen, ruw)),
             ('vm', lambda: haal_vakmedia(themas, ruw)),
             ('pc', lambda: haal_podcasts(themas, ruw)),
             ('gt', lambda: haal_trends(themas, maandagen, ruw)),
