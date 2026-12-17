@@ -417,8 +417,24 @@ def lees_feed(url):
                 d = dt.date.fromisoformat(datum[:10])
             except ValueError:
                 d = None
-        items.append({'id': link or titel, 'tekst': (titel + ' ' + tekst).lower(), 'datum': d})
+        items.append({'id': link or titel, 'tekst': schoon(titel + ' . ' + tekst), 'datum': d})
     return items
+
+
+_URL = re.compile(r'https?://\S+|www\.\S+|\S+\.(?:com|nl|be|fm|io)/\S*')
+_VOETTEKST = re.compile(r'[^.!?\n]*(?:privacy|cookie)[^.!?\n]*(?:policy|information|informatie|beleid|verklaring|statement|for more)[^.!?\n]*[.!?]?', re.I)
+
+
+def schoon(tekst):
+    """Haalt links en standaard-voetteksten (zoals 'See acast.com/privacy for more information') uit een tekst."""
+    tekst = re.sub(r'<[^>]+>', ' ', str(tekst))
+    tekst = _VOETTEKST.sub(' ', tekst)
+    return _URL.sub(' ', tekst).lower()
+
+
+def bevat_term(tekst, termen):
+    """True als een van de termen als los woord (of woordgroep) in de tekst staat."""
+    return any(re.search(r'(?<![\w])' + re.escape(w.lower()) + r'(?![\w])', tekst) for w in termen if len(w) >= 3)
 
 
 def haal_vakmedia(themas, ruw):
@@ -443,7 +459,7 @@ def haal_vakmedia(themas, ruw):
             k = weeksleutel(it['datum'])
             for t in themas:
                 termen = [w.lower() for w in t.get('nieuws', []) + t.get('trends', [])]
-                if any(w in it['tekst'] for w in termen):
+                if bevat_term(it['tekst'], termen):
                     vm = ruw.setdefault(t['naam'], {}).setdefault('vm', {})
                     vm[k] = vm.get(k, 0) + 1
             nieuw += 1
@@ -679,6 +695,11 @@ def haal_podcasts(themas, ruw):
         time.sleep(1)
     log(f'Podcasts: {len(ids)} Nederlandstalige podcasts met nieuwe afleveringen')
     opslag = ruw.setdefault('_podcasts', {'gezien': {}, 'start': None})
+    if opslag.get('versie') != 2:  # oude tellingen telden 'privacy' in standaard-voetteksten mee: opnieuw tellen
+        opslag['gezien'] = {}
+        opslag['versie'] = 2
+        for t in themas:
+            ruw.get(t['naam'], {}).pop('pc', None)
     if not opslag.get('start'):
         opslag['start'] = weeksleutel(dt.date.today())
     gezien = opslag['gezien']
@@ -697,13 +718,13 @@ def haal_podcasts(themas, ruw):
         d = dt.datetime.fromtimestamp(int(stamp), dt.timezone.utc).date()
         gezien[ident] = d.isoformat()
         nieuw += 1
-        tekst = (str(it.get('title', '')) + ' ' + str(it.get('description', ''))).lower()
+        tekst = schoon(str(it.get('title', '')) + ' . ' + str(it.get('description', '')))
         k = weeksleutel(d)
         if k < opslag['start']:
             continue
         for t in themas:
             termen = [w.lower() for w in t.get('nieuws', []) + t.get('trends', [])]
-            if any(w in tekst for w in termen):
+            if bevat_term(tekst, termen):
                 pc = ruw.setdefault(t['naam'], {}).setdefault('pc', {})
                 pc[k] = pc.get(k, 0) + 1
     grens = (dt.date.today() - dt.timedelta(days=190)).isoformat()
