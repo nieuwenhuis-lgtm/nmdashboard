@@ -134,7 +134,7 @@
     <p class="noot" id="veranderUitleg" style="display:none;font-size:14px;margin:-8px 0 14px;padding:0 10px">Geteld zijn thema's met een score van meer dan +25%: een kwart meer aandacht dan het gemiddelde van de tien weken ervoor. Kleinere schommelingen zijn gewoon.</p>
     <div class="bronbalk" id="bronbalk" aria-label="Legenda bronnen"></div>
     <p class="stipuitleg" id="stipuitleg"></p>
-    <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span></div>
+    <div class="ikop" aria-hidden="true" id="ikop"><span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Verandering waargenomen in</span></div>
     <ul class="index" id="index"></ul>
     <div id="kwadrant" style="display:none"><svg id="kwSvg" role="img" aria-label="Kwadrant: omvang tegen verandering per thema"></svg></div>
   </div>
@@ -358,7 +358,7 @@
     $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
     $('stipuitleg').style.display = kw ? 'none' : '';
     $('stipuitleg').innerHTML = om
-      ? '<span><i style="background:#c6cdd8"></i>gemeten in deze bron</span><span><i style="background:#3a414d;transform:scale(.55)"></i>niet gemeten</span>'
+      ? '<span><i style="background:#c6cdd8"></i>gevonden in deze bron</span><span><i style="background:#3a414d;transform:scale(.55)"></i>(bijna) niets gevonden of niet te meten</span>'
       : '<span><i style="background:#c6cdd8"></i>bevestigt de beweging</span><span><i style="box-shadow:inset 0 0 0 2px #c6cdd8"></i>telt mee, geen duidelijke beweging</span><span><i style="background:#3a414d;transform:scale(.55)"></i>telt (nog) niet mee</span>';
     $('veranderUitleg').style.display = modus === 'verandering' ? '' : 'none';
     ['bronbalk', 'ikop', 'index'].forEach((id) => { $(id).style.display = kw ? 'none' : ''; });
@@ -366,8 +366,8 @@
     document.querySelectorAll('.schakel button').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.modus === modus)));
     if (kw) { tekenKwadrant(); return; }
     $('ikop').innerHTML = om
-      ? '<span>Thema</span><span class="schaal"><em style="left:0">kleinste</em><em style="right:0">grootste</em></span><span>Omvang</span><span>Gemeten in</span>'
-      : '<span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Bevestigd door</span>';
+      ? '<span>Thema</span><span class="schaal"><em style="left:0">kleinste</em><em style="right:0">grootste</em></span><span>Omvang</span><span>Gevonden in</span>'
+      : '<span>Thema</span><span class="schaal"><em style="left:0">−50%</em><em style="left:33.3%;transform:translateX(-50%)">normaal</em><em style="right:0">+100%</em></span><span>Score</span><span>Verandering waargenomen in</span>';
     const rij = [...D.themas].sort(om ? (a, b) => (b.omvang ?? -1) - (a.omvang ?? -1) : (a, b) => b.score - a.score);
     $('index').innerHTML = rij.map(irij).join('');
   }
