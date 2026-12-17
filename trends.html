@@ -210,6 +210,7 @@
     .bronnen { display: grid; gap: 22px; }
     .groep h3 { font-size: 19px; margin: 0; }
     .groep h3 span { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+    .groep h3 span b { font-weight: 400; }
     .groep p { font-size: 15px; color: var(--muted); margin: 2px 0 10px; }
     .bronlijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 10px; align-items: start; }
     .bron { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid; border-radius: 10px; }
@@ -318,7 +319,7 @@
   const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en opzoekt', '50%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '50%']];
   $('bronnen').innerHTML = GROEP.map(([k, titel, uitleg, w]) => {
     const lijst = BRONNEN.filter((b) => b.groep === k);
-    return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · ${lijst.length} categorieën, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;
+    return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · <b class="nbron" data-groep="${k}">${lijst.length}</b> bronnen in ${lijst.length} categorieën, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;
   }).join('');
   const TIP = {
     gt: 'Google-zoekopdrachten in Nederland (Google Trends)',
@@ -336,6 +337,9 @@
   };
   const LIJST = { vm: 'vakmedia', mh: 'meldhulp', tz: 'toezicht' };
   function legenda(feeds) {
+    if (feeds) document.querySelectorAll('.nbron').forEach((el) => {
+      el.textContent = BRONNEN.filter((b) => b.groep === el.dataset.groep).reduce((n, b) => n + (LIJST[b.k] ? (feeds[LIJST[b.k]] || []).length || 1 : 1), 0);
+    });
     $('bronbalk').innerHTML = BRONNEN.map((b) => {
       const namen = LIJST[b.k] && feeds ? (feeds[LIJST[b.k]] || []).map((f) => '· ' + f.naam).join('\n') : '';
       const tip = namen || TIP[b.k] || '';
