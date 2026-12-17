@@ -1,4 +1,4 @@
-Trendmonitor-ronde 2026-12-17T08:21+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
+Trendmonitor-ronde 2026-12-17T09:16+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
   Wikipedia: geen Nederlandse versie van en:Revenge_porn
   Wikipedia: geen Nederlandse versie van en:Pig_butchering_scam
   Wikipedia: geen Nederlandse versie van en:Online_hate_speech
@@ -24,47 +24,45 @@ Trendmonitor-ronde 2026-12-17T08:21+00:00 · weken 2026-W38 t/m 2026-W50 · 23 t
   Wikipedia: geen Nederlandse versie van en:Artificial_intelligence_content_detection
   Wikipedia: geen Nederlandstalig artikel voor AI op school
 Wikipedia (alleen Nederlandstalig): 20 van 23 thema's opgehaald
-  (na wp: 0.6 min)
+  (na wp: 0.5 min)
 Parlement (officiële bekendmakingen): 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na tk: 1.2 min)
-Vakmedia: 11 van 11 feeds gelezen, 47 nieuwe berichten (meten sinds 2026-W51)
-  (na vm: 1.4 min)
-Podcasts: 766 Nederlandstalige podcasts met nieuwe afleveringen
-Podcasts: 1377 recente afleveringen, waarvan 1377 Nederlandstalig, 2 nieuw (meten sinds 2026-W51)
-  (na pc: 2.2 min)
-  Google Trends: fout bij Brainrot (poging 1): The request failed: Google returned a response with code 429
+  (na tk: 1.0 min)
+Vakmedia: 11 van 11 feeds gelezen, 50 nieuwe berichten (meten sinds 2026-W51)
+  (na vm: 1.3 min)
+Podcasts: 778 Nederlandstalige podcasts met nieuwe afleveringen
+Podcasts: 1370 recente afleveringen, waarvan 1370 Nederlandstalig, 17 nieuw (meten sinds 2026-W51)
+  (na pc: 3.0 min)
 Google Trends: 23 van 23 thema's opgehaald
-  (na gt: 6.6 min)
+  (na gt: 6.2 min)
 Google Trends omvang (ijkterm "bibliotheek"): 23 van 23 thema's
-  (na gt_omvang: 6.6 min)
+  (na gt_omvang: 6.2 min)
 YouTube-zoekopdrachten: 23 van 23 thema's opgehaald
-  (na yt: 9.8 min)
+  (na yt: 9.3 min)
 YouTube omvang (ijkterm "muziek"): 23 van 23 thema's
-  (na yt_omvang: 13.1 min)
-  Opkomende zoektermen: fout bij Radicalisering online: The request failed: Google returned a response with code 429
+  (na yt_omvang: 9.3 min)
+  Opkomende zoektermen: fout bij Desinformatie: The request failed: Google returned a response with code 429
 Opkomende zoektermen: 22 van 23 thema's opgehaald
-  (na opkomend: 17.4 min)
+  (na opkomend: 13.4 min)
 Nieuws via RSS: 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na nw: 19.7 min)
+  (na nw: 16.2 min)
 Bluesky: 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na bs: 21.2 min)
+  (na bs: 17.7 min)
 Mastodon: 23 van 23 thema's opgehaald
-  (na md: 28.3 min)
+  (na md: 24.0 min)
 Politie: 23 van 23 thema's opgehaald (115 verzoeken)
-  (na po: 30.1 min)
-Gemeenteraden (OpenBesluitvorming): 8 van 23 thema's bijgewerkt (110 zoekvragen)
-  (na gr: 38.2 min)
-  OpenAlex: fout bij Sextortion 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Asextortio
-  OpenAlex: fout bij Phishing en oplichting 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aphishing%
-  OpenAlex: fout bij Phishing en oplichting 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Aonline+fr
-  OpenAlex: fout bij Cyberpesten 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Acyberbull
-  OpenAlex: fout bij Cyberpesten 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Acyberbull
-  OpenAlex: fout bij Privacy en datadelen 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Achildren+
-OpenAlex: 0 van 23 thema's bijgewerkt (1 zoekvragen)
-  (na oa: 45.2 min)
+  (na po: 25.8 min)
+Gemeenteraden (OpenBesluitvorming): 17 van 23 thema's bijgewerkt (128 zoekvragen)
+  (na gr: 33.8 min)
+  OpenAlex: fout bij Smartphoneverbod op school 2026-W49: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Asmartphon
+  OpenAlex: fout bij Smartphoneverbod op school 2026-W50: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Asmartphon
+  OpenAlex: fout bij Schermtijd 2026-W38: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Ascreen+ti
+  OpenAlex: fout bij Schermtijd 2026-W39: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Ascreen+ti
+  OpenAlex: fout bij Schermtijd 2026-W40: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Ascreen+ti
+OpenAlex: 12 van 23 thema's bijgewerkt (65 zoekvragen)
+  (na oa: 45.9 min)
 GDELT: gestopt (tijd of GDELT weigert verzoeken), rest volgende ronde
 GDELT: 0 van 23 thema's opgehaald
-  (na gd: 45.2 min)
+  (na gd: 45.9 min)
   Berekenen: Sextortion · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · tk te dun (5 van 10 weken nul), telt niet mee
@@ -72,6 +70,7 @@ GDELT: 0 van 23 thema's opgehaald
   Berekenen: Sextortion · bs te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · oa te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Phishing en oplichting · gd te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Phishing en oplichting · po te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Phishing en oplichting · oa te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · gt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · yt te dun (10 van 10 weken nul), telt niet mee
@@ -81,7 +80,7 @@ GDELT: 0 van 23 thema's opgehaald
   Berekenen: Privacy en datadelen · po te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Privacy en datadelen · oa te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Online haat · gt te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Online haat · po te dun (8 van 10 weken nul), telt niet mee
+  Berekenen: Online haat · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Online haat · md te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Online haat · oa te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Manosphere · tk te dun (4 van 10 weken nul), telt niet mee
@@ -99,18 +98,21 @@ GDELT: 0 van 23 thema's opgehaald
   Berekenen: Desinformatie · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Deepfakes · yt te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Deepfakes · po te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Deepfakes · oa te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · gt te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · tk te dun (4 van 10 weken nul), telt niet mee
-  Berekenen: Leeftijdsgrens · po te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens · gr te dun (8 van 10 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · bs te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · tk te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Smartphoneverbod op school · po te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Smartphoneverbod op school · gr te dun (6 van 10 weken nul), telt niet mee
+  Berekenen: Smartphoneverbod op school · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · bs te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · md te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Schermtijd · yt te dun (4 van 10 weken nul), telt niet mee
@@ -118,10 +120,13 @@ GDELT: 0 van 23 thema's opgehaald
   Berekenen: Doomscrolling · gt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Doomscrolling · yt te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Doomscrolling · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Doomscrolling · gr te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Doomscrolling · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Brainrot · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Brainrot · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Brainrot · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Gaming · tk te dun (4 van 10 weken nul), telt niet mee
+  Berekenen: Gaming · gr te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Gaming · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · tk te dun (8 van 10 weken nul), telt niet mee
@@ -130,15 +135,16 @@ GDELT: 0 van 23 thema's opgehaald
   Berekenen: Lootboxen · md te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Influencers · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Creatief met media · tk te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: Creatief met media · po te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Creatief met media · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI-chatbots · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI-vriendjes · yt te dun (6 van 10 weken nul), telt niet mee
   Berekenen: AI-vriendjes · tk te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: AI-vriendjes · po te dun (6 van 10 weken nul), telt niet mee
+  Berekenen: AI-vriendjes · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · tk te dun (6 van 10 weken nul), telt niet mee
+  Berekenen: AI op school · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · bs te dun (4 van 10 weken nul), telt niet mee
   Berekenen: AI op school · md te dun (9 van 10 weken nul), telt niet mee
-Meegeteld per bron: gt=15, wp=20, yt=11, nw=21, gd=1, vm=0, pc=0, tk=12, gr=8, po=2, bs=17, md=18, oa=1
-Hoogste scores: AI op school +58%; Leeftijdsgrens +44%; AI-chatbots +35%; Manosphere +31%; Gaming +30%
+Meegeteld per bron: gt=15, wp=20, yt=11, nw=21, gd=1, vm=0, pc=0, tk=12, gr=12, po=0, bs=17, md=18, oa=3
+Hoogste scores: AI op school +79%; AI-chatbots +35%; Manosphere +30%; Gaming +30%; Leeftijdsgrens +27%
 Laagste scores: Sextortion -28%; Lootboxen -56%; Smartphoneverbod op school -58%
