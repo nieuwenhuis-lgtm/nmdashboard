@@ -315,16 +315,16 @@
   const schaal = (v) => Math.max(-0.5, Math.min(1, v));
   const pos = (v) => ((schaal(v) + 0.5) / 1.5) * 100;
 
-  const velden = (b) => `<dl>
-    <dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
+  const velden = (b, bron) => `<dl>
+    ${bron ? `<dt>Bron</dt><dd>${esc(b.naam)}</dd>` : ''}<dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
     <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl>`;
   const kaart = (b) => {
     const leden = b.leden || [b];
-    const sub = b.categorie ? `<small class="bronnaam">${leden.length > 1 ? 'bronnen' : 'bron'}: ${leden.map((x) => esc(x.naam)).join(', ')}</small>` : '';
+
     const inhoud = leden.length > 1
       ? leden.map((x) => `<h4 class="lid" style="border-left-color:${x.kleur}">${esc(x.naam)}</h4>${velden(x)}`).join('') + `<p class="noot" style="padding:0 16px 12px">Samen één categorie: deze bronnen meten hetzelfde en wegen samen als één.</p>`
-      : velden(b);
-    return `<details class="bron" style="border-left-color:${b.kleur}"><summary><span>${esc(b.categorie || b.naam)}${sub}</span></summary>${inhoud}</details>`;
+      : velden(b, !!b.categorie);
+    return `<details class="bron" style="border-left-color:${b.kleur}"><summary><span>${esc(b.categorie || b.naam)}</span></summary>${inhoud}</details>`;
   };
   const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en opzoekt', '50%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '50%']];
   $('bronnen').innerHTML = GROEP.map(([k, titel, uitleg, w]) => {
