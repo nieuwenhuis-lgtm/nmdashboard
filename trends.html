@@ -108,7 +108,7 @@
   </style>
   <style>
     .index { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-    .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 13rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
+    .ir { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 12rem; gap: 14px; align-items: center; width: 100%; background: none; border: 0; border-radius: 8px; color: inherit; text-align: left; padding: 7px 10px; cursor: pointer; }
     .ir:hover, .ir.actief { background: var(--panel2); }
     .ir .nm { font-weight: 700; font-size: 17px; line-height: 1.25; position: relative; padding-left: 21px; }
     .ir .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
@@ -119,7 +119,7 @@
     .ir .bv { font-size: 13px; color: var(--muted); line-height: 1.3; }
     .ir .bv .stip { display: flex; gap: 4px; margin-bottom: 3px; }
     .ir .bv .stip i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--axis); }
-    .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 13rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
+    .ikop { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 4.2rem 12rem; gap: 14px; padding: 0 10px 6px; font-size: 13px; color: var(--muted); }
     .ikop span:nth-child(3) { text-align: right; }
     .ikop { align-items: end; }
     .ikop .schaal { position: relative; height: 18px; }
@@ -266,7 +266,7 @@
     { k: 'nw', groep: 'professionals', naam: 'Google Nieuws (RSS)', categorie: 'Nieuws en media', legenda: 'Nieuws en media (Google Nieuws)', kleur: '#a3e635', meet: 'Media-aandacht: hoeveel Nederlandstalige nieuwsberichten er per week over een thema verschijnen.',
       hoe: 'De RSS-zoekfeed van Google Nieuws (Nederland), die onder meer NOS, NU.nl, RTL Nieuws en regionale media bundelt. Het script telt alleen berichten; het leest of bewaart geen artikelen.',
       vaak: 'Elke maandag, automatisch', let: 'Eén groot nieuwsfeit kan een week domineren; daarom altijd naast de andere bronnen lezen.', url: 'https://news.google.com/?hl=nl&gl=NL&ceid=NL:nl', link: 'Google Nieuws' },
-    { k: 'gd', groep: 'professionals', naam: 'GDELT', categorie: 'Nieuws en media', legenda: 'Nieuws en media (GDELT)', kleur: '#4d7c0f', meet: 'Media-aandacht in volume: hoeveel Nederlandstalige nieuwsartikelen er per week over een thema verschijnen, zonder plafond.',
+    { k: 'gd', groep: 'professionals', naam: 'GDELT', categorie: 'Nieuws en media', legenda: 'Nieuws en media (GDELT)', kleur: '#a3e635', meet: 'Media-aandacht in volume: hoeveel Nederlandstalige nieuwsartikelen er per week over een thema verschijnen, zonder plafond.',
       hoe: 'Het open GDELT-project volgt nieuwssites wereldwijd. We tellen alleen Nederlandstalige artikelen. GDELT zoekt in Engelse vertalingen, daarom gebruikt deze bron Engelse zoektermen.',
       vaak: 'Elke maandag, automatisch', let: 'Kijkt maximaal drie maanden terug. Vult Google Nieuws aan, dat per zoekvraag maximaal 100 berichten telt.', url: 'https://www.gdeltproject.org/', link: 'gdeltproject.org' },
     { k: 'wp', groep: 'publiek', naam: 'Wikipedia-paginaweergaven', kleur: '#c084fc', meet: 'Nieuwsgierigheid: mensen zoeken een begrip op zodra het ergens opduikt.',
@@ -369,7 +369,7 @@
       const tip = c.leden.length > 1
         ? c.leden.map((b) => `${b.naam}: ${tipVan(b)}`).join('\n')
         : (c.categorie ? `Bron: ${c.leden[0].naam}\n${tipVan(c.leden[0])}` : tipVan(c.leden[0]));
-      const stippen = c.leden.map((b) => `<i style="background:${b.kleur}"></i>`).join('');
+      const stippen = `<i style="background:${c.leden[0].kleur}"></i>`;
       return `<span${tip ? ` data-tip="${esc(tip)}"` : ''}>${stippen}${esc(c.label)}</span>`;
     }).join('');
   }
@@ -378,10 +378,16 @@
 
   let D = null;
 
+  // één stip per categorie (bronnen met dezelfde categorie delen een stip)
+  const CATS = [];
+  BRONNEN.forEach((b) => {
+    const c = b.categorie && CATS.find((x) => x.categorie === b.categorie);
+    if (c) c.leden.push(b.k); else CATS.push({ ...b, naam: b.categorie || b.naam, leden: [b.k] });
+  });
   function stippen(t) {
-    return BRONNEN.map((b) => {
-      const aan = t.bevestigd.includes(b.k);
-      const mee = t.bronnen.includes(b.k);
+    return CATS.map((b) => {
+      const aan = b.leden.some((k) => t.bevestigd.includes(k));
+      const mee = b.leden.some((k) => t.bronnen.includes(k));
       const uitleg = aan ? 'bevestigt de beweging' : mee ? 'telt mee, geen duidelijke beweging' : 'telt (nog) niet mee';
       const stijl = aan ? 'background:' + b.kleur : mee ? 'background:transparent;box-shadow:inset 0 0 0 2px ' + b.kleur : 'background:#3a414d;transform:scale(.55)';
       return `<i title="${esc(b.naam)}: ${uitleg}" style="${stijl}"></i>`;
@@ -398,8 +404,8 @@
   }
   function omvStippen(t) {
     const abs = t.absoluut || {};
-    return BRONNEN.map((b) => {
-      const aan = abs[b.k] != null && abs[b.k] >= 0.5;
+    return CATS.map((b) => {
+      const aan = b.leden.some((k) => abs[k] != null && abs[k] >= 0.5);
       return `<i title="${esc(b.naam)}${aan ? ': gevonden' : ': (bijna) niets gevonden of niet te meten'}" style="${aan ? 'background:' + b.kleur : 'background:#3a414d;transform:scale(.55)'}"></i>`;
     }).join('');
   }
