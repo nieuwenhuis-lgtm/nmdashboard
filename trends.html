@@ -392,7 +392,7 @@
     return CATS.map((b) => {
       const aan = b.leden.some((k) => t.bevestigd.includes(k));
       const mee = b.leden.some((k) => t.bronnen.includes(k));
-      const uitleg = aan ? 'bevestigt de beweging' : mee ? 'telt mee, geen duidelijke beweging' : 'telt (nog) niet mee';
+      const uitleg = aan ? 'bevestigt de beweging' : mee ? 'telt mee, geen duidelijke beweging' : 'telt (nog) niet mee: te weinig gevonden of niet te meten';
       const stijl = aan ? 'background:' + b.kleur : mee ? 'background:transparent;box-shadow:inset 0 0 0 2px ' + b.kleur : 'background:#3a414d;transform:scale(.55)';
       return `<i title="${esc(b.naam)}: ${uitleg}" style="${stijl}"></i>`;
     }).join('');
@@ -438,7 +438,7 @@
     $('stipuitleg').style.display = kw ? 'none' : '';
     $('stipuitleg').innerHTML = om
       ? '<span><i style="background:#c6cdd8"></i>gevonden in deze bron</span><span><i style="background:#3a414d;transform:scale(.55)"></i>(bijna) niets gevonden of niet te meten</span>'
-      : '<span><i style="background:#c6cdd8"></i>bevestigt de beweging</span><span><i style="box-shadow:inset 0 0 0 2px #c6cdd8"></i>telt mee, geen duidelijke beweging</span><span><i style="background:#3a414d;transform:scale(.55)"></i>telt (nog) niet mee</span>';
+      : '<span><i style="background:#c6cdd8"></i>bevestigt de beweging</span><span><i style="box-shadow:inset 0 0 0 2px #c6cdd8"></i>telt mee, geen duidelijke beweging</span><span><i style="background:#3a414d;transform:scale(.55)"></i>telt (nog) niet mee: te weinig gevonden of niet te meten</span>';
     $('veranderUitleg').style.display = modus === 'verandering' ? '' : 'none';
     ['bronbalk', 'ikop', 'index'].forEach((id) => { $(id).style.display = kw ? 'none' : ''; });
     $('kwadrant').style.display = kw ? '' : 'none';
