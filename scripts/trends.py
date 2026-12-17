@@ -47,10 +47,10 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek en professionals wegen elk 50%. Binnen een groep weegt elke bron even zwaar.
-GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'mh', 'pc', 'tk', 'gr', 'po', 'bs', 'md', 'oa'))}
+GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'mh', 'tz', 'pc', 'tk', 'gr', 'po', 'bs', 'md', 'oa'))}
 GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
-OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'gr', 'po', 'bs', 'md', 'vm', 'mh', 'pc', 'oa')
+OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'gr', 'po', 'bs', 'md', 'vm', 'mh', 'tz', 'pc', 'oa')
 # Google Trends geeft geen aantallen; voor de omvang meten we elk thema tegen dezelfde vaste ijkterm.
 ANKER = 'bibliotheek'
 ANKER_YT = 'muziek'  # op YouTube wordt anders gezocht: een eigen, grotere ijkterm
@@ -977,7 +977,7 @@ def bereken(themas, maandagen, ruw):
                     vals.append(sum(data[x] for x in alle[max(0, i - 3):i + 1]))
             else:
                 vals = [data.get(k) for k in sleutels]
-            if b in ('vm', 'mh', 'pc') and any(v is not None for v in vals):
+            if b in ('vm', 'mh', 'tz', 'pc') and any(v is not None for v in vals):
                 # verzamelde bronnen (sinds week 51): omvang al tonen op basis van de weken die er zijn
                 er = [v for v in vals if v is not None]
                 absoluut[b] = round(gemiddelde(er[-1 - BASIS:]), 1)
@@ -1033,7 +1033,7 @@ def bereken(themas, maandagen, ruw):
                         pad.append({'bron': b, 'week': maandagen[j].isocalendar()[1]})
                         break
         deze_week = weeksleutel(dt.date.today() - dt.timedelta(days=dt.date.today().weekday()))
-        lopend = {b: ruw.get(t['naam'], {}).get(b, {}).get(deze_week) for b in ('vm', 'mh', 'pc')}
+        lopend = {b: ruw.get(t['naam'], {}).get(b, {}).get(deze_week) for b in ('vm', 'mh', 'tz', 'pc')}
         lopend = {b: v for b, v in lopend.items() if v is not None}
         go = (ruw.get(t['naam'], {}).get('gt_omvang') or {}).get('waarde')
         if go is not None:
@@ -1076,6 +1076,7 @@ def main():
         log(f'Vakmedia-ronde {dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}')
         haal_vakmedia(themas, ruw)
         haal_vakmedia(themas, ruw, sleutel='mh', lijst='meldhulp', naam='Meld- en hulporganisaties')
+        haal_vakmedia(themas, ruw, sleutel='tz', lijst='toezicht', naam='Toezichthouders')
         try:
             haal_podcasts(themas, ruw)
         except Exception:  # noqa: BLE001
@@ -1093,6 +1094,7 @@ def main():
             ('tk', lambda: tel_per_week(themas, maandagen, ruw, 'tk', 'Parlement (officiële bekendmakingen)', lambda t: t.get('nieuws', []), tel_overheid, pauze=0.3)),
             ('vm', lambda: haal_vakmedia(themas, ruw)),
             ('mh', lambda: haal_vakmedia(themas, ruw, sleutel='mh', lijst='meldhulp', naam='Meld- en hulporganisaties')),
+            ('tz', lambda: haal_vakmedia(themas, ruw, sleutel='tz', lijst='toezicht', naam='Toezichthouders')),
             ('pc', lambda: haal_podcasts(themas, ruw)),
             ('gt', lambda: haal_trends(themas, maandagen, ruw)),
             ('gt_omvang', lambda: haal_trends_omvang(themas, ruw)),
@@ -1122,6 +1124,7 @@ def main():
 
     vakmedia_reeksen(themas, maandagen, ruw)
     vakmedia_reeksen(themas, maandagen, ruw, sleutel='mh', lijst='meldhulp')
+    vakmedia_reeksen(themas, maandagen, ruw, sleutel='tz', lijst='toezicht')
     podcast_reeksen(themas, maandagen, ruw)
     resultaat = bereken(themas, maandagen, ruw)
     telling = {b: sum(1 for r in resultaat if b in r['bronnen']) for b in GEWICHT}

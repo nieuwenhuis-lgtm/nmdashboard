@@ -1,5 +1,5 @@
 {
- "uitleg": "RSS-feeds van vakmedia en organisaties uit het werkveld. De trendmonitor leest ze dagelijks en telt per thema de berichten met een zoekterm. Feeds die niet werken staan in data/trends-log.txt. 'meldhulp' zijn meld- en hulporganisaties; zonder RSS lezen we de nieuwspagina (adres in 'url', 'pad' = deel van de adressen van losse berichten).",
+ "uitleg": "RSS-feeds van vakmedia en organisaties uit het werkveld. De trendmonitor leest ze dagelijks en telt per thema de berichten met een zoekterm. Feeds die niet werken staan in data/trends-log.txt. 'meldhulp' zijn meld- en hulporganisaties; zonder RSS lezen we de nieuwspagina (adres in 'url', 'pad' = deel van de adressen van losse berichten). 'toezicht' zijn toezichthouders.",
  "vakmedia": [
   {
    "naam": "Kennisnet",
@@ -36,10 +36,6 @@
   {
    "naam": "NU.nl Tech",
    "url": "https://www.nu.nl/rss/Tech"
-  },
-  {
-   "naam": "Autoriteit Persoonsgegevens",
-   "url": "https://www.autoriteitpersoonsgegevens.nl/rss"
   }
  ],
  "meldhulp": [
@@ -60,6 +56,24 @@
    "naam": "De Kindertelefoon",
    "url": "https://www.kindertelefoon.nl/volwassenen/nieuws",
    "pad": "/nieuws/"
+  }
+ ],
+ "toezicht": [
+  {
+   "naam": "Autoriteit Persoonsgegevens",
+   "url": "https://www.autoriteitpersoonsgegevens.nl/rss"
+  },
+  {
+   "naam": "ACM (Autoriteit Consument & Markt)",
+   "url": "https://www.acm.nl/nl/nieuws/rss"
+  },
+  {
+   "naam": "Kansspelautoriteit",
+   "url": "https://kansspelautoriteit.nl/feed/rss/nieuws/8+28"
+  },
+  {
+   "naam": "Commissariaat voor de Media",
+   "url": "https://www.cvdm.nl/feed/"
   }
  ]
 }
