@@ -275,7 +275,7 @@
     { k: 'yt', groep: 'publiek', naam: 'YouTube-zoekopdrachten', kleur: '#2ee6c8', meet: 'Jongerencultuur: waar Nederlanders op YouTube naar zoeken. Nieuwe termen en rages duiken hier vaak vroeg op.',
       hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met eigen zoektermen per thema.',
       vaak: 'Elke maandag, automatisch', let: 'Cijfers zijn relatief, geen aantallen. Voor de omvang vragen we elk thema op samen met dezelfde vaste ijkterm ("muziek"), zodat thema\'s onderling te vergelijken zijn: een ruwe volgorde. Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
-    { k: 'vm', groep: 'professionals', naam: 'Vakmedia via RSS', legenda: 'Vakmedia via RSS (onderwijs, jeugd, veiligheid, tech, privacy)', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
+    { k: 'vm', groep: 'professionals', naam: 'Vakmedia via RSS', legenda: 'Vakmedia (onderwijs, jeugd, veiligheid, tech, privacy)', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
       hoe: 'RSS-feeds van onder meer Kennisnet, Mediawijzer.net, Bureau Jeugd & Media, Security.nl, Tweakers en Emerce. Het script telt berichten met een zoekterm.',
       vaak: 'Elke dag verzameld, per week geteld', let: 'Feeds hebben geen geschiedenis: we verzamelen sinds week 51. Na twee weken telt deze bron mee; de vergelijking groeit elke week, van 1 week terug tot het gewone gemiddelde van 10 weken.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met feeds' },
     { k: 'mh', groep: 'professionals', naam: 'Meld- en hulporganisaties', legenda: 'Meld- en hulporganisaties (online veiligheid, hulp aan kinderen)', kleur: '#fca5a5', meet: 'Wat organisaties zien die meldingen en hulpvragen binnenkrijgen: waarschuwingen, nieuwe vormen van misbruik en wat kinderen aankaarten.',
@@ -339,8 +339,8 @@
   }).join('');
   const TIP = {
     gt: 'Google-zoekopdrachten in Nederland (Google Trends)',
-    nw: 'Google Nieuws: Nederlandse nieuwssites',
-    gd: 'GDELT: Nederlandstalig nieuws, wereldwijd verzameld',
+    nw: 'Nederlandse nieuwssites (RSS-zoekfeed)',
+    gd: 'Nederlandstalig nieuws, wereldwijd verzameld',
     wp: 'Nederlandstalige Wikipedia: hoe vaak artikelen gelezen worden',
     yt: 'Zoekopdrachten op YouTube in Nederland (Google Trends)',
     pc: 'Podcast Index: alle Nederlandstalige podcasts',
@@ -356,10 +356,21 @@
     if (feeds) document.querySelectorAll('.nbron').forEach((el) => {
       el.textContent = BRONNEN.filter((b) => b.groep === el.dataset.groep).reduce((n, b) => n + (LIJST[b.k] ? (feeds[LIJST[b.k]] || []).length || 1 : 1), 0);
     });
-    $('bronbalk').innerHTML = BRONNEN.map((b) => {
+    const chips = [];
+    BRONNEN.forEach((b) => {
+      const c = b.categorie && chips.find((x) => x.categorie === b.categorie);
+      if (c) c.leden.push(b); else chips.push({ categorie: b.categorie, label: b.categorie || b.legenda || b.naam, leden: [b] });
+    });
+    const tipVan = (b) => {
       const namen = LIJST[b.k] && feeds ? (feeds[LIJST[b.k]] || []).map((f) => '· ' + f.naam).join('\n') : '';
-      const tip = namen || TIP[b.k] || '';
-      return `<span${tip ? ` data-tip="${esc(tip)}"` : ''}><i style="background:${b.kleur}"></i>${esc(b.legenda || b.naam)}</span>`;
+      return namen || TIP[b.k] || '';
+    };
+    $('bronbalk').innerHTML = chips.map((c) => {
+      const tip = c.leden.length > 1
+        ? c.leden.map((b) => `${b.naam}: ${tipVan(b)}`).join('\n')
+        : (c.categorie ? `Bron: ${c.leden[0].naam}\n${tipVan(c.leden[0])}` : tipVan(c.leden[0]));
+      const stippen = c.leden.map((b) => `<i style="background:${b.kleur}"></i>`).join('');
+      return `<span${tip ? ` data-tip="${esc(tip)}"` : ''}>${stippen}${esc(c.label)}</span>`;
     }).join('');
   }
   legenda(null);
