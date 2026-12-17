@@ -211,6 +211,7 @@
     .groep h3 { font-size: 19px; margin: 0; }
     .groep h3 span { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 8px; }
     .groep h3 span b { font-weight: 400; }
+    .bronnaam { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
     .groep p { font-size: 15px; color: var(--muted); margin: 2px 0 10px; }
     .bronlijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 10px; align-items: start; }
     .bron { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid; border-radius: 10px; }
@@ -294,10 +295,10 @@
     { k: 'po', groep: 'professionals', naam: 'Politie', kleur: '#2563eb', meet: 'Veiligheid en handhaving: waarschuwingen en nieuws van de politie, bijvoorbeeld over nieuwe vormen van oplichting, sextortion of online misbruik.',
       hoe: 'De open data van politie.nl: het aantal nieuwsberichten van de politie per week waarin een zoekterm voorkomt.',
       vaak: 'Elke maandag, automatisch', let: 'Kleine aantallen; vooral sterk bij de veiligheidsthema\'s. Bij andere thema\'s telt deze bron vaak niet mee.', url: 'https://www.politie.nl/algemeen/open-data.html', link: 'politie.nl open data' },
-    { k: 'bs', groep: 'professionals', naam: 'Bluesky', legenda: 'Bluesky (journalisten, onderzoekers)', kleur: '#60d0ff', meet: 'Het online gesprek: Nederlandstalige berichten van onder meer journalisten, onderzoekers en professionals.',
+    { k: 'bs', groep: 'professionals', naam: 'Bluesky', categorie: 'Journalisten, onderzoekers en professionals', legenda: 'Journalisten, onderzoekers en professionals (Bluesky)', kleur: '#60d0ff', meet: 'Het online gesprek: Nederlandstalige berichten van onder meer journalisten, onderzoekers en professionals.',
       hoe: 'De openbare zoekfunctie van Bluesky, gefilterd op Nederlandstalige berichten, per week geteld.',
       vaak: 'Elke maandag, automatisch', let: 'Per zoekvraag komen maximaal 100 berichten terug, dus bij grote onderwerpen is de telling afgetopt.', url: 'https://bsky.app/search', link: 'bsky.app' },
-    { k: 'md', groep: 'professionals', naam: 'Mastodon', legenda: 'Mastodon (onderwijs, overheid, media)', kleur: '#d946ef', meet: 'Het gesprek op Mastodon, waar veel professionals uit onderwijs, overheid en media zitten.',
+    { k: 'md', groep: 'professionals', naam: 'Mastodon', categorie: 'Onderwijs, overheid en media', legenda: 'Onderwijs, overheid en media (Mastodon)', kleur: '#d946ef', meet: 'Het gesprek op Mastodon, waar veel professionals uit onderwijs, overheid en media zitten.',
       hoe: 'De openbare hashtags op mastodon.nl, de grootste Nederlandse Mastodon-server. Per thema telt het script de berichten met een paar bijbehorende hashtags, zoals #desinformatie of #schermtijd.',
       vaak: 'Elke maandag, automatisch', let: 'Alleen berichten met een hashtag tellen mee, en alleen wat op mastodon.nl zichtbaar is.', url: 'https://mastodon.nl/explore', link: 'mastodon.nl' },
     { k: 'oa', groep: 'professionals', naam: 'OpenAlex (wetenschap)', kleur: '#e5e7eb', meet: 'Wetenschappelijke aandacht: hoeveel onderzoek er over een thema verschijnt.',
@@ -313,7 +314,7 @@
   const schaal = (v) => Math.max(-0.5, Math.min(1, v));
   const pos = (v) => ((schaal(v) + 0.5) / 1.5) * 100;
 
-  const kaart = (b) => `<details class="bron" style="border-left-color:${b.kleur}"><summary>${esc(b.naam)}</summary><dl>
+  const kaart = (b) => `<details class="bron" style="border-left-color:${b.kleur}"><summary><span>${esc(b.categorie || b.naam)}${b.categorie ? `<small class="bronnaam">bron: ${esc(b.naam)}</small>` : ''}</span></summary><dl>
     <dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
     <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl></details>`;
   const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en opzoekt', '50%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '50%']];
