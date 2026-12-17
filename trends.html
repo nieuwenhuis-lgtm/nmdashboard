@@ -67,6 +67,9 @@
   .bronbalk { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0 10px 14px; border-bottom: 1px solid var(--line); }
   .bronbalk span { font-size: 13px; color: var(--muted); background: var(--panel2); border-radius: 999px; padding: 3px 10px; display: inline-flex; align-items: center; gap: 7px; }
   .bronbalk i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .bronbalk span { position: relative; cursor: default; }
+  .bronbalk span[data-tip]:hover::after { content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: max-content; max-width: 300px;
+    white-space: pre-line; background: #000; color: #e6e9ef; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5; box-shadow: 0 6px 20px rgba(0,0,0,.5); pointer-events: none; }
 </style>
 <section class="paneel intro">
   <p class="klein">De Trendmonitor Mediawijsheid volgt hoe thema's rond mediawijsheid in Nederland online leven. We raadplegen cijfers uit meerdere openbare bronnen en combineren deze tot één weekscore, vergeleken met het gemiddelde van de tien weken ervoor. Zo zie je in één oogopslag wat opkomt en wat wegzakt. Per thema worden meerdere bijbehorende zoektermen gescand.</p>
@@ -317,7 +320,30 @@
     const lijst = BRONNEN.filter((b) => b.groep === k);
     return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · ${lijst.length} bronnen, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;
   }).join('');
-  $('bronbalk').innerHTML = BRONNEN.map((b) => `<span><i style="background:${b.kleur}"></i>${esc(b.legenda || b.naam)}</span>`).join('');
+  const TIP = {
+    gt: 'Google-zoekopdrachten in Nederland (Google Trends)',
+    nw: 'Google Nieuws: Nederlandse nieuwssites',
+    gd: 'GDELT: Nederlandstalig nieuws, wereldwijd verzameld',
+    wp: 'Nederlandstalige Wikipedia: hoe vaak artikelen gelezen worden',
+    yt: 'Zoekopdrachten op YouTube in Nederland (Google Trends)',
+    pc: 'Podcast Index: alle Nederlandstalige podcasts',
+    tk: 'Tweede en Eerste Kamer: Kamerstukken, Kamervragen, debatten (officielebekendmakingen.nl)',
+    gr: 'Gemeenten, provincies en waterschappen (OpenBesluitvorming.nl)',
+    po: 'Nieuws en waarschuwingen van politie.nl',
+    bs: 'Nederlandstalige berichten op Bluesky',
+    md: 'Hashtags op mastodon.nl',
+    oa: 'OpenAlex: wetenschappelijke publicaties met een Nederlandse onderzoeksinstelling',
+  };
+  const LIJST = { vm: 'vakmedia', mh: 'meldhulp', tz: 'toezicht' };
+  function legenda(feeds) {
+    $('bronbalk').innerHTML = BRONNEN.map((b) => {
+      const namen = LIJST[b.k] && feeds ? (feeds[LIJST[b.k]] || []).map((f) => '· ' + f.naam).join('\n') : '';
+      const tip = namen || TIP[b.k] || '';
+      return `<span${tip ? ` data-tip="${esc(tip)}"` : ''}><i style="background:${b.kleur}"></i>${esc(b.legenda || b.naam)}</span>`;
+    }).join('');
+  }
+  legenda(null);
+  fetch('data/trends-bronnen.json', { cache: 'no-store' }).then((r) => r.json()).then(legenda).catch(() => {});
 
   let D = null;
 
