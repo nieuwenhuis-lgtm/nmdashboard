@@ -281,7 +281,7 @@
     { k: 'bs', groep: 'professionals', naam: 'Bluesky', kleur: '#60d0ff', meet: 'Het online gesprek: Nederlandstalige berichten van onder meer journalisten, onderzoekers en professionals.',
       hoe: 'De openbare zoekfunctie van Bluesky, gefilterd op Nederlandstalige berichten, per week geteld.',
       vaak: 'Elke maandag, automatisch', let: 'Per zoekvraag komen maximaal 100 berichten terug, dus bij grote onderwerpen is de telling afgetopt.', url: 'https://bsky.app/search', link: 'bsky.app' },
-    { k: 'md', groep: 'professionals', naam: 'Mastodon', kleur: '#d946ef', meet: 'Het gesprek op Mastodon, waar veel professionals uit onderwijs, overheid en media zitten.',
+    { k: 'md', groep: 'professionals', naam: 'Mastodon', legenda: 'Mastodon (onderwijs, overheid, media)', kleur: '#d946ef', meet: 'Het gesprek op Mastodon, waar veel professionals uit onderwijs, overheid en media zitten.',
       hoe: 'De openbare hashtags op mastodon.nl, de grootste Nederlandse Mastodon-server. Per thema telt het script de berichten met een paar bijbehorende hashtags, zoals #desinformatie of #schermtijd.',
       vaak: 'Elke maandag, automatisch', let: 'Alleen berichten met een hashtag tellen mee, en alleen wat op mastodon.nl zichtbaar is.', url: 'https://mastodon.nl/explore', link: 'mastodon.nl' },
     { k: 'oa', groep: 'professionals', naam: 'OpenAlex (wetenschap)', kleur: '#e5e7eb', meet: 'Wetenschappelijke aandacht: hoeveel onderzoek er over een thema verschijnt.',
@@ -305,7 +305,7 @@
     const lijst = BRONNEN.filter((b) => b.groep === k);
     return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · ${lijst.length} bronnen, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;
   }).join('');
-  $('bronbalk').innerHTML = BRONNEN.map((b) => `<span><i style="background:${b.kleur}"></i>${esc(b.naam)}</span>`).join('');
+  $('bronbalk').innerHTML = BRONNEN.map((b) => `<span><i style="background:${b.kleur}"></i>${esc(b.legenda || b.naam)}</span>`).join('');
 
   let D = null;
 
