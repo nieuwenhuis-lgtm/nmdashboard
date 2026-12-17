@@ -42,23 +42,23 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 33.0,
-"2026-W50": 8.0
+"2026-W49": 34.0,
+"2026-W50": 7.0
 },
 "yt": {
-"2026-W38": 0.0,
-"2026-W39": 0.0,
-"2026-W40": 0.0,
-"2026-W41": 0.0,
-"2026-W42": 0.0,
-"2026-W43": 0.0,
-"2026-W44": 0.0,
-"2026-W45": 0.0,
-"2026-W46": 0.0,
-"2026-W47": 0.0,
-"2026-W48": 0.0,
-"2026-W49": 0.0,
-"2026-W50": 0.0
+"2026-W38": 0,
+"2026-W39": 0,
+"2026-W40": 0,
+"2026-W41": 0,
+"2026-W42": 0,
+"2026-W43": 0,
+"2026-W44": 0,
+"2026-W45": 0,
+"2026-W46": 0,
+"2026-W47": 0,
+"2026-W48": 0,
+"2026-W49": 0,
+"2026-W50": 0
 },
 "tk": {
 "2026-W38": 1,
@@ -137,21 +137,21 @@
 "2026-W50": 1
 },
 "gr": {
-"2026-W38": 0,
-"2026-W39": 0,
-"2026-W40": 0,
-"2026-W41": 0,
-"2026-W42": 0,
-"2026-W43": 0,
-"2026-W44": 0,
+"2026-W38": 4,
+"2026-W39": 3,
+"2026-W40": 4,
+"2026-W41": 3,
+"2026-W42": 1,
+"2026-W43": 1,
+"2026-W44": 2,
 "2026-W45": 0,
-"2026-W46": 0,
-"2026-W47": 0,
-"2026-W48": 0,
-"2026-W49": 0,
+"2026-W46": 15,
+"2026-W47": 11,
+"2026-W48": 1,
+"2026-W49": 6,
 "2026-W50": 0
 },
-"gr_vraag": "sextortion | afpersing met naaktfoto's | seksuele afpersing | naaktbeelden gelekt | Helpwanted | wraakporno",
+"gr_vraag": "sextortion | afpersing met naaktfoto's | seksuele afpersing | naaktbeelden gelekt | Helpwanted | wraakporno | v2",
 "po": {
 "2026-W38": 0,
 "2026-W39": 0,
@@ -166,6 +166,12 @@
 "2026-W48": 0,
 "2026-W49": 1,
 "2026-W50": 0
+},
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "sextortion | nudes gelekt | wraakporno",
+"datum": "2026-12-17"
 }
 },
 "Phishing en oplichting": {
@@ -196,7 +202,7 @@
 "2026-W46": 38,
 "2026-W47": 38,
 "2026-W48": 48,
-"2026-W49": 47,
+"2026-W49": 46,
 "2026-W50": 59
 },
 "gt": {
@@ -227,7 +233,7 @@
 "2026-W47": 101.0,
 "2026-W48": 119.0,
 "2026-W49": 107.0,
-"2026-W50": 100.0
+"2026-W50": 101.0
 },
 "vm": {
 "2026-W51": 1
@@ -308,7 +314,7 @@
 },
 "gd_vraag": "(phishing OR \"online scam\" OR \"online fraud\") sourcelang:dutch",
 "md": {
-"2026-W38": 18,
+"2026-W38": 16,
 "2026-W39": 36,
 "2026-W40": 35,
 "2026-W41": 36,
@@ -323,21 +329,21 @@
 "2026-W50": 54
 },
 "gr": {
-"2026-W38": 0,
-"2026-W39": 0,
-"2026-W40": 0,
-"2026-W41": 0,
-"2026-W42": 0,
-"2026-W43": 0,
-"2026-W44": 0,
-"2026-W45": 0,
-"2026-W46": 0,
-"2026-W47": 0,
-"2026-W48": 0,
-"2026-W49": 0,
-"2026-W50": 0
+"2026-W38": 19,
+"2026-W39": 24,
+"2026-W40": 15,
+"2026-W41": 20,
+"2026-W42": 22,
+"2026-W43": 7,
+"2026-W44": 33,
+"2026-W45": 34,
+"2026-W46": 65,
+"2026-W47": 59,
+"2026-W48": 23,
+"2026-W49": 39,
+"2026-W50": 21
 },
-"gr_vraag": "phishing | vriend-in-noodfraude | online oplichting | oplichting via WhatsApp | nepwebwinkel | bankhelpdeskfraude | marktplaatsfraude",
+"gr_vraag": "phishing | vriend-in-noodfraude | online oplichting | oplichting via WhatsApp | nepwebwinkel | bankhelpdeskfraude | marktplaatsfraude | v2",
 "po": {
 "2026-W38": 0,
 "2026-W39": 1,
@@ -352,6 +358,12 @@
 "2026-W48": 1,
 "2026-W49": 3,
 "2026-W50": 0
+},
+"yt_omvang": {
+"waarde": 0.0049,
+"anker": "muziek",
+"vraag": "oplichters | scammer | phishing",
+"datum": "2026-12-17"
 }
 },
 "Cyberpesten": {
@@ -397,23 +409,23 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 29.0,
-"2026-W50": 62.0
+"2026-W49": 34.0,
+"2026-W50": 58.0
 },
 "yt": {
-"2026-W38": 0.0,
-"2026-W39": 0.0,
-"2026-W40": 0.0,
-"2026-W41": 0.0,
-"2026-W42": 0.0,
-"2026-W43": 0.0,
-"2026-W44": 0.0,
-"2026-W45": 0.0,
-"2026-W46": 0.0,
-"2026-W47": 0.0,
-"2026-W48": 0.0,
-"2026-W49": 0.0,
-"2026-W50": 0.0
+"2026-W38": 0,
+"2026-W39": 0,
+"2026-W40": 0,
+"2026-W41": 0,
+"2026-W42": 0,
+"2026-W43": 0,
+"2026-W44": 0,
+"2026-W45": 0,
+"2026-W46": 0,
+"2026-W47": 0,
+"2026-W48": 0,
+"2026-W49": 0,
+"2026-W50": 0
 },
 "nw_vraag": "cyberpesten | online pesten | digitaal pesten | pesten via sociale media | online shamen",
 "bs": {
@@ -491,21 +503,21 @@
 },
 "gd_vraag": "(cyberbullying OR \"online bullying\") sourcelang:dutch",
 "gr": {
-"2026-W38": 0,
-"2026-W39": 0,
-"2026-W40": 0,
-"2026-W41": 0,
-"2026-W42": 0,
-"2026-W43": 0,
-"2026-W44": 0,
-"2026-W45": 0,
-"2026-W46": 0,
-"2026-W47": 0,
-"2026-W48": 0,
-"2026-W49": 0,
-"2026-W50": 0
+"2026-W38": 3,
+"2026-W39": 7,
+"2026-W40": 11,
+"2026-W41": 10,
+"2026-W42": 1,
+"2026-W43": 1,
+"2026-W44": 9,
+"2026-W45": 4,
+"2026-W46": 27,
+"2026-W47": 25,
+"2026-W48": 12,
+"2026-W49": 18,
+"2026-W50": 2
 },
-"gr_vraag": "cyberpesten | online pesten | digitaal pesten | pesten via sociale media | online shamen",
+"gr_vraag": "cyberpesten | online pesten | digitaal pesten | pesten via sociale media | online shamen | v2",
 "po": {
 "2026-W38": 0,
 "2026-W39": 1,
@@ -520,6 +532,12 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
+},
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "cyberpesten | online pesten",
+"datum": "2026-12-17"
 }
 },
 "Privacy en datadelen": {
@@ -580,8 +598,8 @@
 "2026-W46": 39.0,
 "2026-W47": 44.0,
 "2026-W48": 30.0,
-"2026-W49": 45.0,
-"2026-W50": 34.0
+"2026-W49": 44.0,
+"2026-W50": 35.0
 },
 "tk": {
 "2026-W38": 77,
@@ -672,27 +690,27 @@
 "2026-W44": 2,
 "2026-W45": 1,
 "2026-W46": 9,
-"2026-W47": 5,
+"2026-W47": 4,
 "2026-W48": 5,
 "2026-W49": 6,
 "2026-W50": 11
 },
 "gr": {
-"2026-W38": 0,
-"2026-W39": 0,
-"2026-W40": 0,
-"2026-W41": 0,
-"2026-W42": 0,
-"2026-W43": 0,
-"2026-W44": 0,
-"2026-W45": 0,
-"2026-W46": 0,
-"2026-W47": 0,
-"2026-W48": 0,
-"2026-W49": 0,
-"2026-W50": 0
+"2026-W38": 37,
+"2026-W39": 53,
+"2026-W40": 41,
+"2026-W41": 20,
+"2026-W42": 29,
+"2026-W43": 12,
+"2026-W44": 26,
+"2026-W45": 28,
+"2026-W46": 110,
+"2026-W47": 80,
+"2026-W48": 27,
+"2026-W49": 25,
+"2026-W50": 14
 },
-"gr_vraag": "datalek | privacy van kinderen | persoonsgegevens | Autoriteit Persoonsgegevens | privacyschending",
+"gr_vraag": "datalek | privacy van kinderen | persoonsgegevens | Autoriteit Persoonsgegevens | privacyschending | v2",
 "po": {
 "2026-W38": 0,
 "2026-W39": 0,
@@ -710,6 +728,12 @@
 },
 "pc": {
 "2026-W51": 16
+},
+"yt_omvang": {
+"waarde": 0.0023,
+"anker": "muziek",
+"vraag": "privacy instellingen | privacy",
+"datum": "2026-12-17"
 }
 },
 "Online haat": {
@@ -740,7 +764,7 @@
 "2026-W46": 15,
 "2026-W47": 20,
 "2026-W48": 23,
-"2026-W49": 19,
+"2026-W49": 18,
 "2026-W50": 35
 },
 "gt": {
@@ -756,7 +780,7 @@
 "2026-W47": 0.0,
 "2026-W48": 100.0,
 "2026-W49": 0.0,
-"2026-W50": 12.0
+"2026-W50": 11.0
 },
 "yt": {
 "2026-W38": 69.0,
@@ -771,7 +795,7 @@
 "2026-W47": 58.0,
 "2026-W48": 91.0,
 "2026-W49": 96.0,
-"2026-W50": 78.0
+"2026-W50": 76.0
 },
 "vm": {},
 "nw_vraag": "online haat | haatreacties | online discriminatie | online bedreigingen | haatzaaien | racisme online | online intimidatie",
@@ -851,21 +875,21 @@
 "2026-W50": 0
 },
 "gr": {
-"2026-W38": 0,
-"2026-W39": 0,
-"2026-W40": 0,
-"2026-W41": 0,
-"2026-W42": 0,
-"2026-W43": 0,
-"2026-W44": 0,
-"2026-W45": 0,
-"2026-W46": 0,
-"2026-W47": 0,
-"2026-W48": 0,
-"2026-W49": 0,
-"2026-W50": 0
+"2026-W38": 6,
+"2026-W39": 17,
+"2026-W40": 9,
+"2026-W41": 11,
+"2026-W42": 3,
+"2026-W43": 40,
+"2026-W44": 17,
+"2026-W45": 14,
+"2026-W46": 27,
+"2026-W47": 10,
+"2026-W48": 12,
+"2026-W49": 16,
+"2026-W50": 5
 },
-"gr_vraag": "online haat | haatreacties | online discriminatie | online bedreigingen | haatzaaien | racisme online | online intimidatie",
+"gr_vraag": "online haat | haatreacties | online discriminatie | online bedreigingen | haatzaaien | racisme online | online intimidatie | v2",
 "po": {
 "2026-W38": 0,
 "2026-W39": 1,
@@ -880,6 +904,12 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
+},
+"yt_omvang": {
+"waarde": 0.0004,
+"anker": "muziek",
+"vraag": "haatreacties | haters",
+"datum": "2026-12-17"
 }
 },
 "Manosphere": {
@@ -926,7 +956,7 @@
 "2026-W47": 8.0,
 "2026-W48": 14.0,
 "2026-W49": 16.0,
-"2026-W50": 18.0
+"2026-W50": 19.0
 },
 "yt": {
 "2026-W38": 13.0,
@@ -941,7 +971,7 @@
 "2026-W47": 9.0,
 "2026-W48": 11.0,
 "2026-W49": 13.0,
-"2026-W50": 15.0
+"2026-W50": 16.0
 },
 "tk": {
 "2026-W38": 1,
@@ -973,7 +1003,7 @@
 "2026-W47": 28,
 "2026-W48": 45,
 "2026-W49": 29,
-"2026-W50": 19
+"2026-W50": 20
 },
 "bs_vraag": "manosphere | andrew tate | incel | vrouwenhaat online | looksmaxxing | alfaman",
 "oa": {
@@ -1023,6 +1053,31 @@
 "2026-W50": 9
 },
 "gr": {
+"2026-W38": 3,
+"2026-W39": 11,
+"2026-W40": 1,
+"2026-W41": 3,
+"2026-W42": 7,
+"2026-W43": 0,
+"2026-W44": 5,
+"2026-W45": 1,
+"2026-W46": 6,
+"2026-W47": 4,
+"2026-W48": 10,
+"2026-W49": 13,
+"2026-W50": 2
+},
+"gr_vraag": "manosphere | andrew tate | incel | vrouwenhaat online | looksmaxxing | alfaman | v2",
+"pc": {
+"2026-W51": 1
+},
+"yt_omvang": {
+"waarde": 0.0281,
+"anker": "muziek",
+"vraag": "andrew tate | sigma male | alpha male | looksmaxxing",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -1036,10 +1091,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "manosphere | andrew tate | incel | vrouwenhaat online | looksmaxxing | alfaman",
-"pc": {
-"2026-W51": 1
 }
 },
 "Radicalisering online": {
@@ -1085,7 +1136,7 @@
 "2026-W46": 11.0,
 "2026-W47": 28.0,
 "2026-W48": 17.0,
-"2026-W49": 4.0,
+"2026-W49": 5.0,
 "2026-W50": 13.0
 },
 "yt": {
@@ -1101,7 +1152,7 @@
 "2026-W47": 0.0,
 "2026-W48": 100.0,
 "2026-W49": 33.0,
-"2026-W50": 45.0
+"2026-W50": 44.0
 },
 "nw_vraag": "online radicalisering | radicaliserende jongeren | extremisme online | jihadisme online | rechts-extremisme online | accelerationisme | terreurverdachte tiener | links-extremisme online | extreemlinks | antifa | extreemrechts",
 "bs": {
@@ -1181,6 +1232,31 @@
 "2026-W50": 21
 },
 "gr": {
+"2026-W38": 8,
+"2026-W39": 36,
+"2026-W40": 10,
+"2026-W41": 11,
+"2026-W42": 9,
+"2026-W43": 7,
+"2026-W44": 13,
+"2026-W45": 9,
+"2026-W46": 13,
+"2026-W47": 11,
+"2026-W48": 11,
+"2026-W49": 17,
+"2026-W50": 8
+},
+"gr_vraag": "online radicalisering | radicaliserende jongeren | extremisme online | jihadisme online | rechts-extremisme online | accelerationisme | terreurverdachte tiener | links-extremisme online | extreemlinks | antifa | extreemrechts | v2",
+"pc": {
+"2026-W51": 1
+},
+"yt_omvang": {
+"waarde": 0.0009,
+"anker": "muziek",
+"vraag": "extremisme | antifa",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -1194,10 +1270,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "online radicalisering | radicaliserende jongeren | extremisme online | jihadisme online | rechts-extremisme online | accelerationisme | terreurverdachte tiener | links-extremisme online | extreemlinks | antifa | extreemrechts",
-"pc": {
-"2026-W51": 1
 }
 },
 "Complotdenken": {
@@ -1243,7 +1315,7 @@
 "2026-W46": 60.0,
 "2026-W47": 67.0,
 "2026-W48": 47.0,
-"2026-W49": 62.0,
+"2026-W49": 61.0,
 "2026-W50": 75.0
 },
 "yt": {
@@ -1336,6 +1408,31 @@
 "2026-W50": 2
 },
 "gr": {
+"2026-W38": 3,
+"2026-W39": 7,
+"2026-W40": 1,
+"2026-W41": 7,
+"2026-W42": 10,
+"2026-W43": 1,
+"2026-W44": 5,
+"2026-W45": 3,
+"2026-W46": 11,
+"2026-W47": 4,
+"2026-W48": 5,
+"2026-W49": 5,
+"2026-W50": 1
+},
+"gr_vraag": "complottheorie | complotdenken | complotdenkers | complottheorieën | samenzweringstheorie | samenzwering | v2",
+"pc": {
+"2026-W51": 1
+},
+"yt_omvang": {
+"waarde": 0.0041,
+"anker": "muziek",
+"vraag": "complottheorie | conspiracy",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -1349,10 +1446,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "complottheorie | complotdenken | complotdenkers | complottheorieën | samenzweringstheorie | samenzwering",
-"pc": {
-"2026-W51": 1
 }
 },
 "Desinformatie": {
@@ -1383,7 +1476,7 @@
 "2026-W46": 0,
 "2026-W47": 0,
 "2026-W48": 2,
-"2026-W49": 1,
+"2026-W49": 0,
 "2026-W50": 0
 },
 "gt": {
@@ -1398,7 +1491,7 @@
 "2026-W46": 24.0,
 "2026-W47": 0.0,
 "2026-W48": 37.0,
-"2026-W49": 27.0,
+"2026-W49": 26.0,
 "2026-W50": 34.0
 },
 "yt": {
@@ -1413,8 +1506,8 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 100.0,
-"2026-W49": 11.0,
-"2026-W50": 45.0
+"2026-W49": 9.0,
+"2026-W50": 37.0
 },
 "tk": {
 "2026-W38": 19,
@@ -1497,6 +1590,21 @@
 "2026-W50": 4
 },
 "gr": {
+"2026-W38": 42,
+"2026-W39": 88,
+"2026-W40": 48,
+"2026-W41": 106,
+"2026-W42": 60,
+"2026-W43": 28
+},
+"gr_vraag": "desinformatie | nepnieuws | misinformatie | nepaccounts | beïnvloedingscampagne | trollenleger | flooding the zone | whataboutism | whataboutisme | drogreden | drogredenen | nepexpert | valse expert | anekdotisch bewijs | v2",
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "fake news | nepnieuws",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -1510,8 +1618,7 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "desinformatie | nepnieuws | misinformatie | nepaccounts | beïnvloedingscampagne | trollenleger | flooding the zone | whataboutism | whataboutisme | drogreden | drogredenen | nepexpert | valse expert | anekdotisch bewijs"
+}
 },
 "Deepfakes": {
 "wp": {
@@ -1556,7 +1663,7 @@
 "2026-W46": 29.0,
 "2026-W47": 23.0,
 "2026-W48": 19.0,
-"2026-W49": 25.0,
+"2026-W49": 24.0,
 "2026-W50": 21.0
 },
 "yt": {
@@ -1571,7 +1678,7 @@
 "2026-W46": 0.0,
 "2026-W47": 52.0,
 "2026-W48": 0.0,
-"2026-W49": 102.0,
+"2026-W49": 103.0,
 "2026-W50": 107.0
 },
 "tk": {
@@ -1637,12 +1744,23 @@
 "2026-W49": 37,
 "2026-W50": 13
 },
-"gr": {
+"gr": {},
+"gr_vraag": "deepfake | deepfakes | deepnude | deepfakeporno | nepbeelden ai | ai-gegenereerde beelden | v2",
+"pc": {
+"2026-W51": 1
+},
+"yt_omvang": {
+"waarde": 0.002,
+"anker": "muziek",
+"vraag": "deepfake | ai fake",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
 "2026-W41": 0,
-"2026-W42": 0,
+"2026-W42": 1,
 "2026-W43": 0,
 "2026-W44": 0,
 "2026-W45": 0,
@@ -1651,10 +1769,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "deepfake | deepfakes | deepnude | deepfakeporno | nepbeelden ai | ai-gegenereerde beelden",
-"pc": {
-"2026-W51": 1
 }
 },
 "Factchecken": {
@@ -1685,7 +1799,7 @@
 "2026-W46": 14,
 "2026-W47": 14,
 "2026-W48": 12,
-"2026-W49": 7,
+"2026-W49": 8,
 "2026-W50": 8
 },
 "gt": {
@@ -1700,8 +1814,8 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 9.0,
-"2026-W50": 19.0
+"2026-W49": 8.0,
+"2026-W50": 22.0
 },
 "yt": {
 "2026-W38": 0,
@@ -1778,7 +1892,15 @@
 "2026-W49": 19,
 "2026-W50": 24
 },
-"gr": {
+"gr": {},
+"gr_vraag": "factcheck | factchecker | factcheckers | bronnenonderzoek | v2",
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "factcheck",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -1792,8 +1914,7 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "factcheck | factchecker | factcheckers | bronnenonderzoek"
+}
 },
 "Smartphoneverbod op school": {
 "nw": {
@@ -1823,7 +1944,7 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 29.0,
+"2026-W49": 32.0,
 "2026-W50": 60.0
 },
 "yt": {
@@ -1897,7 +2018,15 @@
 "2026-W49": 0,
 "2026-W50": 0
 },
-"gr": {
+"gr": {},
+"gr_vraag": "mobielverbod | telefoonverbod | smartphoneverbod | mobieltjesverbod | telefoon in de klas | smartphonevrije school | v2",
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "telefoonverbod school",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -1907,12 +2036,11 @@
 "2026-W44": 0,
 "2026-W45": 0,
 "2026-W46": 0,
-"2026-W47": 0,
+"2026-W47": 1,
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "mobielverbod | telefoonverbod | smartphoneverbod | mobieltjesverbod | telefoon in de klas | smartphonevrije school"
+}
 },
 "Schermtijd": {
 "wp": {
@@ -1958,7 +2086,7 @@
 "2026-W47": 73.0,
 "2026-W48": 65.0,
 "2026-W49": 95.0,
-"2026-W50": 82.0
+"2026-W50": 79.0
 },
 "yt": {
 "2026-W38": 64.0,
@@ -1972,7 +2100,7 @@
 "2026-W46": 60.0,
 "2026-W47": 76.0,
 "2026-W48": 89.0,
-"2026-W49": 25.0,
+"2026-W49": 26.0,
 "2026-W50": 58.0
 },
 "tk": {
@@ -2039,7 +2167,18 @@
 "2026-W49": 3,
 "2026-W50": 3
 },
-"gr": {
+"gr": {},
+"gr_vraag": "schermtijd | schermgebruik | schermtijdrichtlijn | ouderlijk toezicht | digitale balans | v2",
+"pc": {
+"2026-W51": 2
+},
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "screen time | schermtijd | digitale balans",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -2053,10 +2192,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "schermtijd | schermgebruik | schermtijdrichtlijn | ouderlijk toezicht | digitale balans",
-"pc": {
-"2026-W51": 2
 }
 },
 "Doomscrolling": {
@@ -2102,8 +2237,8 @@
 "2026-W46": 82.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 11.0,
-"2026-W50": 71.0
+"2026-W49": 12.0,
+"2026-W50": 65.0
 },
 "yt": {
 "2026-W38": 0.0,
@@ -2117,7 +2252,7 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 8.0,
+"2026-W49": 10.0,
 "2026-W50": 33.0
 },
 "tk": {
@@ -2180,7 +2315,15 @@
 "2026-W49": 1,
 "2026-W50": 2
 },
-"gr": {
+"gr": {},
+"gr_vraag": "doomscrolling | eindeloos scrollen | telefoonverslaving | socialemediaverslaving | verslavend ontwerp | v2",
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "doomscrolling | phone addiction",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -2194,8 +2337,7 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "doomscrolling | eindeloos scrollen | telefoonverslaving | socialemediaverslaving | verslavend ontwerp"
+}
 },
 "Brainrot": {
 "wp": {
@@ -2256,7 +2398,7 @@
 "2026-W47": 38.0,
 "2026-W48": 36.0,
 "2026-W49": 38.0,
-"2026-W50": 29.0
+"2026-W50": 30.0
 },
 "tk": {
 "2026-W38": 0,
@@ -2320,7 +2462,15 @@
 "2026-W49": 4,
 "2026-W50": 0
 },
-"gr": {
+"gr": {},
+"gr_vraag": "brainrot | brain rot | skibidi | Italian brainrot | v2",
+"yt_omvang": {
+"waarde": 0.1652,
+"anker": "muziek",
+"vraag": "brainrot | skibidi | italian brainrot",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -2334,8 +2484,7 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "brainrot | brain rot | skibidi | Italian brainrot"
+}
 },
 "Gaming": {
 "wp": {
@@ -2365,7 +2514,7 @@
 "2026-W46": 69,
 "2026-W47": 84,
 "2026-W48": 75,
-"2026-W49": 94,
+"2026-W49": 93,
 "2026-W50": 100
 },
 "gt": {
@@ -2380,7 +2529,7 @@
 "2026-W46": 52.0,
 "2026-W47": 122.0,
 "2026-W48": 103.0,
-"2026-W49": 78.0,
+"2026-W49": 77.0,
 "2026-W50": 65.0
 },
 "yt": {
@@ -2396,7 +2545,7 @@
 "2026-W47": 219.0,
 "2026-W48": 186.0,
 "2026-W49": 138.0,
-"2026-W50": 128.0
+"2026-W50": 129.0
 },
 "tk": {
 "2026-W38": 0,
@@ -2459,10 +2608,21 @@
 "2026-W46": 13,
 "2026-W47": 14,
 "2026-W48": 5,
-"2026-W49": 65,
+"2026-W49": 63,
 "2026-W50": 46
 },
-"gr": {
+"gr": {},
+"gr_vraag": "gameverslaving | roblox | fortnite | gamen kinderen | gamers | GTA | GTA 6 | GTA6 | v2",
+"pc": {
+"2026-W51": 5
+},
+"yt_omvang": {
+"waarde": 5.8357,
+"anker": "muziek",
+"vraag": "roblox | fortnite | minecraft | gta",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -2476,10 +2636,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "gameverslaving | roblox | fortnite | gamen kinderen | gamers | GTA | GTA 6 | GTA6",
-"pc": {
-"2026-W51": 5
 }
 },
 "Lootboxen": {
@@ -2603,7 +2759,15 @@
 "2026-W49": 0,
 "2026-W50": 0
 },
-"gr": {
+"gr": {},
+"gr_vraag": "lootbox | lootboxen | gokken in games | in-game aankopen | Kansspelautoriteit games | v2",
+"yt_omvang": {
+"waarde": 0.0034,
+"anker": "muziek",
+"vraag": "pack opening | lootbox",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -2617,8 +2781,7 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "lootbox | lootboxen | gokken in games | in-game aankopen | Kansspelautoriteit games"
+}
 },
 "Influencers": {
 "wp": {
@@ -2649,7 +2812,7 @@
 "2026-W47": 94,
 "2026-W48": 71,
 "2026-W49": 59,
-"2026-W50": 55
+"2026-W50": 54
 },
 "gt": {
 "2026-W38": 25.0,
@@ -2679,7 +2842,7 @@
 "2026-W47": 44.0,
 "2026-W48": 60.0,
 "2026-W49": 39.0,
-"2026-W50": 38.0
+"2026-W50": 37.0
 },
 "tk": {
 "2026-W38": 2,
@@ -2742,7 +2905,18 @@
 "2026-W49": 42,
 "2026-W50": 51
 },
-"gr": {
+"gr": {},
+"gr_vraag": "influencer | influencers | kidfluencer | influencermarketing | sluikreclame | v2",
+"pc": {
+"2026-W51": 6
+},
+"yt_omvang": {
+"waarde": 0.0603,
+"anker": "muziek",
+"vraag": "influencer | vlogger",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -2756,10 +2930,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "influencer | influencers | kidfluencer | influencermarketing | sluikreclame",
-"pc": {
-"2026-W51": 6
 }
 },
 "Creatief met media": {
@@ -2790,8 +2960,8 @@
 "2026-W46": 22,
 "2026-W47": 20,
 "2026-W48": 30,
-"2026-W49": 27,
-"2026-W50": 36
+"2026-W49": 28,
+"2026-W50": 37
 },
 "gt": {
 "2026-W38": 48.0,
@@ -2805,8 +2975,8 @@
 "2026-W46": 45.0,
 "2026-W47": 42.0,
 "2026-W48": 49.0,
-"2026-W49": 46.0,
-"2026-W50": 44.0
+"2026-W49": 47.0,
+"2026-W50": 43.0
 },
 "yt": {
 "2026-W38": 84.0,
@@ -2821,7 +2991,7 @@
 "2026-W47": 53.0,
 "2026-W48": 67.0,
 "2026-W49": 57.0,
-"2026-W50": 54.0
+"2026-W50": 56.0
 },
 "tk": {
 "2026-W38": 0,
@@ -2883,10 +3053,18 @@
 "2026-W49": 8,
 "2026-W50": 4
 },
-"gr": {
+"gr": {},
+"gr_vraag": "vloggen | podcast maken | contentcreator | contentmaker | videomaken | v2",
+"yt_omvang": {
+"waarde": 0.2737,
+"anker": "muziek",
+"vraag": "capcut | video editing | vlog maken",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
-"2026-W40": 0,
+"2026-W40": 1,
 "2026-W41": 0,
 "2026-W42": 0,
 "2026-W43": 0,
@@ -2897,8 +3075,7 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "vloggen | podcast maken | contentcreator | contentmaker | videomaken"
+}
 },
 "AI-chatbots": {
 "wp": {
@@ -2929,7 +3106,7 @@
 "2026-W47": 89,
 "2026-W48": 87,
 "2026-W49": 92,
-"2026-W50": 94
+"2026-W50": 93
 },
 "gt": {
 "2026-W38": 113.0,
@@ -2943,22 +3120,22 @@
 "2026-W46": 108.0,
 "2026-W47": 110.0,
 "2026-W48": 112.0,
-"2026-W49": 116.0,
-"2026-W50": 100.0
+"2026-W49": 117.0,
+"2026-W50": 101.0
 },
 "yt": {
 "2026-W38": 96.0,
 "2026-W39": 94.0,
 "2026-W40": 97.0,
-"2026-W41": 104.0,
+"2026-W41": 105.0,
 "2026-W42": 105.0,
 "2026-W43": 89.0,
 "2026-W44": 103.0,
 "2026-W45": 108.0,
-"2026-W46": 115.0,
-"2026-W47": 118.0,
-"2026-W48": 116.0,
-"2026-W49": 121.0,
+"2026-W46": 116.0,
+"2026-W47": 119.0,
+"2026-W48": 117.0,
+"2026-W49": 123.0,
 "2026-W50": 129.0
 },
 "tk": {
@@ -3020,13 +3197,24 @@
 "2026-W43": 43,
 "2026-W44": 54,
 "2026-W45": 33,
-"2026-W46": 130,
+"2026-W46": 126,
 "2026-W47": 205,
 "2026-W48": 125,
 "2026-W49": 151,
 "2026-W50": 170
 },
-"gr": {
+"gr": {},
+"gr_vraag": "chatgpt | ai-chatbot | chatbot | generatieve ai | taalmodel | Claude | chatbots | ai chatbot | Copilot | my ai | v2",
+"pc": {
+"2026-W51": 24
+},
+"yt_omvang": {
+"waarde": 1.335,
+"anker": "muziek",
+"vraag": "chatgpt | claude | chatbots | ai",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
@@ -3040,10 +3228,6 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "chatgpt | ai-chatbot | chatbot | generatieve ai | taalmodel | Claude | chatbots | ai chatbot | Copilot | my ai",
-"pc": {
-"2026-W51": 24
 }
 },
 "AI-vriendjes": {
@@ -3059,7 +3243,7 @@
 "2026-W46": 4,
 "2026-W47": 3,
 "2026-W48": 12,
-"2026-W49": 10,
+"2026-W49": 9,
 "2026-W50": 2
 },
 "gt": {
@@ -3089,8 +3273,8 @@
 "2026-W46": 52.0,
 "2026-W47": 0.0,
 "2026-W48": 65.0,
-"2026-W49": 26.0,
-"2026-W50": 67.0
+"2026-W49": 28.0,
+"2026-W50": 66.0
 },
 "tk": {
 "2026-W38": 0,
@@ -3148,22 +3332,29 @@
 "2026-W49": 1,
 "2026-W50": 0
 },
-"gr": {
+"gr": {},
+"gr_vraag": "ai-vriend | ai-vriendin | ai-companion | character.ai | replika | relatie met chatbot | v2",
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "character ai | ai girlfriend | ai boyfriend",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
 "2026-W41": 0,
 "2026-W42": 0,
 "2026-W43": 0,
-"2026-W44": 0,
+"2026-W44": 1,
 "2026-W45": 0,
-"2026-W46": 0,
-"2026-W47": 0,
+"2026-W46": 2,
+"2026-W47": 1,
 "2026-W48": 0,
-"2026-W49": 0,
+"2026-W49": 1,
 "2026-W50": 0
-},
-"gr_vraag": "ai-vriend | ai-vriendin | ai-companion | character.ai | replika | relatie met chatbot"
+}
 },
 "AI op school": {
 "nw": {
@@ -3193,7 +3384,7 @@
 "2026-W46": 11.0,
 "2026-W47": 8.0,
 "2026-W48": 11.0,
-"2026-W49": 17.0,
+"2026-W49": 18.0,
 "2026-W50": 26.0
 },
 "yt": {
@@ -3267,13 +3458,31 @@
 "2026-W49": 0,
 "2026-W50": 0
 },
-"gr": {
-"2026-W45": 0,
-"2026-W46": 0
-},
-"gr_vraag": "ai in het onderwijs | chatgpt school | ai op school | ai-fraude | spieken met ai | ai in de klas | claude school",
+"gr": {},
+"gr_vraag": "ai in het onderwijs | chatgpt school | ai op school | ai-fraude | spieken met ai | ai in de klas | claude school | v2",
 "pc": {
 "2026-W51": 1
+},
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "ai huiswerk | claude school",
+"datum": "2026-12-17"
+},
+"po": {
+"2026-W38": 2,
+"2026-W39": 1,
+"2026-W40": 2,
+"2026-W41": 1,
+"2026-W42": 3,
+"2026-W43": 1,
+"2026-W44": 2,
+"2026-W45": 2,
+"2026-W46": 0,
+"2026-W47": 3,
+"2026-W48": 0,
+"2026-W49": 1,
+"2026-W50": 2
 }
 },
 "Leeftijdsgrens": {
@@ -3307,8 +3516,8 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 8.0,
-"2026-W50": 34.0
+"2026-W49": 10.0,
+"2026-W50": 35.0
 },
 "yt": {
 "2026-W38": 0.0,
@@ -3323,7 +3532,7 @@
 "2026-W47": 0.0,
 "2026-W48": 0.0,
 "2026-W49": 15.0,
-"2026-W50": 45.0
+"2026-W50": 44.0
 },
 "nw": {
 "2026-W38": 23,
@@ -3399,24 +3608,31 @@
 "2026-W49": 23,
 "2026-W50": 4
 },
-"gr": {
+"gr": {},
+"gr_vraag": "EU Kids Act | leeftijdsgrens sociale media | socialemediaverbod | minimumleeftijd sociale media | verbod op sociale media voor kinderen | leeftijdsverificatie | leeftijdscontrole | leeftijdsgrens voor ai | leeftijdsgrens chatbots | leeftijdsgrens games | leeftijdscontrole app store | v2",
+"pc": {
+"2026-W51": 1
+},
+"yt_omvang": {
+"waarde": 0.0,
+"anker": "muziek",
+"vraag": "age verification | social media age limit | leeftijdsverificatie",
+"datum": "2026-12-17"
+},
+"po": {
 "2026-W38": 0,
 "2026-W39": 0,
 "2026-W40": 0,
 "2026-W41": 0,
 "2026-W42": 0,
 "2026-W43": 0,
-"2026-W44": 0,
+"2026-W44": 1,
 "2026-W45": 0,
 "2026-W46": 0,
 "2026-W47": 0,
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-},
-"gr_vraag": "EU Kids Act | leeftijdsgrens sociale media | socialemediaverbod | minimumleeftijd sociale media | verbod op sociale media voor kinderen | leeftijdsverificatie | leeftijdscontrole | leeftijdsgrens voor ai | leeftijdsgrens chatbots | leeftijdsgrens games | leeftijdscontrole app store",
-"pc": {
-"2026-W51": 1
 }
 },
 "_vakmedia": {
@@ -3567,25 +3783,25 @@
 "_opkomend": {
 "Sextortion": [
 {
+"term": "sextortion betekenis",
+"stijging": 110
+},
+{
 "term": "wat is sextortion",
 "stijging": 60
 }
 ],
 "Phishing en oplichting": [
 {
-"term": "wat betekent phishing",
-"stijging": 26750
-},
-{
 "term": "mijn overheid phishing",
-"stijging": 2300
+"stijging": 3550
 },
 {
 "term": "rabobank phishing melden",
-"stijging": 700
+"stijging": 750
 },
 {
-"term": "rabobank phishing",
+"term": "phishing rabobank",
 "stijging": 250
 },
 {
@@ -3595,65 +3811,69 @@
 {
 "term": "wat is phishing",
 "stijging": 110
+},
+{
+"term": "fishing",
+"stijging": 60
 }
 ],
 "Cyberpesten": [
 {
 "term": "wat is cyberpesten",
-"stijging": 1219250
+"stijging": 1241100
 }
 ],
 "Privacy en datadelen": [
 {
-"term": "datalek allunited",
-"stijging": 262050
+"term": "datalek hema",
+"stijging": 362650
 },
 {
-"term": "php datalek",
-"stijging": 171400
+"term": "allunited datalek",
+"stijging": 263600
+},
+{
+"term": "datalek php",
+"stijging": 171350
 },
 {
 "term": "all united datalek",
 "stijging": 82450
 },
 {
-"term": "wet privacy persoonsgegevens",
-"stijging": 41400
+"term": "iphone 18 pro max privacy screen protector",
+"stijging": 20750
 },
 {
 "term": "solvari datalek",
-"stijging": 19000
-},
-{
-"term": "discord checkpoint privacy settings",
-"stijging": 8050
+"stijging": 18750
 }
 ],
 "Online haat": [],
 "Manosphere": [
 {
-"term": "andrew toxic empire",
-"stijging": 211650
+"term": "toxic empire",
+"stijging": 210250
 },
 {
-"term": "toxic empire",
-"stijging": 209300
+"term": "andrew toxic empire",
+"stijging": 208450
 },
 {
 "term": "wie is andrew tate",
-"stijging": 142800
-},
-{
-"term": "incel co to",
-"stijging": 52300
+"stijging": 142300
 },
 {
 "term": "andrew tate gevangenis",
-"stijging": 50750
+"stijging": 47300
 },
 {
-"term": "andrew tate still in jail",
-"stijging": 23150
+"term": "incel co to",
+"stijging": 41200
+},
+{
+"term": "alpha male meme",
+"stijging": 22150
 }
 ],
 "Radicalisering online": [
@@ -3684,56 +3904,56 @@
 ],
 "Complotdenken": [
 {
-"term": "het cruise complot",
-"stijging": 363800
-},
-{
 "term": "britse complotdenker",
-"stijging": 279300
+"stijging": 371450
 },
 {
-"term": "complottheorie betekenis",
-"stijging": 80900
+"term": "het cruise complot",
+"stijging": 361000
 },
 {
 "term": "mh370 complot",
-"stijging": 16150
+"stijging": 17950
 },
 {
 "term": "complottheorie engels",
-"stijging": 80
+"stijging": 50
+},
+{
+"term": "wat is een complottheorie",
+"stijging": 40
 }
 ],
 "Desinformatie": [
 {
 "term": "wat is nepnieuws",
-"stijging": 1352900
+"stijging": 1379600
 },
 {
 "term": "wat is desinformatie",
-"stijging": 1201500
+"stijging": 1200900
 },
 {
 "term": "desinformatie betekenis",
-"stijging": 1119300
+"stijging": 1110750
+},
+{
+"term": "nepnieuws voorbeelden",
+"stijging": 401400
 },
 {
 "term": "fake news artikel",
-"stijging": 39750
+"stijging": 53350
 },
 {
 "term": "hoe herken je nepnieuws",
-"stijging": 26150
-},
-{
-"term": "wat is een drogreden",
-"stijging": 130
+"stijging": 27200
 }
 ],
 "Deepfakes": [
 {
 "term": "wat is deepfake",
-"stijging": 400
+"stijging": 350
 },
 {
 "term": "deepfake betekenis",
@@ -3741,11 +3961,11 @@
 },
 {
 "term": "deepnude app",
-"stijging": 110
+"stijging": 130
 },
 {
 "term": "wat is een deepfake",
-"stijging": 60
+"stijging": 40
 }
 ],
 "Factchecken": [],
@@ -3754,79 +3974,88 @@
 "Schermtijd": [
 {
 "term": "schermtijd per leeftijd",
-"stijging": 35200
+"stijging": 33750
 },
 {
 "term": "epic games ouderlijk toezicht",
-"stijging": 34650
+"stijging": 29900
 },
 {
 "term": "ouderlijk toezicht uitschakelen",
 "stijging": 250
 }
 ],
-"Doomscrolling": [],
+"Doomscrolling": [
+{
+"term": "doomscrolling krillion",
+"stijging": 78300
+}
+],
 "Brainrot": [
 {
 "term": "skibidi betekenis",
-"stijging": 143050
+"stijging": 142900
 },
 {
 "term": "italian brainrot clicker",
-"stijging": 30350
+"stijging": 50750
 },
 {
 "term": "skibidi toilet betekenis",
-"stijging": 25950
-},
-{
-"term": "skibidi meaning",
-"stijging": 20750
+"stijging": 23100
 },
 {
 "term": "anti brainrot phone",
-"stijging": 19650
+"stijging": 22250
+},
+{
+"term": "skibidi meaning",
+"stijging": 17000
 },
 {
 "term": "skibidi toilet meaning",
-"stijging": 13200
+"stijging": 12450
 }
 ],
 "Lootboxen": [],
 "Influencers": [
 {
 "term": "influencer vera dijkmans",
-"stijging": 1506150
+"stijging": 1503600
 },
 {
 "term": "la influencer snark",
-"stijging": 24950
+"stijging": 25550
 },
 {
 "term": "the influencer guru",
-"stijging": 23500
+"stijging": 23950
 },
 {
 "term": "influencer vast in amerika",
-"stijging": 17250
+"stijging": 17450
 },
 {
 "term": "influencer vera",
 "stijging": 10100
 },
 {
-"term": "influencer abby choi",
-"stijging": 7800
+"term": "influencer goeroe",
+"stijging": 7500
 }
 ],
 "Creatief met media": [
 {
 "term": "sinterklaas video maken",
-"stijging": 194700
+"stijging": 140200
+},
+{
+"term": "sint video maken",
+"stijging": 41050
 },
 {
 "term": "drone video laten maken",
-"stijging": 1800
+"stijging": 2050
 },
 {
 "term": "capcut template free download",
@@ -3834,21 +4063,17 @@
 },
 {
 "term": "capcut template download",
-"stijging": 90
+"stijging": 100
 },
 {
 "term": "capcut template for reels",
-"stijging": 90
-},
-{
-"term": "capcut gratis",
 "stijging": 80
 }
 ],
 "AI-chatbots": [
 {
 "term": "gemini argon",
-"stijging": 54600
+"stijging": 54550
 },
 {
 "term": "gemini 4 argon",
@@ -3856,72 +4081,72 @@
 },
 {
 "term": "claude duet",
-"stijging": 16750
+"stijging": 16500
 },
 {
 "term": "gemini 4 neon",
-"stijging": 15350
+"stijging": 15450
+},
+{
+"term": "openart ai",
+"stijging": 5950
 },
 {
 "term": "find my muse ai",
-"stijging": 2200
-},
-{
-"term": "gemini neon",
-"stijging": 1500
+"stijging": 2700
 }
 ],
 "AI-vriendjes": [
 {
 "term": "ai girlfriend free no sign up perchance",
-"stijging": 354900
+"stijging": 357150
 },
 {
 "term": "is character ai down",
-"stijging": 103250
+"stijging": 108700
 },
 {
 "term": "character ai bankrupt",
-"stijging": 4950
+"stijging": 5000
 },
 {
 "term": "free ai character chat without login",
-"stijging": 2850
+"stijging": 3350
+},
+{
+"term": "darlink ai",
+"stijging": 3300
 },
 {
 "term": "perchance ai character chat",
-"stijging": 140
-},
-{
-"term": "ai girlfriend simulator",
-"stijging": 110
+"stijging": 150
 }
 ],
 "AI op school": [],
 "Gaming": [
 {
-"term": "pirate token fortnite",
-"stijging": 355150
+"term": "pirate token",
+"stijging": 376100
 },
 {
-"term": "pirate token",
-"stijging": 350600
+"term": "pirate token fortnite",
+"stijging": 368950
 },
 {
 "term": "fortnite pirate shop",
-"stijging": 113300
-},
-{
-"term": "treasure hour fortnite",
-"stijging": 70950
+"stijging": 118150
 },
 {
 "term": "fortnite treasure hour",
-"stijging": 70000
+"stijging": 74650
 },
 {
-"term": "treasure hours fortnite",
-"stijging": 69600
+"term": "fortnite treasure hours",
+"stijging": 73000
+},
+{
+"term": "fortnite pirate shop token",
+"stijging": 57750
 }
 ]
 },
@@ -4688,7 +4913,6 @@
 "64736209462": "2026-12-16",
 "64725778568": "2026-12-16",
 "64727431651": "2026-12-16",
-"47007358802": "2026-12-16",
 "64734972715": "2026-12-16",
 "64731779689": "2026-12-16",
 "64758239260": "2026-12-16",
@@ -4941,46 +5165,9 @@
 "64689597215": "2026-12-15",
 "64672608201": "2026-12-15",
 "64710493369": "2026-12-15",
-"64684727921": "2026-12-15",
-"64696678745": "2026-12-15",
-"64533248798": "2026-12-15",
-"64679194573": "2026-12-15",
-"64689228739": "2026-12-15",
-"64680542441": "2026-12-15",
-"64680542444": "2026-12-15",
-"64669752309": "2026-12-15",
-"64668150451": "2026-12-15",
-"64684151874": "2026-12-15",
-"64687766935": "2026-12-15",
-"64681097963": "2026-12-15",
-"64666745778": "2026-12-15",
-"64680049222": "2026-12-15",
-"64674746351": "2026-12-15",
-"64702126732": "2026-12-15",
-"64669752310": "2026-12-15",
-"64667689699": "2026-12-15",
-"64686747644": "2026-12-15",
-"64674038462": "2026-12-15",
-"64680884765": "2026-12-15",
-"64674851759": "2026-12-15",
-"64653440026": "2026-12-14",
-"64675195428": "2026-12-14",
-"64651975007": "2026-12-14",
-"64664659949": "2026-12-14",
-"64642133726": "2026-12-14",
 "64651385681": "2026-12-14",
 "64663113266": "2026-12-14",
-"64650924392": "2026-12-14",
-"64638532358": "2026-12-14",
 "64651385682": "2026-12-14",
-"64632123803": "2026-12-14",
-"64638457671": "2026-12-14",
-"64638457672": "2026-12-14",
-"64647529693": "2026-12-14",
-"64738348430": "2026-12-14",
-"64628823203": "2026-12-14",
-"64637523019": "2026-12-14",
-"64644067605": "2026-12-14",
 "64627190889": "2026-12-14",
 "64654080479": "2026-12-14",
 "64615668814": "2026-12-14",
@@ -5170,9 +5357,6 @@
 "64700732272": "2026-12-15",
 "64691624220": "2026-12-15",
 "64678182324": "2026-12-14",
-"64651385681": "2026-12-14",
-"64663113266": "2026-12-14",
-"64651385682": "2026-12-14",
 "64702122311": "2026-12-14",
 "64631629061": "2026-12-14",
 "64623500504": "2026-12-14",
@@ -5196,11 +5380,7 @@
 "64650099633": "2026-12-14",
 "64663821300": "2026-12-14",
 "64657970853": "2026-12-14",
-"64678182324": "2026-12-14",
 "64640899197": "2026-12-14",
-"64702122311": "2026-12-14",
-"64631629061": "2026-12-14",
-"64623500504": "2026-12-14",
 "64631100848": "2026-12-14",
 "64648694896": "2026-12-14",
 "64663414777": "2026-12-14",
@@ -5243,7 +5423,6 @@
 "64668280632": "2026-12-14",
 "64658165654": "2026-12-14",
 "64686595283": "2026-12-14",
-"64640899197": "2026-12-14",
 "64718564323": "2026-12-14",
 "64668681558": "2026-12-14",
 "64678762039": "2026-12-14",
@@ -5358,7 +5537,9 @@
 "64636596141": "2026-12-14",
 "64624750598": "2026-12-14",
 "64620770450": "2026-12-14",
-"64643728952": "2026-12-14"
+"64643728952": "2026-12-14",
+"64771608563": "2026-12-17",
+"64771575583": "2026-12-16"
 },
 "start": "2026-W51",
 "versie": 2
