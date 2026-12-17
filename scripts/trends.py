@@ -1071,12 +1071,13 @@ def bereken(themas, maandagen, ruw):
     # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),
     # gemiddeld over de bronnen met echte aantallen, plus Google Trends gemeten tegen een vaste ijkterm.
     # YouTube idem, met een eigen ijkterm.
+    # Bronnen in dezelfde categorie (Nieuws en media) tellen samen als één: hun plaatsen worden eerst gemiddeld.
     for b in OMVANG_BRONNEN + ('gt', 'yt'):
         mee = sorted((r for r in uit if b in r['absoluut']), key=lambda r: r['absoluut'][b])
         for i, r in enumerate(mee):
-            r.setdefault('_rang', []).append(i / (len(mee) - 1) if len(mee) > 1 else 0.5)
+            r.setdefault('_rang', {}).setdefault(CATEGORIE.get(b, b), []).append(i / (len(mee) - 1) if len(mee) > 1 else 0.5)
     for r in uit:
-        rang = r.pop('_rang', [])
+        rang = [gemiddelde(v) for v in r.pop('_rang', {}).values()]
         r['omvang'] = round(100 * gemiddelde(rang)) if rang else None
     return uit
 
