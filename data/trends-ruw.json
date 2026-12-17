@@ -617,7 +617,8 @@
 "2026-W50": 149
 },
 "vm": {
-"2026-W51": 10
+"2026-W51": 10,
+"2025-W16": 1
 },
 "nw_vraag": "datalek | privacy van kinderen | persoonsgegevens | Autoriteit Persoonsgegevens | privacyschending",
 "bs": {
@@ -988,7 +989,9 @@
 "2026-W49": 3,
 "2026-W50": 1
 },
-"vm": {},
+"vm": {
+"2025-W29": 1
+},
 "nw_vraag": "manosphere | andrew tate | incel | vrouwenhaat online | looksmaxxing | alfaman",
 "bs": {
 "2026-W38": 21,
@@ -2369,7 +2372,9 @@
 "2026-W49": 0,
 "2026-W50": 0
 },
-"vm": {},
+"vm": {
+"2026-W51": 2
+},
 "nw_vraag": "doomscrolling | eindeloos scrollen | telefoonverslaving | socialemediaverslaving | verslavend ontwerp",
 "bs": {
 "2026-W38": 2,
@@ -2528,7 +2533,9 @@
 "2026-W49": 0,
 "2026-W50": 0
 },
-"vm": {},
+"vm": {
+"2025-W39": 1
+},
 "nw_vraag": "brainrot | brain rot | skibidi | Italian brainrot",
 "bs": {
 "2026-W38": 5,
@@ -2689,7 +2696,9 @@
 "2026-W49": 1,
 "2026-W50": 1
 },
-"vm": {},
+"vm": {
+"2026-W13": 1
+},
 "nw_vraag": "gameverslaving | roblox | fortnite | gamen kinderen | gamers | GTA | GTA 6 | GTA6",
 "bs": {
 "2026-W38": 9,
@@ -2755,7 +2764,7 @@
 },
 "gr_vraag": "gameverslaving | roblox | fortnite | gamen kinderen | gamers | GTA | GTA 6 | GTA6 | v2",
 "pc": {
-"2026-W51": 5
+"2026-W51": 6
 },
 "yt_omvang": {
 "waarde": 5.8357,
@@ -3051,7 +3060,7 @@
 "gr": {},
 "gr_vraag": "influencer | influencers | kidfluencer | influencermarketing | sluikreclame | v2",
 "pc": {
-"2026-W51": 6
+"2026-W51": 7
 },
 "yt_omvang": {
 "waarde": 0.0603,
@@ -3297,7 +3306,9 @@
 "2026-W50": 23
 },
 "vm": {
-"2026-W51": 2
+"2026-W51": 2,
+"2025-W17": 1,
+"2025-W16": 2
 },
 "nw_vraag": "chatgpt | ai-chatbot | chatbot | generatieve ai | taalmodel | Claude | chatbots | ai chatbot | Copilot | my ai",
 "bs": {
@@ -3349,7 +3360,7 @@
 "gr": {},
 "gr_vraag": "chatgpt | ai-chatbot | chatbot | generatieve ai | taalmodel | Claude | chatbots | ai chatbot | Copilot | my ai | v2",
 "pc": {
-"2026-W51": 24
+"2026-W51": 25
 },
 "yt_omvang": {
 "waarde": 1.335,
@@ -3949,7 +3960,13 @@
 "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-veel-meer-datalekken-door-cyberaanvallen": "2026-12-17",
 "https://www.security.nl/posting/966235/Duitse+overheid+waarschuwt+eigenaren+van+besmette+Androidtelefoons?channel=rss": "2026-12-17",
 "https://www.security.nl/posting/966229/Belastingtelefoon+verhuist+naar+cloud+van+Amerikaanse+leverancier?channel=rss": "2026-12-17",
-"https://www.security.nl/posting/966225/AP+ziet+sterke+toename+van+het+aantal+datalekken+in+Nederland?channel=rss": "2026-12-17"
+"https://www.security.nl/posting/966225/AP+ziet+sterke+toename+van+het+aantal+datalekken+in+Nederland?channel=rss": "2026-12-17",
+"https://www.security.nl/posting/966258/Microsoft+meldt+actief+misbruik+van+iis2bleed-lek+in+Windows+HTTP_sys?channel=rss": "2026-12-17",
+"https://www.security.nl/posting/966252/Kabinet+trekt+miljoenen+euro%27s+uit+voor+inzet+van+AI+in+de+zorg?channel=rss": "2026-12-17",
+"https://www.security.nl/posting/966250/NCTV%3A+ruim+helft+Nederlanders+maakt+zich+zorgen+over+cyberdreigingen?channel=rss": "2026-12-17",
+"https://www.security.nl/posting/966238/Cisco-lek+dat+controle+over+firewalls+geeft+misbruikt+bij+aanvallen?channel=rss": "2026-12-17",
+"https://nos.nl/l/2644330": "2026-12-17",
+"https://www.nu.nl/tech/6420197/tiktok-is-volgens-eu-te-verslavend-en-krijgt-daarom-boete-van-19-miljard-euro.html": "2026-12-17"
 },
 "start": "2026-W51",
 "start_versie": 2
@@ -5726,7 +5743,60 @@
 "64772094193": "2026-12-16",
 "64772637718": "2026-12-16",
 "64772458262": "2026-12-16",
-"64772998041": "2026-12-16"
+"64772998041": "2026-12-16",
+"64777826900": "2026-12-17",
+"64777826906": "2026-12-17",
+"64777600765": "2026-12-17",
+"64776979648": "2026-12-17",
+"64776624188": "2026-12-17",
+"64776463961": "2026-12-17",
+"64776395662": "2026-12-17",
+"64776291286": "2026-12-17",
+"64776090129": "2026-12-17",
+"64776463963": "2026-12-17",
+"64774272972": "2026-12-17",
+"64775192974": "2026-12-17",
+"64774357988": "2026-12-17",
+"64774705938": "2026-12-17",
+"64776463965": "2026-12-17",
+"64774789494": "2026-12-17",
+"64774613632": "2026-12-17",
+"64775533043": "2026-12-17",
+"64774355794": "2026-12-17",
+"64777172015": "2026-12-17",
+"64776463967": "2026-12-17",
+"64775390308": "2026-12-17",
+"64775390310": "2026-12-17",
+"64776009103": "2026-12-17",
+"64774355795": "2026-12-17",
+"64776463969": "2026-12-17",
+"64776463970": "2026-12-17",
+"64776041660": "2026-12-17",
+"64774891731": "2026-12-17",
+"64774355796": "2026-12-17",
+"64774355797": "2026-12-17",
+"64774355798": "2026-12-17",
+"64774218391": "2026-12-17",
+"64776463972": "2026-12-17",
+"64776306787": "2026-12-17",
+"64774481038": "2026-12-17",
+"64776463974": "2026-12-17",
+"64776463976": "2026-12-17",
+"64773650637": "2026-12-17",
+"64774829445": "2026-12-17",
+"64776149329": "2026-12-17",
+"64776463978": "2026-12-17",
+"64776463980": "2026-12-17",
+"64776463982": "2026-12-17",
+"64776463983": "2026-12-17",
+"64776463985": "2026-12-17",
+"64776463987": "2026-12-17",
+"64774519462": "2026-12-16",
+"64774305843": "2026-12-16",
+"64776047648": "2026-12-16",
+"64774579058": "2026-12-16",
+"64774725313": "2026-12-16",
+"64774653682": "2026-12-16"
 },
 "start": "2026-W51",
 "versie": 2
