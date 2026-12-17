@@ -28,10 +28,10 @@
 "2026-W47": 12,
 "2026-W48": 10,
 "2026-W49": 8,
-"2026-W50": 6
+"2026-W50": 7
 },
 "gt": {
-"2026-W38": 0.0,
+"2026-W38": 16.0,
 "2026-W39": 0.0,
 "2026-W40": 0.0,
 "2026-W41": 0.0,
@@ -42,23 +42,23 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 34.0,
+"2026-W49": 40.0,
 "2026-W50": 8.0
 },
 "yt": {
-"2026-W38": 0,
-"2026-W39": 0,
-"2026-W40": 0,
-"2026-W41": 0,
-"2026-W42": 0,
-"2026-W43": 0,
-"2026-W44": 0,
-"2026-W45": 0,
-"2026-W46": 0,
-"2026-W47": 0,
-"2026-W48": 0,
-"2026-W49": 0,
-"2026-W50": 0
+"2026-W38": 0.0,
+"2026-W39": 0.0,
+"2026-W40": 0.0,
+"2026-W41": 0.0,
+"2026-W42": 0.0,
+"2026-W43": 0.0,
+"2026-W44": 100.0,
+"2026-W45": 0.0,
+"2026-W46": 0.0,
+"2026-W47": 0.0,
+"2026-W48": 0.0,
+"2026-W49": 0.0,
+"2026-W50": 0.0
 },
 "tk": {
 "2026-W38": 1,
@@ -203,37 +203,37 @@
 "2026-W47": 38,
 "2026-W48": 48,
 "2026-W49": 46,
-"2026-W50": 61
+"2026-W50": 62
 },
 "gt": {
-"2026-W38": 54.0,
-"2026-W39": 21.0,
-"2026-W40": 21.0,
+"2026-W38": 51.0,
+"2026-W39": 20.0,
+"2026-W40": 20.0,
 "2026-W41": 12.0,
-"2026-W42": 29.0,
-"2026-W43": 43.0,
-"2026-W44": 20.0,
-"2026-W45": 26.0,
+"2026-W42": 28.0,
+"2026-W43": 41.0,
+"2026-W44": 19.0,
+"2026-W45": 25.0,
 "2026-W46": 6.0,
-"2026-W47": 20.0,
-"2026-W48": 5.0,
-"2026-W49": 6.0,
+"2026-W47": 19.0,
+"2026-W48": 4.0,
+"2026-W49": 7.0,
 "2026-W50": 8.0
 },
 "yt": {
-"2026-W38": 106.0,
-"2026-W39": 111.0,
-"2026-W40": 112.0,
-"2026-W41": 110.0,
-"2026-W42": 128.0,
-"2026-W43": 137.0,
-"2026-W44": 143.0,
-"2026-W45": 150.0,
-"2026-W46": 114.0,
-"2026-W47": 101.0,
-"2026-W48": 119.0,
-"2026-W49": 109.0,
-"2026-W50": 100.0
+"2026-W38": 110.0,
+"2026-W39": 104.0,
+"2026-W40": 110.0,
+"2026-W41": 106.0,
+"2026-W42": 98.0,
+"2026-W43": 164.0,
+"2026-W44": 138.0,
+"2026-W45": 159.0,
+"2026-W46": 116.0,
+"2026-W47": 86.0,
+"2026-W48": 138.0,
+"2026-W49": 117.0,
+"2026-W50": 102.0
 },
 "vm": {
 "2026-W51": 1
@@ -314,7 +314,7 @@
 },
 "gd_vraag": "(phishing OR \"online scam\" OR \"online fraud\") sourcelang:dutch",
 "md": {
-"2026-W38": 11,
+"2026-W38": 9,
 "2026-W39": 36,
 "2026-W40": 35,
 "2026-W41": 36,
@@ -405,13 +405,13 @@
 "2026-W41": 0.0,
 "2026-W42": 0.0,
 "2026-W43": 0.0,
-"2026-W44": 79.0,
+"2026-W44": 0.0,
 "2026-W45": 0.0,
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 29.0,
-"2026-W50": 62.0
+"2026-W49": 23.0,
+"2026-W50": 42.0
 },
 "yt": {
 "2026-W38": 0,
@@ -573,11 +573,11 @@
 "2026-W50": 96
 },
 "gt": {
-"2026-W38": 31.0,
+"2026-W38": 32.0,
 "2026-W39": 35.0,
 "2026-W40": 25.0,
-"2026-W41": 22.0,
-"2026-W42": 21.0,
+"2026-W41": 21.0,
+"2026-W42": 19.0,
 "2026-W43": 19.0,
 "2026-W44": 18.0,
 "2026-W45": 15.0,
@@ -588,19 +588,19 @@
 "2026-W50": 21.0
 },
 "yt": {
-"2026-W38": 50.0,
-"2026-W39": 48.0,
-"2026-W40": 46.0,
-"2026-W41": 42.0,
-"2026-W42": 38.0,
-"2026-W43": 37.0,
-"2026-W44": 40.0,
-"2026-W45": 33.0,
-"2026-W46": 39.0,
-"2026-W47": 44.0,
-"2026-W48": 30.0,
-"2026-W49": 44.0,
-"2026-W50": 35.0
+"2026-W38": 57.0,
+"2026-W39": 61.0,
+"2026-W40": 60.0,
+"2026-W41": 54.0,
+"2026-W42": 48.0,
+"2026-W43": 43.0,
+"2026-W44": 38.0,
+"2026-W45": 37.0,
+"2026-W46": 33.0,
+"2026-W47": 46.0,
+"2026-W48": 49.0,
+"2026-W49": 42.0,
+"2026-W50": 39.0
 },
 "tk": {
 "2026-W38": 77,
@@ -618,7 +618,7 @@
 "2026-W50": 149
 },
 "vm": {
-"2026-W51": 11
+"2026-W51": 12
 },
 "nw_vraag": "datalek | privacy van kinderen | persoonsgegevens | Autoriteit Persoonsgegevens | privacyschending",
 "bs": {
@@ -728,7 +728,7 @@
 "2026-W50": 0
 },
 "pc": {
-"2026-W51": 16
+"2026-W51": 17
 },
 "yt_omvang": {
 "waarde": 0.0023,
@@ -736,7 +736,10 @@
 "vraag": "privacy instellingen | privacy",
 "datum": "2026-12-17"
 },
-"mh": {}
+"mh": {},
+"tz": {
+"2026-W51": 1
+}
 },
 "Online haat": {
 "wp": {
@@ -781,23 +784,23 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 100.0,
-"2026-W49": 0.0,
-"2026-W50": 8.0
+"2026-W49": 4.0,
+"2026-W50": 7.0
 },
 "yt": {
-"2026-W38": 69.0,
+"2026-W38": 46.0,
 "2026-W39": 0.0,
-"2026-W40": 95.0,
-"2026-W41": 66.0,
+"2026-W40": 46.0,
+"2026-W41": 71.0,
 "2026-W42": 0.0,
-"2026-W43": 48.0,
-"2026-W44": 67.0,
-"2026-W45": 69.0,
-"2026-W46": 0.0,
-"2026-W47": 58.0,
-"2026-W48": 91.0,
-"2026-W49": 96.0,
-"2026-W50": 74.0
+"2026-W43": 47.0,
+"2026-W44": 86.0,
+"2026-W45": 80.0,
+"2026-W46": 40.0,
+"2026-W47": 0.0,
+"2026-W48": 79.0,
+"2026-W49": 22.0,
+"2026-W50": 69.0
 },
 "vm": {},
 "nw_vraag": "online haat | haatreacties | online discriminatie | online bedreigingen | haatzaaien | racisme online | online intimidatie",
@@ -946,33 +949,33 @@
 "2026-W50": 20
 },
 "gt": {
-"2026-W38": 13.0,
+"2026-W38": 12.0,
 "2026-W39": 15.0,
-"2026-W40": 13.0,
+"2026-W40": 12.0,
 "2026-W41": 13.0,
 "2026-W42": 10.0,
-"2026-W43": 8.0,
-"2026-W44": 8.0,
+"2026-W43": 7.0,
+"2026-W44": 7.0,
 "2026-W45": 7.0,
-"2026-W46": 9.0,
+"2026-W46": 7.0,
 "2026-W47": 8.0,
 "2026-W48": 13.0,
-"2026-W49": 16.0,
-"2026-W50": 18.0
+"2026-W49": 14.0,
+"2026-W50": 17.0
 },
 "yt": {
-"2026-W38": 13.0,
-"2026-W39": 18.0,
+"2026-W38": 12.0,
+"2026-W39": 15.0,
 "2026-W40": 11.0,
 "2026-W41": 13.0,
-"2026-W42": 12.0,
+"2026-W42": 13.0,
 "2026-W43": 13.0,
-"2026-W44": 12.0,
+"2026-W44": 11.0,
 "2026-W45": 11.0,
-"2026-W46": 14.0,
+"2026-W46": 12.0,
 "2026-W47": 9.0,
-"2026-W48": 11.0,
-"2026-W49": 13.0,
+"2026-W48": 12.0,
+"2026-W49": 12.0,
 "2026-W50": 15.0
 },
 "tk": {
@@ -1127,34 +1130,34 @@
 "2026-W50": 0
 },
 "gt": {
-"2026-W38": 10.0,
-"2026-W39": 25.0,
-"2026-W40": 19.0,
-"2026-W41": 53.0,
-"2026-W42": 104.0,
-"2026-W43": 34.0,
-"2026-W44": 12.0,
+"2026-W38": 12.0,
+"2026-W39": 33.0,
+"2026-W40": 15.0,
+"2026-W41": 49.0,
+"2026-W42": 100.0,
+"2026-W43": 32.0,
+"2026-W44": 9.0,
 "2026-W45": 13.0,
 "2026-W46": 11.0,
-"2026-W47": 28.0,
+"2026-W47": 27.0,
 "2026-W48": 17.0,
-"2026-W49": 4.0,
+"2026-W49": 8.0,
 "2026-W50": 13.0
 },
 "yt": {
 "2026-W38": 0.0,
-"2026-W39": 59.0,
+"2026-W39": 75.0,
 "2026-W40": 0.0,
 "2026-W41": 0.0,
-"2026-W42": 56.0,
-"2026-W43": 48.0,
+"2026-W42": 68.0,
+"2026-W43": 0.0,
 "2026-W44": 0.0,
 "2026-W45": 0.0,
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 100.0,
-"2026-W49": 33.0,
-"2026-W50": 44.0
+"2026-W49": 36.0,
+"2026-W50": 53.0
 },
 "nw_vraag": "online radicalisering | radicaliserende jongeren | extremisme online | jihadisme online | rechts-extremisme online | accelerationisme | terreurverdachte tiener | links-extremisme online | extreemlinks | antifa | extreemrechts",
 "bs": {
@@ -1303,36 +1306,36 @@
 "2026-W47": 25,
 "2026-W48": 10,
 "2026-W49": 18,
-"2026-W50": 21
+"2026-W50": 22
 },
 "gt": {
-"2026-W38": 159.0,
-"2026-W39": 74.0,
-"2026-W40": 68.0,
+"2026-W38": 151.0,
+"2026-W39": 73.0,
+"2026-W40": 55.0,
 "2026-W41": 59.0,
-"2026-W42": 37.0,
-"2026-W43": 87.0,
+"2026-W42": 46.0,
+"2026-W43": 68.0,
 "2026-W44": 52.0,
-"2026-W45": 82.0,
-"2026-W46": 59.0,
-"2026-W47": 67.0,
-"2026-W48": 47.0,
-"2026-W49": 62.0,
+"2026-W45": 81.0,
+"2026-W46": 62.0,
+"2026-W47": 70.0,
+"2026-W48": 57.0,
+"2026-W49": 59.0,
 "2026-W50": 73.0
 },
 "yt": {
 "2026-W38": 100.0,
-"2026-W39": 71.0,
-"2026-W40": 73.0,
-"2026-W41": 71.0,
-"2026-W42": 74.0,
-"2026-W43": 69.0,
-"2026-W44": 76.0,
-"2026-W45": 62.0,
-"2026-W46": 81.0,
-"2026-W47": 56.0,
-"2026-W48": 60.0,
-"2026-W49": 22.0,
+"2026-W39": 72.0,
+"2026-W40": 68.0,
+"2026-W41": 44.0,
+"2026-W42": 66.0,
+"2026-W43": 71.0,
+"2026-W44": 77.0,
+"2026-W45": 60.0,
+"2026-W46": 62.0,
+"2026-W47": 60.0,
+"2026-W48": 55.0,
+"2026-W49": 45.0,
 "2026-W50": 61.0
 },
 "tk": {
@@ -1482,19 +1485,19 @@
 "2026-W50": 1
 },
 "gt": {
-"2026-W38": 40.0,
-"2026-W39": 44.0,
-"2026-W40": 26.0,
-"2026-W41": 24.0,
-"2026-W42": 18.0,
+"2026-W38": 26.0,
+"2026-W39": 31.0,
+"2026-W40": 15.0,
+"2026-W41": 35.0,
+"2026-W42": 0.0,
 "2026-W43": 0.0,
-"2026-W44": 26.0,
-"2026-W45": 34.0,
-"2026-W46": 24.0,
-"2026-W47": 0.0,
-"2026-W48": 37.0,
-"2026-W49": 26.0,
-"2026-W50": 34.0
+"2026-W44": 24.0,
+"2026-W45": 25.0,
+"2026-W46": 30.0,
+"2026-W47": 10.0,
+"2026-W48": 21.0,
+"2026-W49": 24.0,
+"2026-W50": 33.0
 },
 "yt": {
 "2026-W38": 0.0,
@@ -1507,9 +1510,9 @@
 "2026-W45": 0.0,
 "2026-W46": 0.0,
 "2026-W47": 0.0,
-"2026-W48": 100.0,
-"2026-W49": 10.0,
-"2026-W50": 41.0
+"2026-W48": 0.0,
+"2026-W49": 13.0,
+"2026-W50": 52.0
 },
 "tk": {
 "2026-W38": 19,
@@ -1658,37 +1661,37 @@
 "2026-W47": 11,
 "2026-W48": 9,
 "2026-W49": 8,
-"2026-W50": 9
+"2026-W50": 8
 },
 "gt": {
-"2026-W38": 31.0,
+"2026-W38": 28.0,
 "2026-W39": 100.0,
-"2026-W40": 37.0,
-"2026-W41": 20.0,
+"2026-W40": 33.0,
+"2026-W41": 21.0,
 "2026-W42": 22.0,
 "2026-W43": 20.0,
-"2026-W44": 35.0,
-"2026-W45": 28.0,
-"2026-W46": 29.0,
+"2026-W44": 30.0,
+"2026-W45": 31.0,
+"2026-W46": 30.0,
 "2026-W47": 23.0,
-"2026-W48": 19.0,
-"2026-W49": 25.0,
+"2026-W48": 16.0,
+"2026-W49": 22.0,
 "2026-W50": 21.0
 },
 "yt": {
 "2026-W38": 0.0,
 "2026-W39": 0.0,
-"2026-W40": 58.0,
+"2026-W40": 0.0,
 "2026-W41": 0.0,
 "2026-W42": 0.0,
-"2026-W43": 49.0,
-"2026-W44": 48.0,
+"2026-W43": 0.0,
+"2026-W44": 0.0,
 "2026-W45": 0.0,
 "2026-W46": 0.0,
-"2026-W47": 52.0,
+"2026-W47": 47.0,
 "2026-W48": 0.0,
-"2026-W49": 103.0,
-"2026-W50": 108.0
+"2026-W49": 47.0,
+"2026-W50": 115.0
 },
 "tk": {
 "2026-W38": 2,
@@ -1847,8 +1850,8 @@
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 12.0,
-"2026-W50": 15.0
+"2026-W49": 10.0,
+"2026-W50": 14.0
 },
 "yt": {
 "2026-W38": 0,
@@ -2000,13 +2003,13 @@
 "2026-W41": 0.0,
 "2026-W42": 0.0,
 "2026-W43": 0.0,
-"2026-W44": 0.0,
+"2026-W44": 100.0,
 "2026-W45": 0.0,
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 37.0,
-"2026-W50": 59.0
+"2026-W49": 26.0,
+"2026-W50": 54.0
 },
 "yt": {
 "2026-W38": 0,
@@ -2163,34 +2166,34 @@
 "2026-W50": 19
 },
 "gt": {
-"2026-W38": 92.0,
-"2026-W39": 71.0,
-"2026-W40": 78.0,
-"2026-W41": 82.0,
-"2026-W42": 83.0,
-"2026-W43": 75.0,
-"2026-W44": 86.0,
-"2026-W45": 93.0,
-"2026-W46": 76.0,
-"2026-W47": 73.0,
-"2026-W48": 65.0,
-"2026-W49": 95.0,
-"2026-W50": 81.0
+"2026-W38": 84.0,
+"2026-W39": 64.0,
+"2026-W40": 73.0,
+"2026-W41": 77.0,
+"2026-W42": 76.0,
+"2026-W43": 64.0,
+"2026-W44": 85.0,
+"2026-W45": 100.0,
+"2026-W46": 80.0,
+"2026-W47": 72.0,
+"2026-W48": 63.0,
+"2026-W49": 88.0,
+"2026-W50": 78.0
 },
 "yt": {
-"2026-W38": 64.0,
+"2026-W38": 0.0,
 "2026-W39": 0.0,
 "2026-W40": 0.0,
 "2026-W41": 0.0,
 "2026-W42": 0.0,
-"2026-W43": 0.0,
-"2026-W44": 93.0,
-"2026-W45": 92.0,
+"2026-W43": 68.0,
+"2026-W44": 71.0,
+"2026-W45": 0.0,
 "2026-W46": 60.0,
-"2026-W47": 76.0,
-"2026-W48": 89.0,
+"2026-W47": 75.0,
+"2026-W48": 68.0,
 "2026-W49": 25.0,
-"2026-W50": 59.0
+"2026-W50": 61.0
 },
 "tk": {
 "2026-W38": 1,
@@ -2339,23 +2342,23 @@
 "2026-W46": 7,
 "2026-W47": 4,
 "2026-W48": 7,
-"2026-W49": 5,
+"2026-W49": 4,
 "2026-W50": 8
 },
 "gt": {
 "2026-W38": 0.0,
 "2026-W39": 0.0,
-"2026-W40": 0.0,
+"2026-W40": 81.0,
 "2026-W41": 0.0,
 "2026-W42": 0.0,
 "2026-W43": 0.0,
 "2026-W44": 0.0,
-"2026-W45": 0.0,
-"2026-W46": 82.0,
-"2026-W47": 0.0,
+"2026-W45": 89.0,
+"2026-W46": 95.0,
+"2026-W47": 88.0,
 "2026-W48": 0.0,
-"2026-W49": 6.0,
-"2026-W50": 69.0
+"2026-W49": 7.0,
+"2026-W50": 79.0
 },
 "yt": {
 "2026-W38": 0.0,
@@ -2363,14 +2366,14 @@
 "2026-W40": 0.0,
 "2026-W41": 0.0,
 "2026-W42": 0.0,
-"2026-W43": 0.0,
-"2026-W44": 76.0,
-"2026-W45": 100.0,
+"2026-W43": 88.0,
+"2026-W44": 100.0,
+"2026-W45": 0.0,
 "2026-W46": 0.0,
 "2026-W47": 0.0,
-"2026-W48": 0.0,
-"2026-W49": 12.0,
-"2026-W50": 31.0
+"2026-W48": 92.0,
+"2026-W49": 19.0,
+"2026-W50": 46.0
 },
 "tk": {
 "2026-W38": 0,
@@ -2519,33 +2522,33 @@
 },
 "gt": {
 "2026-W38": 15.0,
-"2026-W39": 15.0,
+"2026-W39": 16.0,
 "2026-W40": 14.0,
 "2026-W41": 16.0,
-"2026-W42": 17.0,
+"2026-W42": 16.0,
 "2026-W43": 13.0,
-"2026-W44": 13.0,
-"2026-W45": 15.0,
-"2026-W46": 12.0,
+"2026-W44": 15.0,
+"2026-W45": 14.0,
+"2026-W46": 11.0,
 "2026-W47": 12.0,
-"2026-W48": 13.0,
+"2026-W48": 11.0,
 "2026-W49": 14.0,
 "2026-W50": 13.0
 },
 "yt": {
-"2026-W38": 35.0,
-"2026-W39": 34.0,
-"2026-W40": 33.0,
-"2026-W41": 39.0,
-"2026-W42": 38.0,
-"2026-W43": 37.0,
-"2026-W44": 37.0,
-"2026-W45": 39.0,
-"2026-W46": 35.0,
+"2026-W38": 37.0,
+"2026-W39": 35.0,
+"2026-W40": 34.0,
+"2026-W41": 41.0,
+"2026-W42": 40.0,
+"2026-W43": 39.0,
+"2026-W44": 38.0,
+"2026-W45": 40.0,
+"2026-W46": 38.0,
 "2026-W47": 38.0,
-"2026-W48": 36.0,
+"2026-W48": 38.0,
 "2026-W49": 38.0,
-"2026-W50": 30.0
+"2026-W50": 31.0
 },
 "tk": {
 "2026-W38": 0,
@@ -2693,34 +2696,34 @@
 "2026-W50": 100
 },
 "gt": {
-"2026-W38": 26.0,
-"2026-W39": 26.0,
-"2026-W40": 28.0,
-"2026-W41": 31.0,
-"2026-W42": 33.0,
+"2026-W38": 24.0,
+"2026-W39": 25.0,
+"2026-W40": 29.0,
+"2026-W41": 30.0,
+"2026-W42": 31.0,
 "2026-W43": 30.0,
-"2026-W44": 30.0,
+"2026-W44": 29.0,
 "2026-W45": 36.0,
-"2026-W46": 51.0,
-"2026-W47": 122.0,
-"2026-W48": 102.0,
+"2026-W46": 50.0,
+"2026-W47": 121.0,
+"2026-W48": 101.0,
 "2026-W49": 77.0,
 "2026-W50": 65.0
 },
 "yt": {
-"2026-W38": 51.0,
+"2026-W38": 50.0,
 "2026-W39": 51.0,
-"2026-W40": 54.0,
-"2026-W41": 52.0,
-"2026-W42": 69.0,
-"2026-W43": 62.0,
+"2026-W40": 53.0,
+"2026-W41": 53.0,
+"2026-W42": 63.0,
+"2026-W43": 59.0,
 "2026-W44": 55.0,
-"2026-W45": 56.0,
-"2026-W46": 76.0,
-"2026-W47": 219.0,
+"2026-W45": 57.0,
+"2026-W46": 77.0,
+"2026-W47": 215.0,
 "2026-W48": 186.0,
 "2026-W49": 138.0,
-"2026-W50": 128.0
+"2026-W50": 125.0
 },
 "tk": {
 "2026-W38": 0,
@@ -2868,30 +2871,30 @@
 "2026-W39": 0.0,
 "2026-W40": 0.0,
 "2026-W41": 0.0,
-"2026-W42": 0.0,
+"2026-W42": 17.0,
 "2026-W43": 0.0,
 "2026-W44": 0.0,
 "2026-W45": 0.0,
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
-"2026-W49": 2.0,
-"2026-W50": 6.0
+"2026-W49": 3.0,
+"2026-W50": 7.0
 },
 "yt": {
-"2026-W38": 82.0,
+"2026-W38": 77.0,
 "2026-W39": 100.0,
-"2026-W40": 80.0,
-"2026-W41": 60.0,
-"2026-W42": 54.0,
-"2026-W43": 72.0,
-"2026-W44": 30.0,
+"2026-W40": 86.0,
+"2026-W41": 68.0,
+"2026-W42": 63.0,
+"2026-W43": 77.0,
+"2026-W44": 45.0,
 "2026-W45": 52.0,
-"2026-W46": 49.0,
-"2026-W47": 32.0,
-"2026-W48": 45.0,
-"2026-W49": 31.0,
-"2026-W50": 28.0
+"2026-W46": 60.0,
+"2026-W47": 35.0,
+"2026-W48": 47.0,
+"2026-W49": 14.0,
+"2026-W50": 31.0
 },
 "tk": {
 "2026-W38": 1,
@@ -3020,37 +3023,37 @@
 "2026-W47": 94,
 "2026-W48": 71,
 "2026-W49": 62,
-"2026-W50": 56
+"2026-W50": 55
 },
 "gt": {
 "2026-W38": 25.0,
 "2026-W39": 25.0,
-"2026-W40": 21.0,
-"2026-W41": 19.0,
+"2026-W40": 20.0,
+"2026-W41": 18.0,
 "2026-W42": 14.0,
 "2026-W43": 15.0,
 "2026-W44": 14.0,
 "2026-W45": 16.0,
 "2026-W46": 23.0,
-"2026-W47": 41.0,
-"2026-W48": 19.0,
+"2026-W47": 40.0,
+"2026-W48": 18.0,
 "2026-W49": 17.0,
-"2026-W50": 14.0
+"2026-W50": 13.0
 },
 "yt": {
 "2026-W38": 93.0,
-"2026-W39": 107.0,
-"2026-W40": 109.0,
-"2026-W41": 112.0,
+"2026-W39": 109.0,
+"2026-W40": 112.0,
+"2026-W41": 117.0,
 "2026-W42": 86.0,
-"2026-W43": 102.0,
-"2026-W44": 126.0,
-"2026-W45": 80.0,
-"2026-W46": 73.0,
+"2026-W43": 100.0,
+"2026-W44": 130.0,
+"2026-W45": 81.0,
+"2026-W46": 74.0,
 "2026-W47": 44.0,
-"2026-W48": 60.0,
+"2026-W48": 63.0,
 "2026-W49": 39.0,
-"2026-W50": 37.0
+"2026-W50": 38.0
 },
 "tk": {
 "2026-W38": 2,
@@ -3152,7 +3155,8 @@
 "2026-W48": 0,
 "2026-W49": 0,
 "2026-W50": 0
-}
+},
+"tz": {}
 },
 "Creatief met media": {
 "wp": {
@@ -3182,18 +3186,18 @@
 "2026-W46": 22,
 "2026-W47": 20,
 "2026-W48": 30,
-"2026-W49": 28,
+"2026-W49": 27,
 "2026-W50": 35
 },
 "gt": {
-"2026-W38": 48.0,
+"2026-W38": 49.0,
 "2026-W39": 49.0,
 "2026-W40": 52.0,
-"2026-W41": 48.0,
+"2026-W41": 49.0,
 "2026-W42": 44.0,
 "2026-W43": 42.0,
-"2026-W44": 42.0,
-"2026-W45": 41.0,
+"2026-W44": 41.0,
+"2026-W45": 42.0,
 "2026-W46": 45.0,
 "2026-W47": 42.0,
 "2026-W48": 49.0,
@@ -3201,19 +3205,19 @@
 "2026-W50": 44.0
 },
 "yt": {
-"2026-W38": 84.0,
-"2026-W39": 67.0,
-"2026-W40": 72.0,
-"2026-W41": 62.0,
+"2026-W38": 82.0,
+"2026-W39": 69.0,
+"2026-W40": 71.0,
+"2026-W41": 61.0,
 "2026-W42": 58.0,
 "2026-W43": 50.0,
-"2026-W44": 45.0,
+"2026-W44": 44.0,
 "2026-W45": 47.0,
-"2026-W46": 53.0,
+"2026-W46": 54.0,
 "2026-W47": 53.0,
 "2026-W48": 67.0,
-"2026-W49": 58.0,
-"2026-W50": 54.0
+"2026-W49": 57.0,
+"2026-W50": 55.0
 },
 "tk": {
 "2026-W38": 0,
@@ -3345,34 +3349,34 @@
 "2026-W50": 93
 },
 "gt": {
-"2026-W38": 113.0,
-"2026-W39": 101.0,
-"2026-W40": 107.0,
-"2026-W41": 115.0,
-"2026-W42": 109.0,
-"2026-W43": 94.0,
-"2026-W44": 111.0,
-"2026-W45": 113.0,
-"2026-W46": 108.0,
-"2026-W47": 110.0,
-"2026-W48": 112.0,
-"2026-W49": 116.0,
-"2026-W50": 97.0
+"2026-W38": 108.0,
+"2026-W39": 91.0,
+"2026-W40": 99.0,
+"2026-W41": 111.0,
+"2026-W42": 102.0,
+"2026-W43": 91.0,
+"2026-W44": 104.0,
+"2026-W45": 106.0,
+"2026-W46": 104.0,
+"2026-W47": 105.0,
+"2026-W48": 105.0,
+"2026-W49": 108.0,
+"2026-W50": 95.0
 },
 "yt": {
-"2026-W38": 97.0,
-"2026-W39": 94.0,
-"2026-W40": 98.0,
+"2026-W38": 95.0,
+"2026-W39": 95.0,
+"2026-W40": 106.0,
 "2026-W41": 105.0,
-"2026-W42": 105.0,
-"2026-W43": 89.0,
-"2026-W44": 105.0,
+"2026-W42": 101.0,
+"2026-W43": 94.0,
+"2026-W44": 104.0,
 "2026-W45": 108.0,
-"2026-W46": 116.0,
-"2026-W47": 119.0,
-"2026-W48": 118.0,
-"2026-W49": 124.0,
-"2026-W50": 130.0
+"2026-W46": 115.0,
+"2026-W47": 124.0,
+"2026-W48": 109.0,
+"2026-W49": 122.0,
+"2026-W50": 129.0
 },
 "tk": {
 "2026-W38": 13,
@@ -3433,7 +3437,7 @@
 "2026-W43": 43,
 "2026-W44": 54,
 "2026-W45": 33,
-"2026-W46": 120,
+"2026-W46": 119,
 "2026-W47": 205,
 "2026-W48": 125,
 "2026-W49": 151,
@@ -3479,7 +3483,8 @@
 "2026-W49": 0,
 "2026-W50": 0
 },
-"mh": {}
+"mh": {},
+"tz": {}
 },
 "AI-vriendjes": {
 "nw": {
@@ -3495,20 +3500,20 @@
 "2026-W47": 3,
 "2026-W48": 12,
 "2026-W49": 9,
-"2026-W50": 2
+"2026-W50": 1
 },
 "gt": {
-"2026-W38": 24.0,
+"2026-W38": 22.0,
 "2026-W39": 22.0,
-"2026-W40": 20.0,
+"2026-W40": 17.0,
 "2026-W41": 18.0,
-"2026-W42": 23.0,
-"2026-W43": 20.0,
-"2026-W44": 21.0,
+"2026-W42": 21.0,
+"2026-W43": 18.0,
+"2026-W44": 18.0,
 "2026-W45": 16.0,
-"2026-W46": 16.0,
-"2026-W47": 17.0,
-"2026-W48": 16.0,
+"2026-W46": 14.0,
+"2026-W47": 18.0,
+"2026-W48": 15.0,
 "2026-W49": 22.0,
 "2026-W50": 18.0
 },
@@ -3516,16 +3521,16 @@
 "2026-W38": 0.0,
 "2026-W39": 0.0,
 "2026-W40": 0.0,
-"2026-W41": 100.0,
+"2026-W41": 75.0,
 "2026-W42": 0.0,
 "2026-W43": 0.0,
-"2026-W44": 0.0,
+"2026-W44": 100.0,
 "2026-W45": 0.0,
-"2026-W46": 52.0,
-"2026-W47": 0.0,
-"2026-W48": 65.0,
-"2026-W49": 26.0,
-"2026-W50": 65.0
+"2026-W46": 0.0,
+"2026-W47": 82.0,
+"2026-W48": 0.0,
+"2026-W49": 92.0,
+"2026-W50": 84.0
 },
 "tk": {
 "2026-W38": 0,
@@ -3635,21 +3640,21 @@
 "2026-W47": 7,
 "2026-W48": 9,
 "2026-W49": 2,
-"2026-W50": 16
+"2026-W50": 15
 },
 "gt": {
-"2026-W38": 32.0,
-"2026-W39": 29.0,
-"2026-W40": 25.0,
-"2026-W41": 26.0,
-"2026-W42": 16.0,
-"2026-W43": 18.0,
+"2026-W38": 31.0,
+"2026-W39": 27.0,
+"2026-W40": 27.0,
+"2026-W41": 19.0,
+"2026-W42": 17.0,
+"2026-W43": 7.0,
 "2026-W44": 18.0,
-"2026-W45": 18.0,
-"2026-W46": 11.0,
+"2026-W45": 20.0,
+"2026-W46": 13.0,
 "2026-W47": 8.0,
-"2026-W48": 11.0,
-"2026-W49": 17.0,
+"2026-W48": 20.0,
+"2026-W49": 9.0,
 "2026-W50": 26.0
 },
 "yt": {
@@ -3727,10 +3732,7 @@
 "2026-W38": 2,
 "2026-W39": 0,
 "2026-W40": 1,
-"2026-W41": 0,
-"2026-W42": 0,
-"2026-W43": 0,
-"2026-W44": 0
+"2026-W41": 0
 },
 "gr_vraag": "ai in het onderwijs | chatgpt school | ai op school | ai-fraude | spieken met ai | ai in de klas | claude school | v2",
 "pc": {
@@ -3778,10 +3780,10 @@
 "2026-W51": 2
 },
 "gt": {
-"2026-W38": 100.0,
+"2026-W38": 151.0,
 "2026-W39": 0.0,
-"2026-W40": 82.0,
-"2026-W41": 80.0,
+"2026-W40": 79.0,
+"2026-W41": 81.0,
 "2026-W42": 0.0,
 "2026-W43": 0.0,
 "2026-W44": 0.0,
@@ -3790,22 +3792,22 @@
 "2026-W47": 0.0,
 "2026-W48": 0.0,
 "2026-W49": 9.0,
-"2026-W50": 35.0
+"2026-W50": 32.0
 },
 "yt": {
 "2026-W38": 0.0,
-"2026-W39": 81.0,
-"2026-W40": 97.0,
-"2026-W41": 0.0,
+"2026-W39": 77.0,
+"2026-W40": 0.0,
+"2026-W41": 79.0,
 "2026-W42": 0.0,
-"2026-W43": 0.0,
+"2026-W43": 76.0,
 "2026-W44": 0.0,
 "2026-W45": 0.0,
 "2026-W46": 0.0,
 "2026-W47": 0.0,
 "2026-W48": 0.0,
 "2026-W49": 15.0,
-"2026-W50": 43.0
+"2026-W50": 48.0
 },
 "nw": {
 "2026-W38": 23,
@@ -4086,6 +4088,8 @@
 "https://www.security.nl/posting/966238/Cisco-lek+dat+controle+over+firewalls+geeft+misbruikt+bij+aanvallen?channel=rss": "2026-12-17",
 "https://nos.nl/l/2644330": "2026-12-17",
 "https://www.nu.nl/tech/6420197/tiktok-is-volgens-eu-te-verslavend-en-krijgt-daarom-boete-van-19-miljard-euro.html": "2026-12-17",
+"https://www.security.nl/posting/966315/NCSC+maakt+Flash-reports+met+informatie+over+cyberdreigingen+openbaar?channel=rss": "2026-12-17",
+"https://www.security.nl/posting/966307/Booking_com+meldt+datalek+met+identiteitsbewijzen+van+gebruikers?channel=rss": "2026-12-17",
 "https://www.security.nl/posting/966296/Gemeente+Stichtse+Vecht+haalt+Microsoft-servers+wegens+cyberaanval+offline?channel=rss": "2026-12-17",
 "https://www.security.nl/posting/966274/Kabinet%3A+aanpassen+BSN+bij+datalek+heeft+grote+impact+op+burger+en+overheid?channel=rss": "2026-12-17",
 "https://www.security.nl/posting/966268/AP%3A+leeftijdsverificatie+is+niet+de+oplossing+voor+beschermen+van+kinderen?channel=rss": "2026-12-17"
@@ -4095,187 +4099,178 @@
 "paginas": []
 },
 "_opkomend": {
-"Sextortion": [
-{
-"term": "sextortion meaning",
-"stijging": 15950
-},
-{
-"term": "wat is sextortion",
-"stijging": 60
-}
-],
+"Sextortion": [],
 "Phishing en oplichting": [
 {
-"term": "wat betekent phishing",
-"stijging": 26750
-},
-{
 "term": "mijn overheid phishing",
-"stijging": 2050
+"stijging": 3250
 },
 {
-"term": "rabobank phishing melden",
-"stijging": 750
+"term": "phishing rabobank",
+"stijging": 350
 },
 {
-"term": "rabobank phishing",
+"term": "whaling phishing",
 "stijging": 250
 },
 {
+"term": "fishing",
+"stijging": 100
+},
+{
 "term": "phishing betekenis",
-"stijging": 140
+"stijging": 90
 },
 {
 "term": "wat is phishing",
-"stijging": 110
+"stijging": 80
 }
 ],
 "Cyberpesten": [
 {
 "term": "wat is cyberpesten",
-"stijging": 1280000
+"stijging": 1656800
 }
 ],
 "Privacy en datadelen": [
 {
-"term": "allunited datalek",
-"stijging": 260350
+"term": "datalek allunited",
+"stijging": 241750
 },
 {
-"term": "php datalek",
-"stijging": 170200
+"term": "datalek php",
+"stijging": 207500
+},
+{
+"term": "wat zijn bijzondere persoonsgegevens",
+"stijging": 142550
 },
 {
 "term": "all united datalek",
-"stijging": 81850
+"stijging": 130900
 },
 {
-"term": "wet privacy persoonsgegevens",
-"stijging": 40450
+"term": "flink datalek",
+"stijging": 73100
 },
 {
 "term": "iphone 18 pro max privacy screen protector",
-"stijging": 21900
-},
-{
-"term": "solvari datalek",
-"stijging": 18750
+"stijging": 29500
 }
 ],
 "Online haat": [],
 "Manosphere": [
 {
+"term": "wat is een incel",
+"stijging": 420050
+},
+{
 "term": "andrew toxic empire",
-"stijging": 213850
+"stijging": 210750
 },
 {
 "term": "toxic empire",
-"stijging": 211400
+"stijging": 209300
 },
 {
-"term": "wie is andrew tate",
-"stijging": 140350
+"term": "andrew tate toxic empire",
+"stijging": 206550
 },
 {
 "term": "andrew tate gevangenis",
-"stijging": 47250
+"stijging": 77050
 },
 {
 "term": "incel co to",
-"stijging": 25750
-},
-{
-"term": "zit andrew tate nog vast",
-"stijging": 21500
+"stijging": 37500
 }
 ],
 "Radicalisering online": [
 {
 "term": "antifa ketting",
-"stijging": 771950
-},
-{
-"term": "links extremisme",
-"stijging": 601200
+"stijging": 688800
 },
 {
 "term": "zembla extreemrechts",
-"stijging": 592300
+"stijging": 539000
 },
 {
-"term": "wat betekent antifa",
-"stijging": 232750
+"term": "wat is een antifa ketting",
+"stijging": 89650
 },
 {
-"term": "antifa meaning",
-"stijging": 184950
+"term": "antifa vlag",
+"stijging": 78200
 },
 {
-"term": "antifa ketting betekenis",
-"stijging": 139000
+"term": "extremisme betekenis",
+"stijging": 77600
+},
+{
+"term": "rechts extremisme duitsland",
+"stijging": 27200
 }
 ],
 "Complotdenken": [
 {
 "term": "het cruise complot",
-"stijging": 363700
+"stijging": 384650
 },
 {
 "term": "britse complotdenker",
-"stijging": 333600
+"stijging": 303000
 },
 {
 "term": "complottheorie betekenis",
-"stijging": 73100
+"stijging": 78800
 },
 {
-"term": "mh370 complot",
-"stijging": 15050
+"term": "complot theorien",
+"stijging": 100
 },
 {
-"term": "complottheorie engels",
-"stijging": 80
+"term": "complot concept store",
+"stijging": 50
 }
 ],
 "Desinformatie": [
 {
 "term": "wat is nepnieuws",
-"stijging": 1434600
-},
-{
-"term": "desinformatie betekenis",
-"stijging": 1101450
+"stijging": 1471700
 },
 {
 "term": "nepnieuws voorbeelden",
-"stijging": 408950
+"stijging": 365700
 },
 {
 "term": "fake news artikel",
-"stijging": 69900
+"stijging": 51350
 },
 {
 "term": "hoe herken je nepnieuws",
-"stijging": 37500
+"stijging": 23250
 },
 {
 "term": "wat is een drogreden",
-"stijging": 160
+"stijging": 200
+},
+{
+"term": "fake news trump",
+"stijging": 110
 }
 ],
 "Deepfakes": [
 {
 "term": "wat is deepfake",
-"stijging": 350
-},
-{
-"term": "deepfake betekenis",
-"stijging": 200
+"stijging": 120
 },
 {
 "term": "deepnude app",
-"stijging": 120
+"stijging": 100
+},
+{
+"term": "deepfake betekenis",
+"stijging": 60
 }
 ],
 "Factchecken": [],
@@ -4283,180 +4278,188 @@
 "Smartphoneverbod op school": [],
 "Schermtijd": [
 {
-"term": "schermtijd per leeftijd",
-"stijging": 36550
+"term": "epic games ouderlijk toezicht",
+"stijging": 150350
 },
 {
-"term": "epic games ouderlijk toezicht",
-"stijging": 22700
+"term": "schermtijd per leeftijd",
+"stijging": 53350
+},
+{
+"term": "schermtijd instellen android",
+"stijging": 3750
 },
 {
 "term": "ouderlijk toezicht uitschakelen",
-"stijging": 250
+"stijging": 90
+},
+{
+"term": "ouderlijk toezicht nintendo switch",
+"stijging": 80
 }
 ],
 "Doomscrolling": [
 {
 "term": "doomscrolling krillion",
-"stijging": 45500
+"stijging": 46000
 }
 ],
 "Brainrot": [
 {
 "term": "skibidi betekenis",
-"stijging": 139800
+"stijging": 194350
 },
 {
 "term": "italian brainrot clicker",
-"stijging": 55000
+"stijging": 70350
+},
+{
+"term": "skibidi dop dop yes yes",
+"stijging": 24850
 },
 {
 "term": "skibidi toilet betekenis",
-"stijging": 25850
+"stijging": 23250
 },
 {
 "term": "anti brainrot phone",
-"stijging": 19950
-},
-{
-"term": "skibidi meaning",
-"stijging": 17650
+"stijging": 21400
 },
 {
 "term": "skibidi toilet meaning",
-"stijging": 10450
+"stijging": 14150
 }
 ],
 "Lootboxen": [],
 "Influencers": [
 {
 "term": "influencer vera dijkmans",
-"stijging": 1502700
-},
-{
-"term": "la influencer snark",
-"stijging": 25750
+"stijging": 1448700
 },
 {
 "term": "the influencer guru",
-"stijging": 24100
-},
-{
-"term": "influencer vast in amerika",
-"stijging": 17250
-},
-{
-"term": "influencer vera",
-"stijging": 10100
+"stijging": 29300
 },
 {
 "term": "influencer abby choi",
-"stijging": 7850
+"stijging": 7150
+},
+{
+"term": "influencer goeroe",
+"stijging": 2900
+},
+{
+"term": "influencer vast in amerika",
+"stijging": 1950
+},
+{
+"term": "la influencer snark",
+"stijging": 1900
 }
 ],
 "Creatief met media": [
 {
 "term": "sint video maken",
-"stijging": 41400
+"stijging": 53800
 },
 {
 "term": "drone video laten maken",
-"stijging": 3000
+"stijging": 2500
 },
 {
-"term": "capcut template free download",
-"stijging": 550
-},
-{
-"term": "capcut template download",
-"stijging": 90
-},
-{
-"term": "capcut template for reels",
-"stijging": 80
+"term": "video bestand kleiner maken",
+"stijging": 160
 },
 {
 "term": "trending capcut template",
+"stijging": 90
+},
+{
+"term": "capcut gratis",
+"stijging": 80
+},
+{
+"term": "imovie",
 "stijging": 80
 }
 ],
 "AI-chatbots": [
 {
 "term": "gemini argon",
-"stijging": 54500
+"stijging": 58200
 },
 {
 "term": "gemini 4 argon",
-"stijging": 34900
-},
-{
-"term": "claude duet",
-"stijging": 16800
+"stijging": 35100
 },
 {
 "term": "gemini 4 neon",
-"stijging": 15400
+"stijging": 15750
+},
+{
+"term": "claude duet",
+"stijging": 15450
+},
+{
+"term": "top tourist attractions in paris",
+"stijging": 9450
 },
 {
 "term": "openart ai",
-"stijging": 6200
-},
-{
-"term": "find my muse ai",
-"stijging": 1950
+"stijging": 3400
 }
 ],
 "AI-vriendjes": [
 {
 "term": "ai girlfriend free no sign up perchance",
-"stijging": 359150
+"stijging": 303750
 },
 {
 "term": "is character ai down",
-"stijging": 111050
+"stijging": 93700
 },
 {
-"term": "free ai character chat without login",
-"stijging": 4950
-},
-{
-"term": "darlink ai",
-"stijging": 2200
+"term": "is character ai going to shut down",
+"stijging": 2050
 },
 {
 "term": "perchance ai character chat",
+"stijging": 200
+},
+{
+"term": "sillytavern",
 "stijging": 160
 },
 {
-"term": "ai girlfriend simulator",
-"stijging": 110
+"term": "reddit replika",
+"stijging": 150
 }
 ],
 "AI op school": [],
 "Gaming": [
 {
 "term": "pirate token",
-"stijging": 367650
+"stijging": 356400
 },
 {
-"term": "pirate token fortnite",
-"stijging": 366800
+"term": "fortnite pirate token",
+"stijging": 354550
 },
 {
 "term": "fortnite pirate shop",
-"stijging": 117700
+"stijging": 112850
 },
 {
-"term": "treasure hour fortnite",
-"stijging": 74000
+"term": "fortnite treasure hour",
+"stijging": 70500
+},
+{
+"term": "fortnite treasure hours",
+"stijging": 69550
 },
 {
 "term": "treasure hours fortnite",
-"stijging": 72500
-},
-{
-"term": "fortnite pirate shop token",
-"stijging": 57500
+"stijging": 69450
 }
 ]
 },
@@ -5920,6 +5923,8 @@
 "64774579058": "2026-12-16",
 "64774725313": "2026-12-16",
 "64774653682": "2026-12-16",
+"64781941686": "2026-12-17",
+"64780737671": "2026-12-17",
 "64779065141": "2026-12-17",
 "64779065142": "2026-12-17",
 "64779065143": "2026-12-17",
@@ -5948,11 +5953,22 @@
 "64779292490": "2026-12-17",
 "64779592428": "2026-12-17",
 "64778601016": "2026-12-17",
+"64780685924": "2026-12-17",
 "64779936008": "2026-12-17",
 "64778247183": "2026-12-17",
+"64780579883": "2026-12-17",
+"64780643118": "2026-12-17",
 "64779405407": "2026-12-17",
+"64780545817": "2026-12-17",
 "64778405584": "2026-12-17",
+"64781941233": "2026-12-17",
+"64780475443": "2026-12-17",
+"64780847398": "2026-12-17",
+"64781582727": "2026-12-17",
+"64781453175": "2026-12-17",
+"64781092790": "2026-12-17",
 "64779075232": "2026-12-16",
+"64780669227": "2026-12-16",
 "64777914012": "2026-12-16",
 "64779047913": "2026-12-16"
 },
@@ -5961,6 +5977,7 @@
 },
 "_meldhulp": {
 "gezien": {
+"https://www.ncsc.nl/nieuws/hoge-druk-op-incidentresponscapaciteit-door-ai": "2026-12-17",
 "https://www.ncsc.nl/nieuws/ncsc-flash-reports-cyberinformatie-nu-breed-beschikbaar": "2026-12-17",
 "https://www.ncsc.nl/alerts/ernstige-kwetsbaarheden-in-oracle-database-server": "2026-12-16",
 "https://www.ncsc.nl/alerts/kwetsbaarheden-in-apple-macos-producten-en-safari": "2026-12-16",
@@ -6152,6 +6169,53 @@
 "https://www.offlimits.nl/nieuws",
 "https://www.kindertelefoon.nl/volwassenen/nieuws"
 ],
+"start_versie": 2
+},
+"_toezicht": {
+"gezien": {
+"https://www.autoriteitpersoonsgegevens.nl/actueel/ap-veel-meer-datalekken-door-cyberaanvallen": "2026-12-17",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/grote-belangstelling-voor-eerste-pilot-grondrechtenbeoordeling-ai-fria": "2026-12-10",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/ap-overheid-en-bedrijven-negeren-mensen-die-inzage-in-hun-gegevens-willen": "2026-12-10",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling": "2026-12-09",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/ap-ai-versnelt-bijna-onbeheersbaar-tweedeling-samenleving-dreigt": "2026-12-07",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/ap-goed-om-mensen-te-wijzen-op-ongebruikte-toeslagen-maar-wetsvoorstel-moet-duidelijker": "2026-12-04",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/sven-stevenson/blog-van-gluurbril-naar-hulpbril": "2026-12-03",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen": "2026-11-30",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/ap-gemeenten-wijs-bedreigde-mensen-op-de-mogelijkheid-van-een-briefadres": "2026-11-25",
+"https://www.autoriteitpersoonsgegevens.nl/actueel/ap-neemt-deel-aan-online-rondetafel-over-avg-gedragscodes": "2026-11-24",
+"https://kansspelautoriteit.nl/jaarplan-ksa-2027-meer-nadruk-op-bescherming-tegen-gokschade-en-aanpak-illegaliteit": "2026-12-17",
+"https://kansspelautoriteit.nl/meerjarige-loterijvergunning-verleend-aan-stichting-samenwerkende-non-profit-loterijen": "2026-12-15",
+"https://kansspelautoriteit.nl/meerjarige-loterijvergunningen-verleend-aan-beter-lot-de-postcode-loterij-en-de-vriendenloterij": "2026-12-11",
+"https://openovergokken.nl/what-makes-them-tick": "2026-11-26",
+"https://kansspelautoriteit.nl/een-stapje-vooruit": "2026-11-25",
+"https://kansspelautoriteit.nl/ksa-voorkomt-gokreclame-op-wedstrijdshirts-van-inter-milaan-en-club-brugge": "2026-11-23",
+"https://kansspelautoriteit.nl/last-onder-dwangsom-voor-ex-beach-influencer": "2026-11-20",
+"https://kansspelautoriteit.nl/vervolgvergunning-joi-gaming-limited-voor-online-gokaanbod-verleend": "2026-11-20",
+"https://kansspelautoriteit.nl/ksa-spreekt-circus-en-zebet-aan-op-verboden-wedaanbod": "2026-11-19",
+"https://kansspelautoriteit.nl/website-ksa-nagemaakt-voor-illegale-doeleinden": "2026-11-18",
+"https://kansspelautoriteit.nl/onderhoud-aan-het-bsn-register-15-en-22-november-2026": "2026-11-10",
+"https://kansspelautoriteit.nl/kansspelautoriteit-maakt-gokken-en-gokschade-bespreekbaar-met-nieuwe-campagnes": "2026-11-02",
+"https://kansspelautoriteit.nl/stand-van-zaken-nederlandse-gokmarkt-2025-2026": "2026-10-29",
+"https://kansspelautoriteit.nl/start-gunningsprocedure-totalisatorvergunning-2027-2032": "2026-10-28",
+"https://kansspelautoriteit.nl/kansspelautoriteit-lanceert-mediahandreiking-voor-berichtgeving-over-gokken": "2026-10-27",
+"https://kansspelautoriteit.nl/nieuwe-recordboete-illegaal-kansspelaanbod-opgelegd-37-miljoen-voor-eod-code": "2026-10-22",
+"https://kansspelautoriteit.nl/verleiden-vechten-allebei": "2026-10-14",
+"https://kansspelautoriteit.nl/711-aangesproken-op-rondspeelverplichting-0": "2026-10-09",
+"https://kansspelautoriteit.nl/ksa-publiceert-guidance-verificatie-bankrekeningen": "2026-10-08",
+"https://kansspelautoriteit.nl/succesvolle-aanpak-gekloonde-websites-door-ksa": "2026-10-07",
+"https://www.cvdm.nl/nieuws/reddit-ondertekent-gedragscode-om-gebruikers-te-beschermen-tegen-schadelijke-inhoud/": "2026-12-17",
+"https://www.cvdm.nl/nieuws/media-board-sluit-2026-en-voorzitterschap-van-amma-asante-af-tijdens-plenary-in-amsterdam/": "2026-12-16",
+"https://www.cvdm.nl/nieuws/onderzoeksrapport-waarborgen-journalistieke-kwaliteit-bij-de-publieke-omroep-betrouwbaar-nieuws-vraagt-om-goede-waarborgen-bij-publieke-omroepen/": "2026-12-09",
+"https://www.cvdm.nl/nieuws/aanpassingen-nodig-in-nederlands-wetsvoorstel-voor-effectieve-uitvoerbaarheid-europese-mediawet/": "2026-12-03",
+"https://www.cvdm.nl/nieuws/toezichtbrief-2027-focus-in-toezicht/": "2026-11-30",
+"https://www.cvdm.nl/nieuws/commissariaat-vraagt-aandacht-voor-risicos-in-het-audiovisuele-medialandschap/": "2026-11-26",
+"https://www.cvdm.nl/nieuws/25-jaar-mediamonitor-nieuwe-inzichten-in-mediaconcentraties-mediagebruik-en-journalistieke-vrijheid/": "2026-11-11",
+"https://www.cvdm.nl/nieuws/wetsvoorstel-hervorming-publieke-omroep-niet-goed-uitvoerbaar-en-handhaafbaar/": "2026-11-10",
+"https://www.cvdm.nl/nieuws/risicos-voor-pluriformiteit-en-transparantie-bij-uitwerking/": "2026-11-05",
+"https://www.cvdm.nl/nieuws/nieuwe-wet-lokale-publieke-omroepen-in-werking-80-verzorgingsgebieden-vanaf-2028/": "2026-11-02"
+},
+"start": "2026-W51",
+"paginas": [],
 "start_versie": 2
 }
 }
