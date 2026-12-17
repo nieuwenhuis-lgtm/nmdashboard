@@ -268,7 +268,7 @@
       vaak: 'Elke maandag, automatisch', let: 'Vlaamse lezers tellen ook mee. Niet elk thema heeft een Nederlandstalig artikel; dan telt deze bron voor dat thema niet mee.', url: 'https://pageviews.wmcloud.org/', link: 'pageviews.wmcloud.org' },
     { k: 'yt', groep: 'publiek', naam: 'YouTube-zoekopdrachten', kleur: '#2ee6c8', meet: 'Jongerencultuur: waar Nederlanders op YouTube naar zoeken. Nieuwe termen en rages duiken hier vaak vroeg op.',
       hoe: 'Google Trends, gefilterd op zoekopdrachten binnen YouTube in Nederland, met eigen zoektermen per thema.',
-      vaak: 'Elke maandag, automatisch', let: 'Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
+      vaak: 'Elke maandag, automatisch', let: 'Cijfers zijn relatief, geen aantallen. Voor de omvang vragen we elk thema op samen met dezelfde vaste ijkterm ("muziek"), zodat thema\'s onderling te vergelijken zijn: een ruwe volgorde. Bij weinig gezochte termen geeft YouTube vaak nul; dan telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/explore?geo=NL&gprop=youtube', link: 'Google Trends · YouTube' },
     { k: 'vm', groep: 'professionals', naam: 'Vakmedia via RSS', kleur: '#f472b6', meet: 'De agenda van professionals: waar vakmedia en organisaties uit onderwijs, jeugd, veiligheid en tech over schrijven.',
       hoe: 'RSS-feeds van onder meer Kennisnet, Mediawijzer.net, Bureau Jeugd & Media, Security.nl, de Fraudehelpdesk, Tweakers, Emerce en de Autoriteit Persoonsgegevens. Het script telt berichten met een zoekterm.',
       vaak: 'Elke dag verzameld, per week geteld', let: 'Feeds hebben geen geschiedenis: we verzamelen sinds week 51. Na twee weken telt deze bron mee; de vergelijking groeit elke week, van 1 week terug tot het gewone gemiddelde van 10 weken.', url: 'https://github.com/nieuwenhuis-lgtm/nmdashboard/blob/main/data/trends-bronnen.json', link: 'Lijst met feeds' },
@@ -353,7 +353,7 @@
     $('lijstUitleg').textContent = kw
       ? 'Elke stip is een thema: hoe verder naar rechts, hoe groter; hoe hoger, hoe sterker de stijging deze week. Rechtsboven staan grote thema\'s die nu groeien, linksboven kleine thema\'s die opkomen. Rond de stippellijn is een thema stabiel. Klik op een stip voor details.'
       : om
-      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen (nieuws, GDELT, Wikipedia, parlement, Bluesky, Mastodon, vakmedia, podcasts en wetenschap) en Google Trends. Klik op een thema voor de aantallen.'
+      ? 'Welke thema\'s zijn het grootst in Nederland? Per bron zetten we alle thema\'s op volgorde: het grootste krijgt 100, het kleinste 0. De omvang is het gemiddelde daarvan over de bronnen met echte aantallen (nieuws, GDELT, Wikipedia, parlement, Bluesky, Mastodon, vakmedia, podcasts en wetenschap), plus Google Trends en YouTube. Klik op een thema voor de aantallen.'
       : 'Hoeveel meer of minder aandacht krijgt een thema deze week dan normaal? Klik op een thema om het verloop te zien.';
     $('veranderKop').style.display = modus === 'verandering' ? '' : 'none';
     $('stipuitleg').style.display = kw ? 'none' : '';

@@ -53,6 +53,7 @@ BRONNEN = tuple(GEWICHT)
 OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'bs', 'md', 'vm', 'pc', 'oa')
 # Google Trends geeft geen aantallen; voor de omvang meten we elk thema tegen dezelfde vaste ijkterm.
 ANKER = 'bibliotheek'
+ANKER_YT = 'muziek'  # op YouTube wordt anders gezocht: een eigen, grotere ijkterm
 GLAD = ()  # bronnen die per vier weken worden opgeteld (nu geen)  # bronnen met echte aantallen, vergelijkbaar tussen thema's
 N_WEKEN = 13
 NEGEER = []
@@ -242,7 +243,7 @@ def haal_trends(themas, maandagen, ruw, sleutel='gt', gprop=''):
     return ok
 
 
-def haal_trends_omvang(themas, ruw):
+def haal_trends_omvang(themas, ruw, gprop='', sleutel='gt_omvang', anker=ANKER):
     """Omvang via Google Trends: elk thema samen met dezelfde ijkterm opvragen, zodat de schaal gelijk is.
     Uitkomst = zoekinteresse van het thema als veelvoud van de ijkterm (afgelopen drie maanden)."""
     try:
@@ -251,38 +252,39 @@ def haal_trends_omvang(themas, ruw):
         return 0
     pt = TrendReq(hl='nl-NL', tz=-60, timeout=(10, 30), requests_args={'headers': {'User-Agent': UA}})
     vandaag = dt.date.today()
+    naam = 'YouTube omvang' if gprop else 'Google Trends omvang'
     ok, fouten = 0, 0
     for t in themas:
         if tijd_op() or fouten >= 4:
-            log('Google Trends omvang: gestopt (tijd of te veel weigeringen), rest volgende ronde')
+            log(f'{naam}: gestopt (tijd of te veel weigeringen), rest volgende ronde')
             break
-        woorden = [w for w in t.get('trends', []) if w.lower() != ANKER][:4]
+        woorden = [w for w in t.get('youtube' if gprop else 'trends', []) if w.lower() != anker][:4]
         if not woorden:
             continue
-        oud = ruw.get(t['naam'], {}).get('gt_omvang') or {}
-        if oud.get('anker') == ANKER and oud.get('vraag') == ' | '.join(woorden) and oud.get('datum') \
+        oud = ruw.get(t['naam'], {}).get(sleutel) or {}
+        if oud.get('anker') == anker and oud.get('vraag') == ' | '.join(woorden) and oud.get('datum') \
                 and (vandaag - dt.date.fromisoformat(oud['datum'])).days < 6:
             ok += 1
             continue
         try:
-            pt.build_payload([ANKER] + woorden, timeframe='today 3-m', geo='NL')
+            pt.build_payload([anker] + woorden, timeframe='today 3-m', geo='NL', gprop=gprop)
             df = pt.interest_over_time()
             if df is None or df.empty:
                 raise ValueError('geen data')
-            anker = float(df[ANKER].sum())
-            thema = float(df[[c for c in df.columns if c not in ('isPartial', ANKER)]].sum().sum())
-            if anker <= 0:
+            a_som = float(df[anker].sum())
+            thema = float(df[[c for c in df.columns if c not in ('isPartial', anker)]].sum().sum())
+            if a_som <= 0:
                 raise ValueError('ijkterm op nul')
-            ruw.setdefault(t['naam'], {})['gt_omvang'] = {'waarde': round(thema / anker, 4), 'anker': ANKER,
+            ruw.setdefault(t['naam'], {})[sleutel] = {'waarde': round(thema / a_som, 4), 'anker': anker,
                                                           'vraag': ' | '.join(woorden), 'datum': vandaag.isoformat()}
             ok += 1
             fouten = 0
         except Exception as e:  # noqa: BLE001
             fouten += 1
-            log(f'  Google Trends omvang: fout bij {t["naam"]}: {str(e)[:100]}')
+            log(f'  {naam}: fout bij {t["naam"]}: {str(e)[:100]}')
             time.sleep(30)
         time.sleep(8)
-    log(f'Google Trends omvang (ijkterm "{ANKER}"): {ok} van {len(themas)} thema\'s')
+    log(f'{naam} (ijkterm "{anker}"): {ok} van {len(themas)} thema\'s')
     return ok
 
 
@@ -910,6 +912,9 @@ def bereken(themas, maandagen, ruw):
         go = (ruw.get(t['naam'], {}).get('gt_omvang') or {}).get('waarde')
         if go is not None:
             absoluut['gt'] = round(100 * go, 1)  # zoekinteresse als % van de ijkterm
+        yo = (ruw.get(t['naam'], {}).get('yt_omvang') or {}).get('waarde')
+        if yo is not None:
+            absoluut['yt'] = round(100 * yo, 1)  # YouTube-zoekinteresse als % van de ijkterm
         uit.append({
             'naam': t['naam'],
             'cluster': t['cluster'],
@@ -926,8 +931,8 @@ def bereken(themas, maandagen, ruw):
         })
     # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),
     # gemiddeld over de bronnen met echte aantallen, plus Google Trends gemeten tegen een vaste ijkterm.
-    # YouTube telt niet mee: die geeft per thema een eigen relatieve schaal.
-    for b in OMVANG_BRONNEN + ('gt',):
+    # YouTube idem, met een eigen ijkterm.
+    for b in OMVANG_BRONNEN + ('gt', 'yt'):
         mee = sorted((r for r in uit if b in r['absoluut']), key=lambda r: r['absoluut'][b])
         for i, r in enumerate(mee):
             r.setdefault('_rang', []).append(i / (len(mee) - 1) if len(mee) > 1 else 0.5)
@@ -964,6 +969,7 @@ def main():
             ('gt', lambda: haal_trends(themas, maandagen, ruw)),
             ('gt_omvang', lambda: haal_trends_omvang(themas, ruw)),
             ('yt', lambda: haal_trends(themas, maandagen, ruw, sleutel='yt', gprop='youtube')),
+            ('yt_omvang', lambda: haal_trends_omvang(themas, ruw, gprop='youtube', sleutel='yt_omvang', anker=ANKER_YT)),
             ('opkomend', lambda: haal_opkomend(themas, ruw)),
             ('nw', lambda: haal_nieuws(themas, maandagen, ruw)),
             ('bs', lambda: tel_per_week(themas, maandagen, ruw, 'bs', 'Bluesky', lambda t: t.get('nieuws', []), tel_bluesky, pauze=0.5)),
