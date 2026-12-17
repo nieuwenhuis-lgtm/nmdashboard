@@ -49,7 +49,7 @@ DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek en professionals wegen elk 50%. Binnen een groep weegt elke bron even zwaar.
 GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'mh', 'tz', 'pc', 'tk', 'gr', 'po', 'bs', 'md', 'oa'))}
 # Bronnen die hetzelfde meten vormen samen één categorie (die weegt als één); bron -> categorie
-CATEGORIE = {'gd': 'nw'}  # Nieuws en media: Google Nieuws en GDELT
+CATEGORIE = {'gd': 'nw'}  # Nieuws en reguliere media: Google Nieuws en GDELT
 
 
 def categorieen(bronnen):
@@ -1071,7 +1071,7 @@ def bereken(themas, maandagen, ruw):
     # Omvang: per bron de plaats van elk thema in de ranglijst (0 = kleinste, 1 = grootste),
     # gemiddeld over de bronnen met echte aantallen, plus Google Trends gemeten tegen een vaste ijkterm.
     # YouTube idem, met een eigen ijkterm.
-    # Bronnen in dezelfde categorie (Nieuws en media) tellen samen als één: hun plaatsen worden eerst gemiddeld.
+    # Bronnen in dezelfde categorie (Nieuws en reguliere media) tellen samen als één: hun plaatsen worden eerst gemiddeld.
     for b in OMVANG_BRONNEN + ('gt', 'yt'):
         mee = sorted((r for r in uit if b in r['absoluut']), key=lambda r: r['absoluut'][b])
         for i, r in enumerate(mee):
