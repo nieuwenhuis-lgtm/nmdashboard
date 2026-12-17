@@ -48,7 +48,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 # Twee groepen: het publiek en professionals wegen elk 50%. Binnen een groep weegt elke bron even zwaar.
 GROEPEN = {'publiek': (0.50, ('gt', 'wp', 'yt')), 'professionals': (0.50, ('nw', 'gd', 'vm', 'mh', 'tz', 'pc', 'tk', 'gr', 'po', 'bs', 'md', 'oa'))}
-GEWICHT = {b: g / len(bronnen) for g, bronnen in GROEPEN.values() for b in bronnen}
+# Bronnen die hetzelfde meten vormen samen één categorie (die weegt als één); bron -> categorie
+CATEGORIE = {'gd': 'nw'}  # Nieuws en media: Google Nieuws en GDELT
+
+
+def categorieen(bronnen):
+    uit = {}
+    for b in bronnen:
+        uit.setdefault(CATEGORIE.get(b, b), []).append(b)
+    return uit
+
+
+GEWICHT = {b: g / len(categorieen(bronnen)) / len(categorieen(bronnen)[CATEGORIE.get(b, b)])
+           for g, bronnen in GROEPEN.values() for b in bronnen}
 BRONNEN = tuple(GEWICHT)
 OMVANG_BRONNEN = ('nw', 'gd', 'wp', 'tk', 'gr', 'po', 'bs', 'md', 'vm', 'mh', 'tz', 'pc', 'oa')
 # Google Trends geeft geen aantallen; voor de omvang meten we elk thema tegen dezelfde vaste ijkterm.
@@ -1014,9 +1026,10 @@ def bereken(themas, maandagen, ruw):
         # heeft een groep voor dit thema geen bruikbare bron, dan telt alleen de andere groep
         groep_index, groep_w = [], []
         for g, bronnen in GROEPEN.values():
-            mee = [b for b in bronnen if b in norm]
-            if mee:
-                groep_index.append([gemiddelde([norm[b][j] for b in mee]) for j in range(N_WEKEN)])
+            cats = [[b for b in leden if b in norm] for leden in categorieen(bronnen).values()]
+            cats = [c for c in cats if c]  # per categorie het gemiddelde van haar bruikbare bronnen
+            if cats:
+                groep_index.append([gemiddelde([gemiddelde([norm[b][j] for b in c]) for c in cats]) for j in range(N_WEKEN)])
                 groep_w.append(g)
         index = [sum(w * gi[j] for w, gi in zip(groep_w, groep_index)) / sum(groep_w) for j in range(N_WEKEN)]
         score = index[-1] / gemiddelde(index[-1 - BASIS:-1]) - 1

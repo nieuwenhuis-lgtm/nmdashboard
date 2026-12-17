@@ -211,6 +211,7 @@
     .groep h3 { font-size: 19px; margin: 0; }
     .groep h3 span { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 8px; }
     .groep h3 span b { font-weight: 400; }
+    .bron h4.lid { margin: 14px 16px 0; padding-left: 8px; border-left: 3px solid; font-size: 15px; }
     .bronnaam { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
     .groep p { font-size: 15px; color: var(--muted); margin: 2px 0 10px; }
     .bronlijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 10px; align-items: start; }
@@ -247,7 +248,7 @@
   <ol class="stappen">
     <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit vijftien bronnen. De vakmedia, meld- en hulporganisaties, toezichthouders en podcasts worden elke dag verzameld.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
-    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) en professionals (nieuws, GDELT, vakmedia, meld- en hulporganisaties, toezichthouders, podcasts, parlement, gemeenteraden, politie, Bluesky, Mastodon, OpenAlex) wegen elk 50%, zodat wat er onder het grote publiek leeft even zwaar telt als wat er onder professionals speelt. Binnen een groep weegt elke categorie even zwaar; de feeds of organisaties binnen een categorie (zoals de vakmedia) tellen samen als één. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
+    <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) en professionals (nieuws en media, vakmedia, meld- en hulporganisaties, toezichthouders, podcasts, parlement, gemeenteraden, politie, Bluesky, Mastodon, OpenAlex) wegen elk 50%, zodat wat er onder het grote publiek leeft even zwaar telt als wat er onder professionals speelt. Binnen een groep weegt elke categorie even zwaar; de feeds of organisaties binnen een categorie (zoals de vakmedia) tellen samen als één. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Elke week leest Claude alleen de cijfers en schrijft een korte duiding van de week. Eens per maand volgt een duiding van de hele maand.</li>
   </ol>
   </details>
@@ -262,12 +263,12 @@
     { k: 'gt', groep: 'publiek', naam: 'Google Trends', kleur: '#fbbf24', meet: 'Wat Nederlanders zoeken: zorgen en vragen ("hoe lang mag mijn kind gamen").',
       hoe: 'Relatieve zoekinteresse in Nederland voor een paar zoektermen per thema, per week over het afgelopen jaar.',
       vaak: 'Elke maandag, automatisch', let: 'Cijfers zijn relatief (0–100), geen aantallen. Voor de omvang vragen we elk thema op samen met dezelfde vaste ijkterm ("bibliotheek"), zodat thema\'s onderling te vergelijken zijn; dat geeft een ruwe volgorde, geen exacte aantallen. Bij weinig gezochte termen telt deze bron voor dat thema niet mee.', url: 'https://trends.google.nl/trends/', link: 'trends.google.nl' },
-    { k: 'nw', groep: 'professionals', naam: 'Nieuws via RSS', kleur: '#a3e635', meet: 'Media-aandacht: hoeveel Nederlandstalige nieuwsberichten er per week over een thema verschijnen.',
+    { k: 'nw', groep: 'professionals', naam: 'Google Nieuws (RSS)', categorie: 'Nieuws en media', legenda: 'Nieuws en media (Google Nieuws)', kleur: '#a3e635', meet: 'Media-aandacht: hoeveel Nederlandstalige nieuwsberichten er per week over een thema verschijnen.',
       hoe: 'De RSS-zoekfeed van Google Nieuws (Nederland), die onder meer NOS, NU.nl, RTL Nieuws en regionale media bundelt. Het script telt alleen berichten; het leest of bewaart geen artikelen.',
       vaak: 'Elke maandag, automatisch', let: 'Eén groot nieuwsfeit kan een week domineren; daarom altijd naast de andere bronnen lezen.', url: 'https://news.google.com/?hl=nl&gl=NL&ceid=NL:nl', link: 'Google Nieuws' },
-    { k: 'gd', groep: 'professionals', naam: 'GDELT (nieuwsvolume)', kleur: '#818cf8', meet: 'Media-aandacht in volume: hoeveel Nederlandstalige nieuwsartikelen er per week over een thema verschijnen, zonder plafond.',
+    { k: 'gd', groep: 'professionals', naam: 'GDELT', categorie: 'Nieuws en media', legenda: 'Nieuws en media (GDELT)', kleur: '#4d7c0f', meet: 'Media-aandacht in volume: hoeveel Nederlandstalige nieuwsartikelen er per week over een thema verschijnen, zonder plafond.',
       hoe: 'Het open GDELT-project volgt nieuwssites wereldwijd. We tellen alleen Nederlandstalige artikelen. GDELT zoekt in Engelse vertalingen, daarom gebruikt deze bron Engelse zoektermen.',
-      vaak: 'Elke maandag, automatisch', let: 'Kijkt maximaal drie maanden terug. Vult Nieuws via RSS aan, dat per zoekvraag maximaal 100 berichten telt.', url: 'https://www.gdeltproject.org/', link: 'gdeltproject.org' },
+      vaak: 'Elke maandag, automatisch', let: 'Kijkt maximaal drie maanden terug. Vult Google Nieuws aan, dat per zoekvraag maximaal 100 berichten telt.', url: 'https://www.gdeltproject.org/', link: 'gdeltproject.org' },
     { k: 'wp', groep: 'publiek', naam: 'Wikipedia-paginaweergaven', kleur: '#c084fc', meet: 'Nieuwsgierigheid: mensen zoeken een begrip op zodra het ergens opduikt.',
       hoe: 'Gratis Pageviews-API van Wikimedia: weergaven per dag van gekozen artikelen, alleen op de Nederlandstalige Wikipedia. Zo meten we vooral Nederlandse lezers en niet de hele wereld.',
       vaak: 'Elke maandag, automatisch', let: 'Vlaamse lezers tellen ook mee. Niet elk thema heeft een Nederlandstalig artikel; dan telt deze bron voor dat thema niet mee.', url: 'https://pageviews.wmcloud.org/', link: 'pageviews.wmcloud.org' },
@@ -314,13 +315,27 @@
   const schaal = (v) => Math.max(-0.5, Math.min(1, v));
   const pos = (v) => ((schaal(v) + 0.5) / 1.5) * 100;
 
-  const kaart = (b) => `<details class="bron" style="border-left-color:${b.kleur}"><summary><span>${esc(b.categorie || b.naam)}${b.categorie ? `<small class="bronnaam">bron: ${esc(b.naam)}</small>` : ''}</span></summary><dl>
+  const velden = (b) => `<dl>
     <dt>Meet</dt><dd>${esc(b.meet)}</dd><dt>Hoe</dt><dd>${esc(b.hoe)}</dd><dt>Hoe vaak</dt><dd>${esc(b.vaak)}</dd><dt>Let op</dt><dd>${esc(b.let)}</dd>
-    <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl></details>`;
+    <dt>Bekijken</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${esc(b.link)}</a></dd></dl>`;
+  const kaart = (b) => {
+    const leden = b.leden || [b];
+    const sub = b.categorie ? `<small class="bronnaam">${leden.length > 1 ? 'bronnen' : 'bron'}: ${leden.map((x) => esc(x.naam)).join(', ')}</small>` : '';
+    const inhoud = leden.length > 1
+      ? leden.map((x) => `<h4 class="lid" style="border-left-color:${x.kleur}">${esc(x.naam)}</h4>${velden(x)}`).join('') + `<p class="noot" style="padding:0 16px 12px">Samen één categorie: deze bronnen meten hetzelfde en wegen samen als één.</p>`
+      : velden(b);
+    return `<details class="bron" style="border-left-color:${b.kleur}"><summary><span>${esc(b.categorie || b.naam)}${sub}</span></summary>${inhoud}</details>`;
+  };
   const GROEP = [['publiek', 'Publiek', 'Wat het brede publiek zoekt en opzoekt', '50%'], ['professionals', 'Professionals', 'Media, vakmedia, politiek, onderzoek en het gesprek onder professionals', '50%']];
   $('bronnen').innerHTML = GROEP.map(([k, titel, uitleg, w]) => {
-    const lijst = BRONNEN.filter((b) => b.groep === k);
-    return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · <b class="nbron" data-groep="${k}">${lijst.length}</b> bronnen in ${lijst.length} categorieën, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;
+    const alle = BRONNEN.filter((b) => b.groep === k);
+    // bronnen met dezelfde categorie komen samen op één kaart
+    const lijst = [];
+    alle.forEach((b) => {
+      const c = b.categorie && lijst.find((x) => x.categorie === b.categorie);
+      if (c) c.leden.push(b); else lijst.push({ ...b, leden: [b] });
+    });
+    return `<div class="groep"><h3>${titel} <span>weegt samen ${w} · <b class="nbron" data-groep="${k}">${alle.length}</b> bronnen in ${lijst.length} categorieën, elk even zwaar</span></h3><p>${uitleg}</p><div class="bronlijst">${lijst.map(kaart).join('')}</div></div>`;
   }).join('');
   const TIP = {
     gt: 'Google-zoekopdrachten in Nederland (Google Trends)',
