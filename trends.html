@@ -243,9 +243,9 @@
   </style>
   <details class="uitleg">
     <summary><h2>Hoe de cijfers ontstaan</h2></summary>
-    <p class="noot" style="font-size:14px;margin:12px 0 0">De monitor wordt elke maandag ververst. Vakmedia en podcasts houden we dagelijks bij.</p>
+    <p class="noot" style="font-size:14px;margin:12px 0 0">De monitor wordt elke maandag ververst. Vakmedia, meld- en hulporganisaties, toezichthouders en podcasts houden we dagelijks bij.</p>
   <ol class="stappen">
-    <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit vijftien bronnen. De vakmedia, meld- en hulporganisaties, toezichthouders en podcasts worden elke dag verzameld.</li>
+    <li><b>1 · Elke maandag ophalen</b>Een script haalt per thema de cijfers van de laatste 13 weken op uit <span class="ntot">29</span> bronnen in <span class="ncat">14</span> categorieën. De vakmedia, meld- en hulporganisaties, toezichthouders en podcasts worden elke dag verzameld.</li>
     <li><b>2 · Opslaan</b>Alleen de uitkomst komt in het databestand van de pagina; de losse broncijfers blijven in een apart werkbestand.</li>
     <li><b>3 · Optellen tot één index</b>Elke bron wordt eerst gedeeld door zijn eigen gemiddelde, zodat ze vergelijkbaar zijn. Daarna tellen we ze op in twee groepen: het publiek (Google Trends, Wikipedia, YouTube) en professionals (nieuws en reguliere media, vakmedia, meld- en hulporganisaties, toezichthouders, podcasts, parlement, gemeenteraden, politie, Bluesky, Mastodon, OpenAlex) wegen elk 50%, zodat wat er onder het grote publiek leeft even zwaar telt als wat er onder professionals speelt. Binnen een groep weegt elke categorie even zwaar; de feeds of organisaties binnen een categorie (zoals de vakmedia) tellen samen als één. De index van deze week tegenover die van de 10 weken ervoor is de score.</li>
     <li><b>4 · Duiden</b>Elke week volgt, alleen op basis van de cijfers, een korte duiding van de week. Eens per maand volgt een duiding van de hele maand.</li>
@@ -352,6 +352,11 @@
   };
   const LIJST = { vm: 'vakmedia', mh: 'meldhulp', tz: 'toezicht' };
   function legenda(feeds) {
+    if (feeds) {
+      const tel = (b) => (LIJST[b.k] ? (feeds[LIJST[b.k]] || []).length || 1 : 1);
+      document.querySelectorAll('.ntot').forEach((el) => { el.textContent = BRONNEN.reduce((n, b) => n + tel(b), 0); });
+      document.querySelectorAll('.ncat').forEach((el) => { el.textContent = new Set(BRONNEN.map((b) => b.categorie || b.k)).size; });
+    }
     if (feeds) document.querySelectorAll('.nbron').forEach((el) => {
       el.textContent = BRONNEN.filter((b) => b.groep === el.dataset.groep).reduce((n, b) => n + (LIJST[b.k] ? (feeds[LIJST[b.k]] || []).length || 1 : 1), 0);
     });
@@ -579,7 +584,7 @@
     $('nStijg').textContent = stijgers.length;
     $('tStijg').textContent = stijgers.length === 1 ? 'onderwerp trekt deze week duidelijk meer aandacht dan normaal' : 'onderwerpen trekken deze week duidelijk meer aandacht dan normaal';
     const bij = new Date(D.bijgewerkt);
-    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · De monitor wordt elke maandag ververst. Vakmedia en podcasts houden we dagelijks bij.';
+    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · De monitor wordt elke maandag ververst. Vakmedia, meld- en hulporganisaties, toezichthouders en podcasts houden we dagelijks bij.';
     lijst();
     tekenOpkomend();
   }
