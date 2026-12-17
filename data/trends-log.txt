@@ -1,4 +1,4 @@
-Trendmonitor-ronde 2026-12-17T06:44+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
+Trendmonitor-ronde 2026-12-17T07:25+00:00 · weken 2026-W38 t/m 2026-W50 · 23 thema's
   Wikipedia: geen Nederlandse versie van en:Revenge_porn
   Wikipedia: geen Nederlandse versie van en:Pig_butchering_scam
   Wikipedia: geen Nederlandse versie van en:Online_hate_speech
@@ -26,122 +26,132 @@ Trendmonitor-ronde 2026-12-17T06:44+00:00 · weken 2026-W38 t/m 2026-W50 · 23 t
 Wikipedia (alleen Nederlandstalig): 20 van 23 thema's opgehaald
   (na wp: 0.5 min)
 Parlement (officiële bekendmakingen): 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na tk: 1.0 min)
-Vakmedia: 11 van 11 feeds gelezen, 47 nieuwe berichten (meten sinds 2026-W51)
-  (na vm: 1.2 min)
-Podcasts: 758 Nederlandstalige podcasts met nieuwe afleveringen
-Podcasts: 1389 recente afleveringen, waarvan 1389 Nederlandstalig, 1389 nieuw (meten sinds 2026-W51)
-  (na pc: 2.2 min)
-Google Trends: 23 van 23 thema's opgehaald
-  (na gt: 5.4 min)
-Google Trends omvang (ijkterm "bibliotheek"): 23 van 23 thema's
-  (na gt_omvang: 5.4 min)
-  YouTube-zoekopdrachten: fout bij Factchecken (poging 1): The request failed: Google returned a response with code 429
-YouTube-zoekopdrachten: 23 van 23 thema's opgehaald
-  (na yt: 9.6 min)
-Opkomende zoektermen: 23 van 23 thema's opgehaald
-  (na opkomend: 13.1 min)
-Nieuws via RSS: 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na nw: 15.3 min)
-Bluesky: 23 van 23 thema's bijgewerkt (46 zoekvragen)
-  (na bs: 16.8 min)
-  Mastodon: fout bij Sextortion: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/sextortion?limit=40
-  Mastodon: fout bij Phishing en oplichting: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/phishing?limit=40
-  Mastodon: fout bij Cyberpesten: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/cyberpesten?limit=40
-  Mastodon: fout bij Privacy en datadelen: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/privacy?limit=40
-  Mastodon: fout bij Online haat: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/onlinehaat?limit=40
-  Mastodon: fout bij Manosphere: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/manosphere?limit=40
-  Mastodon: fout bij Radicalisering online: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/radicalisering?limit=40
-  Mastodon: fout bij Complotdenken: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/complottheorie?limit=40
-  Mastodon: fout bij Desinformatie: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/desinformatie?limit=40
-  Mastodon: fout bij Deepfakes: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/deepfake?limit=40
-  Mastodon: fout bij Factchecken: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/factcheck?limit=40
-  Mastodon: fout bij Leeftijdsgrens: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/leeftijdsgrens?limit=40
-  Mastodon: fout bij Smartphoneverbod op school: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/mobielverbod?limit=40
-  Mastodon: fout bij Schermtijd: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/schermtijd?limit=40
-  Mastodon: fout bij Doomscrolling: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/doomscrolling?limit=40
-  Mastodon: fout bij Brainrot: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/brainrot?limit=40
-  Mastodon: fout bij Gaming: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/gameverslaving?limit=40
-  Mastodon: fout bij Lootboxen: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/lootbox?limit=40
-  Mastodon: fout bij Influencers: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/influencer?limit=40
-  Mastodon: fout bij Creatief met media: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/vloggen?limit=40
-  Mastodon: fout bij AI-chatbots: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/chatgpt?limit=40
-  Mastodon: fout bij AI-vriendjes: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/replika?limit=40
-  Mastodon: fout bij AI op school: 503 Server Error: Service Unavailable for url: https://mastodon.nl/api/v1/timelines/tag/aionderwijs?limit=40
+  (na tk: 1.3 min)
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W38: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W39: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W40: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W41: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W42: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W43: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W44: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W47: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W48: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W49: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+  Gemeenteraden (OpenBesluitvorming): fout bij AI op school 2026-W50: 504 Server Error: Gateway Timeout for url: https://openbesluitvorming.nl/api/search?query=%22ai+in+het+onderwijs%22+OR+%
+Gemeenteraden (OpenBesluitvorming): 22 van 23 thema's bijgewerkt (288 zoekvragen)
+  (na gr: 44.6 min)
+Politie: gestopt (tijd of te veel fouten), rest volgende ronde
+Politie: 5 van 23 thema's opgehaald (25 verzoeken)
+  (na po: 45.0 min)
+Vakmedia: 11 van 11 feeds gelezen, 48 nieuwe berichten (meten sinds 2026-W51)
+  (na vm: 45.3 min)
+Podcasts: 764 Nederlandstalige podcasts met nieuwe afleveringen
+Podcasts: 1381 recente afleveringen, waarvan 1381 Nederlandstalig, 1381 nieuw (meten sinds 2026-W51)
+  (na pc: 46.7 min)
+Google Trends: tijdslimiet bereikt, rest volgende ronde
+Google Trends: 0 van 23 thema's opgehaald
+  (na gt: 46.7 min)
+Google Trends omvang: gestopt (tijd of te veel weigeringen), rest volgende ronde
+Google Trends omvang (ijkterm "bibliotheek"): 0 van 23 thema's
+  (na gt_omvang: 46.7 min)
+YouTube-zoekopdrachten: tijdslimiet bereikt, rest volgende ronde
+YouTube-zoekopdrachten: 0 van 23 thema's opgehaald
+  (na yt: 46.7 min)
+YouTube omvang: gestopt (tijd of te veel weigeringen), rest volgende ronde
+YouTube omvang (ijkterm "muziek"): 0 van 23 thema's
+  (na yt_omvang: 46.7 min)
+Opkomende zoektermen: gestopt (tijd of te veel weigeringen), rest volgende ronde
+Opkomende zoektermen: 0 van 23 thema's opgehaald
+  (na opkomend: 46.7 min)
+Nieuws via RSS: tijdslimiet bereikt, rest volgende ronde
+Nieuws via RSS: 0 van 23 thema's bijgewerkt (0 zoekvragen)
+  (na nw: 46.7 min)
+Bluesky: 0 van 23 thema's bijgewerkt (0 zoekvragen)
+  (na bs: 46.7 min)
+Mastodon: tijdslimiet bereikt, rest volgende ronde
 Mastodon: 0 van 23 thema's opgehaald
-  (na md: 16.9 min)
-  OpenAlex: fout bij Deepfakes 2026-W41: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-  OpenAlex: fout bij Deepfakes 2026-W42: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-  OpenAlex: fout bij Deepfakes 2026-W43: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-  OpenAlex: fout bij Deepfakes 2026-W44: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-  OpenAlex: fout bij Deepfakes 2026-W45: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-  OpenAlex: fout bij Deepfakes 2026-W46: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-  OpenAlex: fout bij Deepfakes 2026-W47: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-  OpenAlex: fout bij Deepfakes 2026-W48: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=title_and_abstract.search%3Adeepfake%
-OpenAlex: te veel fouten achter elkaar, rest overgeslagen
-OpenAlex: 9 van 23 thema's bijgewerkt (61 zoekvragen)
-  (na oa: 32.0 min)
-  GDELT: fout bij Sextortion: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28sextortion+OR+%22nude+
-  GDELT: fout bij Cyberpesten: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28cyberbullying+OR+%22on
-  GDELT: fout bij Manosphere: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28manosphere+OR+%22andre
-  GDELT: fout bij Complotdenken: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22conspiracy+theory%2
+  (na md: 46.7 min)
+OpenAlex: 0 van 23 thema's bijgewerkt (0 zoekvragen)
+  (na oa: 46.7 min)
 GDELT: gestopt (tijd of GDELT weigert verzoeken), rest volgende ronde
-GDELT: 6 van 23 thema's opgehaald
-  (na gd: 40.8 min)
+GDELT: 0 van 23 thema's opgehaald
+  (na gd: 46.7 min)
   Berekenen: Sextortion · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · tk te dun (5 van 10 weken nul), telt niet mee
+  Berekenen: Sextortion · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Sextortion · po te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · bs te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Sextortion · oa te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Phishing en oplichting · gd te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Phishing en oplichting · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Phishing en oplichting · oa te dun (4 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · gt te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: Cyberpesten · yt te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Cyberpesten · yt te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Cyberpesten · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Cyberpesten · po te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · md te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Cyberpesten · oa te dun (7 van 10 weken nul), telt niet mee
+  Berekenen: Privacy en datadelen · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Privacy en datadelen · po te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Privacy en datadelen · oa te dun (9 van 10 weken nul), telt niet mee
-  Berekenen: Online haat · gt te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Online haat · gt te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Online haat · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Online haat · po te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Online haat · md te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Online haat · oa te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Manosphere · tk te dun (4 van 10 weken nul), telt niet mee
-  Berekenen: Manosphere · oa te dun (7 van 10 weken nul), telt niet mee
+  Berekenen: Manosphere · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · yt te dun (6 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · nw te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Radicalisering online · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Radicalisering online · bs te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Radicalisering online · oa te dun (10 van 10 weken nul), telt niet mee
-  Berekenen: Complotdenken · oa te dun (7 van 10 weken nul), telt niet mee
-  Berekenen: Desinformatie · yt te dun (8 van 10 weken nul), telt niet mee
+  Berekenen: Complotdenken · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Desinformatie · yt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Desinformatie · nw te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Desinformatie · gd te dun (5 van 10 weken nul), telt niet mee
-  Berekenen: Deepfakes · yt te dun (5 van 10 weken nul), telt niet mee
+  Berekenen: Desinformatie · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Deepfakes · yt te dun (8 van 10 weken nul), telt niet mee
+  Berekenen: Deepfakes · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Factchecken · yt te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Factchecken · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · gt te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · tk te dun (4 van 10 weken nul), telt niet mee
+  Berekenen: Leeftijdsgrens · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Leeftijdsgrens · bs te dun (5 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · tk te dun (7 van 10 weken nul), telt niet mee
+  Berekenen: Smartphoneverbod op school · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · bs te dun (7 van 10 weken nul), telt niet mee
   Berekenen: Smartphoneverbod op school · md te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Schermtijd · yt te dun (4 van 10 weken nul), telt niet mee
-  Berekenen: Doomscrolling · gt te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: Doomscrolling · yt te dun (7 van 10 weken nul), telt niet mee
+  Berekenen: Schermtijd · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Doomscrolling · gt te dun (5 van 10 weken nul), telt niet mee
+  Berekenen: Doomscrolling · yt te dun (8 van 10 weken nul), telt niet mee
   Berekenen: Doomscrolling · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Doomscrolling · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Brainrot · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: Brainrot · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Gaming · tk te dun (4 van 10 weken nul), telt niet mee
+  Berekenen: Gaming · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · gt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · tk te dun (8 van 10 weken nul), telt niet mee
+  Berekenen: Lootboxen · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · bs te dun (9 van 10 weken nul), telt niet mee
   Berekenen: Lootboxen · md te dun (9 van 10 weken nul), telt niet mee
+  Berekenen: Influencers · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: Creatief met media · tk te dun (8 van 10 weken nul), telt niet mee
-  Berekenen: AI-vriendjes · yt te dun (6 van 10 weken nul), telt niet mee
+  Berekenen: Creatief met media · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: AI-chatbots · gr te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: AI-vriendjes · yt te dun (9 van 10 weken nul), telt niet mee
   Berekenen: AI-vriendjes · tk te dun (10 van 10 weken nul), telt niet mee
+  Berekenen: AI-vriendjes · gr te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · yt te dun (10 van 10 weken nul), telt niet mee
   Berekenen: AI op school · tk te dun (6 van 10 weken nul), telt niet mee
   Berekenen: AI op school · bs te dun (4 van 10 weken nul), telt niet mee
   Berekenen: AI op school · md te dun (9 van 10 weken nul), telt niet mee
-Meegeteld per bron: gt=15, wp=20, yt=11, nw=21, gd=1, vm=0, pc=0, tk=12, bs=17, md=18, oa=1
-Hoogste scores: AI op school +82%; Leeftijdsgrens +44%; Manosphere +38%; Online haat +37%; AI-chatbots +35%
-Laagste scores: Deepfakes -23%; Lootboxen -56%; Smartphoneverbod op school -58%
+Meegeteld per bron: gt=15, wp=20, yt=11, nw=21, gd=1, vm=0, pc=0, tk=12, gr=0, po=1, bs=17, md=18, oa=0
+Hoogste scores: AI op school +63%; Online haat +48%; Manosphere +44%; Leeftijdsgrens +37%; AI-chatbots +35%
+Laagste scores: Deepfakes -23%; Lootboxen -56%; Smartphoneverbod op school -57%
