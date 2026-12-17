@@ -331,7 +331,7 @@
     const abs = t.absoluut || {};
     return BRONNEN.map((b) => {
       const aan = abs[b.k] != null && abs[b.k] >= 0.5;
-      return `<i title="${esc(b.naam)}${aan ? ': gemeten' : ': niet gemeten voor de omvang'}" style="${aan ? 'background:' + b.kleur : 'background:#3a414d;transform:scale(.55)'}"></i>`;
+      return `<i title="${esc(b.naam)}${aan ? ': gevonden' : ': (bijna) niets gevonden of niet te meten'}" style="${aan ? 'background:' + b.kleur : 'background:#3a414d;transform:scale(.55)'}"></i>`;
     }).join('');
   }
   function irij(t) {
