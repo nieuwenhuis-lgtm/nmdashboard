@@ -1,7 +1,6 @@
-Vakmedia-ronde 2026-12-19T10:17+00:00
-  Vakmedia: feed werkt niet: Bureau Jeugd & Media (HTTPSConnectionPool(host='www.bureaujeugdenmedia.nl', port=443): Max retries exc)
-Vakmedia: 8 van 9 bronnen gelezen, 51 nieuwe berichten (meten sinds 2026-W51)
-Meld- en hulporganisaties: 4 van 4 bronnen gelezen, 292 nieuwe berichten (meten sinds 2026-W51)
+Vakmedia-ronde 2026-12-20T10:23+00:00
+Vakmedia: 9 van 9 bronnen gelezen, 48 nieuwe berichten (meten sinds 2026-W51)
+Meld- en hulporganisaties: 4 van 4 bronnen gelezen, 290 nieuwe berichten (meten sinds 2026-W51)
 Toezichthouders: 4 van 4 bronnen gelezen, 0 nieuwe berichten (meten sinds 2026-W51)
-Podcasts: 744 Nederlandstalige podcasts met nieuwe afleveringen
-Podcasts: 1300 recente afleveringen, waarvan 1300 Nederlandstalig, 470 nieuw (meten sinds 2026-W51)
+Podcasts: 571 Nederlandstalige podcasts met nieuwe afleveringen
+Podcasts: 1001 recente afleveringen, waarvan 1001 Nederlandstalig, 260 nieuw (meten sinds 2026-W51)
