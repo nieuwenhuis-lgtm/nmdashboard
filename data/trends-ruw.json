@@ -376,7 +376,10 @@
 "datum": "2026-12-17"
 },
 "mh": {
-"2026-W22": 5
+"2026-W22": 6,
+"2026-W14": 1,
+"2024-W23": 1,
+"2021-W32": 1
 },
 "pc": {
 "2026-W51": 1
@@ -640,7 +643,9 @@
 "2026-W51": 106
 },
 "vm": {
-"2026-W51": 19
+"2026-W51": 19,
+"2026-W52": 1,
+"2025-W16": 1
 },
 "nw_vraag": "datalek | privacy van kinderen | persoonsgegevens | Autoriteit Persoonsgegevens | privacyschending",
 "bs": {
@@ -754,7 +759,7 @@
 },
 "pc": {
 "2026-W51": 36,
-"2026-W52": 1
+"2026-W52": 2
 },
 "yt_omvang": {
 "waarde": 0.0023,
@@ -762,7 +767,10 @@
 "vraag": "privacy instellingen | privacy",
 "datum": "2026-12-17"
 },
-"mh": {},
+"mh": {
+"2026-W10": 1,
+"2024-W40": 1
+},
 "tz": {
 "2026-W51": 2
 }
@@ -1026,7 +1034,9 @@
 "2026-W50": 1,
 "2026-W51": 1
 },
-"vm": {},
+"vm": {
+"2025-W29": 1
+},
 "nw_vraag": "manosphere | andrew tate | incel | vrouwenhaat online | looksmaxxing | alfaman",
 "bs": {
 "2026-W38": 21,
@@ -1294,7 +1304,7 @@
 },
 "gr_vraag": "online radicalisering | radicaliserende jongeren | extremisme online | jihadisme online | rechts-extremisme online | accelerationisme | terreurverdachte tiener | links-extremisme online | extreemlinks | antifa | extreemrechts | v2",
 "pc": {
-"2026-W51": 2
+"2026-W51": 3
 },
 "yt_omvang": {
 "waarde": 0.0009,
@@ -2652,7 +2662,9 @@
 "2026-W50": 0,
 "2026-W51": 0
 },
-"vm": {},
+"vm": {
+"2025-W39": 1
+},
 "nw_vraag": "brainrot | brain rot | skibidi | Italian brainrot",
 "bs": {
 "2026-W38": 5,
@@ -2832,7 +2844,9 @@
 "2026-W50": 1,
 "2026-W51": 0
 },
-"vm": {},
+"vm": {
+"2026-W13": 1
+},
 "nw_vraag": "gameverslaving | roblox | fortnite | gamen kinderen | gamers | GTA | GTA 6 | GTA6",
 "bs": {
 "2026-W38": 9,
@@ -3559,7 +3573,9 @@
 "2026-W51": 13
 },
 "vm": {
-"2026-W51": 3
+"2026-W51": 3,
+"2025-W17": 1,
+"2025-W16": 2
 },
 "nw_vraag": "chatgpt | ai-chatbot | chatbot | generatieve ai | taalmodel | Claude | chatbots | ai chatbot | Copilot | my ai",
 "bs": {
@@ -3634,8 +3650,8 @@
 },
 "gr_vraag": "chatgpt | ai-chatbot | chatbot | generatieve ai | taalmodel | Claude | chatbots | ai chatbot | Copilot | my ai | v2",
 "pc": {
-"2026-W51": 51,
-"2026-W52": 3
+"2026-W51": 52,
+"2026-W52": 7
 },
 "yt_omvang": {
 "waarde": 1.335,
@@ -3658,7 +3674,10 @@
 "2026-W50": 0,
 "2026-W51": 0
 },
-"mh": {},
+"mh": {
+"2025-W40": 1,
+"2023-W47": 1
+},
 "tz": {}
 },
 "AI-vriendjes": {
@@ -4321,7 +4340,13 @@
 "https://www.nu.nl/economie/6420256/datalek-bij-dienstverlener-bookingcom-data-mogelijk-in-verkeerde-handen.html": "2026-12-17",
 "https://www.nu.nl/tech/6420435/ikea-patagonia-en-diverse-andere-bedrijven-waarschuwen-voor-datalek-na-hack.html": "2026-12-19",
 "https://www.security.nl/posting/966788/Voip-platform+Mitel+MiCollab+waarschuwt+voor+misbruik+van+kritieke+lekken?channel=rss": "2026-12-21",
-"https://www.security.nl/posting/966786/Belgische+bank+Argenta+haalt+website+offline+wegens+cyberaanval?channel=rss": "2026-12-21"
+"https://www.security.nl/posting/966786/Belgische+bank+Argenta+haalt+website+offline+wegens+cyberaanval?channel=rss": "2026-12-21",
+"https://www.security.nl/posting/966817/Criminelen+stelen+bij+Belgische+belastingdienst+gegevens+600_000+mensen?channel=rss": "2026-12-21",
+"https://www.security.nl/posting/966808/1Password-extensie+kon+gegevens+uit+wachtwoordkluis+aan+websites+lekken?channel=rss": "2026-12-21",
+"https://www.security.nl/posting/966801/Cloudflare+dns-dienst+vertrekt+week+later+uit+Belgi%C3%AB%3A+%27Geeft+gebruikers+meer+tijd%27?channel=rss": "2026-12-21",
+"https://www.security.nl/posting/966799/Zweedse+toezichthouder+wil+onderzoek+naar+verbod+op+camerabrillen?channel=rss": "2026-12-21",
+"https://www.security.nl/posting/966793/FBI%3A+programmeurs+cryptobedrijven+doelwit+van+nepsollicitaties?channel=rss": "2026-12-21",
+"https://www.security.nl/posting/966791/Eurostar+meldt+datalek+met+persoonsgegevens+van+reizigers?channel=rss": "2026-12-21"
 },
 "start": "2026-W51",
 "start_versie": 2,
@@ -7797,7 +7822,97 @@
 "64950678562": "2026-12-18",
 "64950678563": "2026-12-18",
 "64936117941": "2026-12-18",
-"64939451624": "2026-12-18"
+"64939451624": "2026-12-18",
+"64968102429": "2026-12-21",
+"64968102431": "2026-12-21",
+"64968102433": "2026-12-21",
+"64968102435": "2026-12-21",
+"64968102437": "2026-12-21",
+"64968102439": "2026-12-21",
+"64968102440": "2026-12-21",
+"64968102441": "2026-12-21",
+"64968102443": "2026-12-21",
+"64968565541": "2026-12-21",
+"64968410126": "2026-12-21",
+"64967283818": "2026-12-21",
+"64967283819": "2026-12-21",
+"64967283820": "2026-12-21",
+"64967283821": "2026-12-21",
+"64967283822": "2026-12-21",
+"64967283823": "2026-12-21",
+"64966986940": "2026-12-21",
+"64966986941": "2026-12-21",
+"64966986942": "2026-12-21",
+"64966986943": "2026-12-21",
+"64966986944": "2026-12-21",
+"64966948375": "2026-12-21",
+"64966829894": "2026-12-21",
+"64966829896": "2026-12-21",
+"64966829898": "2026-12-21",
+"64967362085": "2026-12-21",
+"64965580469": "2026-12-21",
+"64965429987": "2026-12-21",
+"64964496977": "2026-12-21",
+"64964653986": "2026-12-21",
+"64962739849": "2026-12-21",
+"64962739850": "2026-12-21",
+"64962739851": "2026-12-21",
+"64962739852": "2026-12-21",
+"64961227560": "2026-12-21",
+"64961227564": "2026-12-21",
+"64961227565": "2026-12-21",
+"64961227566": "2026-12-21",
+"64961488742": "2026-12-21",
+"64967291243": "2026-12-21",
+"64963114314": "2026-12-21",
+"64960347545": "2026-12-21",
+"64960747437": "2026-12-21",
+"64960747438": "2026-12-21",
+"64960747439": "2026-12-21",
+"64960747440": "2026-12-21",
+"64961274460": "2026-12-21",
+"64967659980": "2026-12-21",
+"64963980357": "2026-12-21",
+"64965495016": "2026-12-21",
+"64964651261": "2026-12-21",
+"64960460368": "2026-12-21",
+"64961274463": "2026-12-21",
+"64966626355": "2026-12-21",
+"64965491688": "2026-12-21",
+"64967036694": "2026-12-21",
+"64962704053": "2026-12-21",
+"64966036525": "2026-12-21",
+"64965580223": "2026-12-21",
+"64960805582": "2026-12-21",
+"64965876012": "2026-12-21",
+"64961274464": "2026-12-21",
+"64968032176": "2026-12-21",
+"64960884693": "2026-12-21",
+"64962905810": "2026-12-21",
+"64967309472": "2026-12-21",
+"64962632537": "2026-12-21",
+"64962512245": "2026-12-21",
+"64966720029": "2026-12-21",
+"64962362415": "2026-12-21",
+"64960395015": "2026-12-21",
+"64967508426": "2026-12-21",
+"64966698711": "2026-12-21",
+"64963025815": "2026-12-21",
+"64960911237": "2026-12-21",
+"64963530675": "2026-12-20",
+"64963089740": "2026-12-20",
+"64965319079": "2026-12-20",
+"64966631327": "2026-12-20",
+"64960644087": "2026-12-20",
+"64960871521": "2026-12-20",
+"64967541152": "2026-12-20",
+"64965167656": "2026-12-20",
+"64965167657": "2026-12-20",
+"64965167658": "2026-12-20",
+"64965167659": "2026-12-20",
+"64964978783": "2026-12-20",
+"64965275626": "2026-12-20",
+"64965797090": "2026-12-20"
 },
 "start": "2026-W51",
 "versie": 2
@@ -8062,7 +8177,9 @@
 "https://www.acm.nl/nl/publicaties/europese-commissie-wijst-clouddiensten-van-microsoft-en-amazon-aan-als-poortwachters-onder-dma-na-onderzoek-met-acm": "2026-12-17",
 "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-wil-europese-aanpak-van-verboden-ai-uitkleedapps": "2026-12-18",
 "https://www.acm.nl/nl/publicaties/acm-verlengt-toezegging-ticketmaster-doorverkoop-mobiele-tickets-andere-platforms-blijft-mogelijk": "2026-12-18",
-"https://kansspelautoriteit.nl/kansspelautoriteit-legt-beslag-op-ruim-eur-500-000-van-illegaal-gokbedrijf": "2026-12-18"
+"https://kansspelautoriteit.nl/kansspelautoriteit-legt-beslag-op-ruim-eur-500-000-van-illegaal-gokbedrijf": "2026-12-18",
+"https://kansspelautoriteit.nl/aanvraagdocumenten-totalisatorvergunning-2027-2032-beschikbaar": "2026-12-21",
+"https://kansspelautoriteit.nl/kansspelautoriteit-geeft-tonybet-waarschuwing-voor-onvoldoende-naleving-zorgplicht": "2026-12-21"
 },
 "start": "2026-W51",
 "paginas": [

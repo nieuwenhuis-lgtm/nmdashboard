@@ -1,6 +1,6 @@
 {
 "bijgewerkt": "2026-12-21T08:32+00:00",
-"dagelijks": "2026-12-21T08:32+00:00",
+"dagelijks": "2026-12-21T12:19+00:00",
 "weken": [
 {
 "sleutel": "2026-W39",
@@ -444,7 +444,8 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 1
+"vm": 1,
+"pc": 2
 },
 "opkomend": [
 {
@@ -1942,7 +1943,7 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 3
+"pc": 7
 },
 "opkomend": [
 {
