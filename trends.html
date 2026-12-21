@@ -584,7 +584,9 @@
     $('nStijg').textContent = stijgers.length;
     $('tStijg').textContent = stijgers.length === 1 ? 'onderwerp trekt deze week duidelijk meer aandacht dan normaal' : 'onderwerpen trekken deze week duidelijk meer aandacht dan normaal';
     const bij = new Date(D.bijgewerkt);
-    $('bijgewerkt').textContent = 'Bijgewerkt op ' + bij.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · De monitor wordt elke maandag ververst. Vakmedia, meld- en hulporganisaties, toezichthouders en podcasts houden we dagelijks bij.';
+    const dag = (d) => d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+    const dgl = D.dagelijks ? new Date(D.dagelijks) : bij;
+    $('bijgewerkt').textContent = 'Weekcijfers van ' + dag(bij) + ' · dagelijkse bronnen bijgewerkt op ' + dag(dgl) + '. De monitor wordt elke maandag ververst; vakmedia, meld- en hulporganisaties, toezichthouders en podcasts houden we dagelijks bij.';
     lijst();
     tekenOpkomend();
   }

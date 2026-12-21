@@ -1096,6 +1096,16 @@ def main():
         except Exception:  # noqa: BLE001
             log('FOUT bij podcasts:\n' + traceback.format_exc()[-1500:])
         schrijf('trends-ruw.json', ruw)
+        # De weekcijfers blijven die van maandag; alleen 'deze week tot nu toe' en het tijdstip worden ververst.
+        uit = lees('trends.json', None)
+        if uit:
+            vandaag = dt.date.today()
+            deze_week = weeksleutel(vandaag - dt.timedelta(days=vandaag.weekday()))
+            for r in uit.get('themas', []):
+                lop = {b: ruw.get(r['naam'], {}).get(b, {}).get(deze_week) for b in ('vm', 'mh', 'tz', 'pc')}
+                r['lopend'] = {b: v for b, v in lop.items() if v is not None}
+            uit['dagelijks'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes')
+            schrijf('trends.json', uit)
         return
     maandagen = laatste_weken()
     nu = dt.datetime.now(dt.timezone.utc)
@@ -1149,6 +1159,7 @@ def main():
 
     schrijf('trends.json', {
         'bijgewerkt': nu.isoformat(timespec='minutes'),
+        'dagelijks': nu.isoformat(timespec='minutes'),
         'weken': [weeklabel(m) for m in maandagen],
         'gewicht': GEWICHT,
         'groepen': {k: {'gewicht': g, 'bronnen': list(b)} for k, (g, b) in GROEPEN.items()},
