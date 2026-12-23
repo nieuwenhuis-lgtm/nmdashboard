@@ -1,6 +1,6 @@
 {
 "bijgewerkt": "2026-12-21T13:05+00:00",
-"dagelijks": "2026-12-22T12:03+00:00",
+"dagelijks": "2026-12-23T11:49+00:00",
 "weken": [
 {
 "sleutel": "2026-W39",
@@ -266,7 +266,10 @@
 "yt": 0.5
 },
 "opbouw": {},
-"lopend": {},
+"lopend": {
+"vm": 1,
+"pc": 1
+},
 "opkomend": [
 {
 "term": "mijn overheid phishing",
@@ -448,8 +451,8 @@
 },
 "opbouw": {},
 "lopend": {
-"vm": 5,
-"pc": 7
+"vm": 7,
+"pc": 14
 },
 "opkomend": [
 {
@@ -821,7 +824,9 @@
 "yt": 0.4
 },
 "opbouw": {},
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [
 {
 "term": "complottheorie engels",
@@ -910,7 +915,9 @@
 "yt": 0.0
 },
 "opbouw": {},
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [
 {
 "term": "wat is nepnieuws",
@@ -1156,7 +1163,9 @@
 "yt": 0.0
 },
 "opbouw": {},
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [
 {
 "term": "social media verbod nederland",
@@ -1313,7 +1322,7 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 1
+"pc": 2
 },
 "opkomend": [
 {
@@ -1565,7 +1574,7 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 2
+"pc": 4
 },
 "opkomend": [
 {
@@ -1959,7 +1968,7 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 19
+"pc": 26
 },
 "opkomend": [
 {
