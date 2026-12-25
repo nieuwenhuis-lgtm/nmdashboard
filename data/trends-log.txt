@@ -1,8 +1,7 @@
-Vakmedia-ronde 2026-12-24T11:55+00:00
-  Vakmedia: feed werkt niet: Kennisnet (HTTPSConnectionPool(host='www.kennisnet.nl', port=443): Max retries exceeded wit)
-Vakmedia: 8 van 9 bronnen gelezen, 63 nieuwe berichten (meten sinds 2026-W51)
-Meld- en hulporganisaties: 4 van 4 bronnen gelezen, 291 nieuwe berichten (meten sinds 2026-W51)
+Vakmedia-ronde 2026-12-25T11:46+00:00
+Vakmedia: 9 van 9 bronnen gelezen, 50 nieuwe berichten (meten sinds 2026-W51)
+Meld- en hulporganisaties: 4 van 4 bronnen gelezen, 294 nieuwe berichten (meten sinds 2026-W51)
   Toezichthouders: feed werkt niet: Kansspelautoriteit (HTTPSConnectionPool(host='kansspelautoriteit.nl', port=443): Max retries exceede)
 Toezichthouders: 3 van 4 bronnen gelezen, 0 nieuwe berichten (meten sinds 2026-W51)
-Podcasts: 640 Nederlandstalige podcasts met nieuwe afleveringen
-Podcasts: 1211 recente afleveringen, waarvan 1211 Nederlandstalig, 483 nieuw (meten sinds 2026-W51)
+Podcasts: 594 Nederlandstalige podcasts met nieuwe afleveringen
+Podcasts: 1126 recente afleveringen, waarvan 1126 Nederlandstalig, 405 nieuw (meten sinds 2026-W51)
