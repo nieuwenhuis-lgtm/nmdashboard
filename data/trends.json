@@ -1,6 +1,6 @@
 {
 "bijgewerkt": "2026-12-21T13:05+00:00",
-"dagelijks": "2026-12-27T11:27+00:00",
+"dagelijks": "2026-12-28T13:40+00:00",
 "weken": [
 {
 "sleutel": "2026-W39",
@@ -266,10 +266,7 @@
 "yt": 0.5
 },
 "opbouw": {},
-"lopend": {
-"vm": 1,
-"pc": 3
-},
+"lopend": {},
 "opkomend": [
 {
 "term": "mijn overheid phishing",
@@ -451,8 +448,8 @@
 },
 "opbouw": {},
 "lopend": {
-"vm": 14,
-"pc": 33
+"vm": 1,
+"pc": 5
 },
 "opkomend": [
 {
@@ -567,9 +564,7 @@
 "yt": 0.0
 },
 "opbouw": {},
-"lopend": {
-"pc": 2
-},
+"lopend": {},
 "opkomend": [],
 "omvang": 34
 },
@@ -824,9 +819,7 @@
 "yt": 0.4
 },
 "opbouw": {},
-"lopend": {
-"pc": 1
-},
+"lopend": {},
 "opkomend": [
 {
 "term": "complottheorie engels",
@@ -915,9 +908,7 @@
 "yt": 0.0
 },
 "opbouw": {},
-"lopend": {
-"pc": 1
-},
+"lopend": {},
 "opkomend": [
 {
 "term": "wat is nepnieuws",
@@ -1163,9 +1154,7 @@
 "yt": 0.0
 },
 "opbouw": {},
-"lopend": {
-"pc": 1
-},
+"lopend": {},
 "opkomend": [
 {
 "term": "social media verbod nederland",
@@ -1321,10 +1310,7 @@
 "yt": 0.0
 },
 "opbouw": {},
-"lopend": {
-"vm": 1,
-"pc": 2
-},
+"lopend": {},
 "opkomend": [
 {
 "term": "schermtijd per leeftijd",
@@ -1575,7 +1561,7 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 10
+"pc": 2
 },
 "opkomend": [
 {
@@ -1729,9 +1715,7 @@
 "yt": 6.0
 },
 "opbouw": {},
-"lopend": {
-"pc": 2
-},
+"lopend": {},
 "opkomend": [
 {
 "term": "vera dijkmans influencer",
@@ -1844,7 +1828,7 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 5
+"pc": 1
 },
 "opkomend": [
 {
@@ -1969,7 +1953,7 @@
 },
 "opbouw": {},
 "lopend": {
-"pc": 58
+"pc": 5
 },
 "opkomend": [
 {
