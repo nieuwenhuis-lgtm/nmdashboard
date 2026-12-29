@@ -1,6 +1,6 @@
 {
 "bijgewerkt": "2026-12-28T14:25+00:00",
-"dagelijks": "2026-12-28T14:25+00:00",
+"dagelijks": "2026-12-29T13:01+00:00",
 "weken": [
 {
 "sleutel": "2026-W40",
@@ -461,7 +461,7 @@
 },
 "lopend": {
 "vm": 1,
-"pc": 5
+"pc": 11
 },
 "opkomend": [
 {
@@ -547,7 +547,9 @@
 "yt": 0.1
 },
 "opbouw": {},
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [],
 "omvang": 38
 },
@@ -901,7 +903,9 @@
 "opbouw": {
 "pc": 1
 },
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [
 {
 "term": "fake news artikel",
@@ -1500,7 +1504,7 @@
 "pc": 1
 },
 "lopend": {
-"pc": 2
+"pc": 3
 },
 "opkomend": [
 {
@@ -1855,7 +1859,7 @@
 "pc": 1
 },
 "lopend": {
-"pc": 5
+"pc": 16
 },
 "opkomend": [
 {
