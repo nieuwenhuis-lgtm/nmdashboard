@@ -1,6 +1,6 @@
 {
 "bijgewerkt": "2026-12-28T14:25+00:00",
-"dagelijks": "2026-12-30T12:15+00:00",
+"dagelijks": "2026-12-31T12:43+00:00",
 "weken": [
 {
 "sleutel": "2026-W40",
@@ -188,7 +188,9 @@
 "yt": 0.0
 },
 "opbouw": {},
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [],
 "omvang": 23
 },
@@ -266,7 +268,9 @@
 "vm": 1,
 "pc": 1
 },
-"lopend": {},
+"lopend": {
+"vm": 1
+},
 "opkomend": [
 {
 "term": "oplichting",
@@ -460,8 +464,8 @@
 "pc": 1
 },
 "lopend": {
-"vm": 2,
-"pc": 22
+"vm": 6,
+"pc": 30
 },
 "opkomend": [
 {
@@ -818,7 +822,9 @@
 "opbouw": {
 "pc": 1
 },
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [
 {
 "term": "britse complotdenker",
@@ -906,7 +912,7 @@
 "pc": 1
 },
 "lopend": {
-"pc": 2
+"pc": 4
 },
 "opkomend": [
 {
@@ -988,7 +994,9 @@
 "opbouw": {
 "pc": 1
 },
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [
 {
 "term": "deepnude maker",
@@ -1511,7 +1519,7 @@
 },
 "lopend": {
 "vm": 1,
-"pc": 3
+"pc": 5
 },
 "opkomend": [
 {
@@ -1766,7 +1774,7 @@
 "pc": 1
 },
 "lopend": {
-"pc": 1
+"pc": 3
 },
 "opkomend": [
 {
@@ -1866,8 +1874,8 @@
 "pc": 1
 },
 "lopend": {
-"vm": 2,
-"pc": 30
+"vm": 3,
+"pc": 38
 },
 "opkomend": [
 {
