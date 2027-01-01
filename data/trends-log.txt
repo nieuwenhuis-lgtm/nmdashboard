@@ -1,7 +1,7 @@
-Vakmedia-ronde 2026-12-31T12:41+00:00
-Vakmedia: 9 van 9 bronnen gelezen, 66 nieuwe berichten (meten sinds 2026-W51)
-Meld- en hulporganisaties: 4 van 4 bronnen gelezen, 294 nieuwe berichten (meten sinds 2026-W51)
+Vakmedia-ronde 2027-01-01T13:09+00:00
+Vakmedia: 9 van 9 bronnen gelezen, 59 nieuwe berichten (meten sinds 2026-W51)
+Meld- en hulporganisaties: 4 van 4 bronnen gelezen, 293 nieuwe berichten (meten sinds 2026-W51)
   Toezichthouders: feed werkt niet: Kansspelautoriteit (HTTPSConnectionPool(host='kansspelautoriteit.nl', port=443): Max retries exceede)
 Toezichthouders: 3 van 4 bronnen gelezen, 0 nieuwe berichten (meten sinds 2026-W51)
-Podcasts: 536 Nederlandstalige podcasts met nieuwe afleveringen
-Podcasts: 1123 recente afleveringen, waarvan 1123 Nederlandstalig, 490 nieuw (meten sinds 2026-W51)
+Podcasts: 515 Nederlandstalige podcasts met nieuwe afleveringen
+Podcasts: 1054 recente afleveringen, waarvan 1054 Nederlandstalig, 395 nieuw (meten sinds 2026-W51)

@@ -1,6 +1,6 @@
 {
 "bijgewerkt": "2026-12-28T14:25+00:00",
-"dagelijks": "2026-12-31T12:43+00:00",
+"dagelijks": "2027-01-01T13:11+00:00",
 "weken": [
 {
 "sleutel": "2026-W40",
@@ -464,8 +464,8 @@
 "pc": 1
 },
 "lopend": {
-"vm": 6,
-"pc": 30
+"vm": 10,
+"pc": 38
 },
 "opkomend": [
 {
@@ -823,7 +823,7 @@
 "pc": 1
 },
 "lopend": {
-"pc": 1
+"pc": 2
 },
 "opkomend": [
 {
@@ -1077,7 +1077,9 @@
 "opbouw": {
 "pc": 1
 },
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [],
 "omvang": 40
 },
@@ -1154,7 +1156,7 @@
 "pc": 1
 },
 "lopend": {
-"pc": 1
+"pc": 2
 },
 "opkomend": [],
 "omvang": 45
@@ -1518,8 +1520,8 @@
 "pc": 1
 },
 "lopend": {
-"vm": 1,
-"pc": 5
+"vm": 2,
+"pc": 7
 },
 "opkomend": [
 {
@@ -1678,7 +1680,9 @@
 "opbouw": {
 "pc": 1
 },
-"lopend": {},
+"lopend": {
+"pc": 1
+},
 "opkomend": [
 {
 "term": "influencer vera dijkmans",
@@ -1774,7 +1778,7 @@
 "pc": 1
 },
 "lopend": {
-"pc": 3
+"pc": 4
 },
 "opkomend": [
 {
@@ -1874,8 +1878,8 @@
 "pc": 1
 },
 "lopend": {
-"vm": 3,
-"pc": 38
+"vm": 4,
+"pc": 46
 },
 "opkomend": [
 {
